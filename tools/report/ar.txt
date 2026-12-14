@@ -1,0 +1,53 @@
+arabic: 1886 words (451 core), 1779 with sentences, 317 with pictures, dictionary 24962
+core words without a sentence or a picture: 6
+vowel marks in one source only: مَرْحَبًا = hello
+vowel marks in one source only: شُكْرًا = thank you
+vowel marks in one source only: الْآنَ = now
+transliteration differs from source: لٰكِنْ mine lākin source lākinna
+transliteration differs from source: أَنَا mine anā source ana
+transliteration differs from source: لِمَاذَا mine limādhā source li-mādhā
+MEANING NOT CONFIRMED, dropped: أَرُزّ = rice | source: alternative form of رُزّ (ruzz)
+transliteration differs from source: دَجَاج mine dajāj source basilectal
+vowel marks in one source only: دَجَاج = chicken
+vowel marks in one source only: بُرْتُقَال = orange
+vowel marks in one source only: عِنَب = grapes
+vowel marks in one source only: بَطَاطَا = potato
+vowel marks in one source only: بَصَل = onion
+vowel marks in one source only: شَاي = tea
+MEANING NOT CONFIRMED, dropped: كَعْكَة = cake | source: singulative of كَعْك (kaʕk)
+MEANING NOT CONFIRMED, dropped: فُطُور = breakfast | source: verbal noun of فَطَرَ (faṭara) (form I); plural of فَطْر (faṭr)
+vowel marks in one source only: زَهْرَة = flower
+vowel marks in one source only: عُشْب = grass
+vowel marks in one source only: أَرْضِيَّة = floor
+transliteration differs from source: مِظَلَّة mine miẓalla source maẓalla
+vowel marks in one source only: الْيَوْمَ = today
+vowel marks in one source only: غَدًا = tomorrow
+vowel marks in one source only: صَبَاح = morning
+vowel marks in one source only: دَائِمًا = always
+vowel marks in one source only: أَبَدًا = never
+vowel marks in one source only: أَحْيَانًا = sometimes
+transliteration differs from source: قَبْلَ mine qabla source qablu
+transliteration differs from source: اِثْنَانِ mine ithnāni source ithnān
+vowel marks in one source only: عَطْشَان = thirsty
+vowel marks in one source only: اِمْتِحَان = exam
+transliteration differs from source: أُغْنِيَة mine ughniya source ughniyya
+transliteration differs from source: بَنْطَلُون mine banṭalūn source banṭalōn
+vowel marks in one source only: ثِيَاب = clothes
+vowel marks in one source only: جِدًّا = very
+vowel marks in one source only: رُبَّمَا = maybe
+vowel marks in one source only: لِأَنَّ = because
+transliteration differs from source: فَوْقَ mine fawqa source fawqu
+transliteration differs from source: تَحْتَ mine taḥta source taḥtu
+vowel marks in one source only: يَسَار = left
+vowel marks in one source only: يَمِين = right
+vowel marks in one source only: مَعًا = together
+core vowel marks: {'one source': 27, 'two sources': 424}
+transliteration differs from source: وَلٰكِنْ mine walākin source wa-lākin
+transliteration differs from source: دُولَار mine dūlār source dōlār
+transliteration differs from source: بِوَاسِطَة mine biwāsiṭa source bi-wāsiṭa
+transliteration differs from source: رَادْيُو mine rādyū source rādyō
+transliteration differs from source: مِرْآة mine mirʾā source mirʾāh
+transliteration differs from source: رُوبُوت mine rūbūt source rōbōt
+transliteration differs from source: بِتْرُول mine bitrūl source bitrōl
+transliteration differs from source: كَافْيَار mine kāfyār source kavyār
+extended words skipped: 36 ambiguous without vowel marks, 261 not confirmed by Wikidata, 6719 without sentence evidence

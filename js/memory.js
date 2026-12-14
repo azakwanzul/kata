@@ -1,0 +1,93 @@
+// The memory system. Pure logic, no screen code, one state object per game.
+// Dates are whole day numbers. A "card" is one skill of one item, e.g. "perro|meaning" or "FR|flag".
+import { fsrs, createEmptyCard, Rating } from '../vendor/ts-fsrs.js';
+
+const F = fsrs({ enable_short_term: false, enable_fuzz: false, request_retention: 0.9, maximum_interval: 365 });
+const DAY = 864e5;
+export const dayOf = (ms = Date.now()) => Math.floor((ms - new Date(ms).getTimezoneOffset() * 6e4 - 3 * 36e5) / DAY); // a day starts at 3 am
+const date = d => new Date(d * DAY);
+
+export const freshState = () => ({ cards: {}, meta: { points: 0, streak: 0, best: 0, lastDay: 0, days: {}, times: {}, first: [], started: 0 }, settings: {} });
+export const keyOf = (id, skill) => id + '|' + skill;
+export const today = (S, d) => (S.meta.days[d] ??= { rev: 0, neu: 0, skl: 0, rounds: 0, ok: 0, all: 0, plus: 0 });
+
+// ---- grading from right or wrong and speed, against your own usual time for this question type
+const median = a => { const b = [...a].sort((x, y) => x - y); return b[b.length >> 1]; };
+export function grade(S, type, correct, ms) {
+  if (!correct) return Rating.Again;
+  const t = S.meta.times[type] || [];
+  if (t.length < 8 || ms > 60000) return Rating.Good;
+  const m = median(t);
+  return ms > m * 1.8 ? Rating.Hard : ms < m * 0.65 ? Rating.Easy : Rating.Good;
+}
+
+const typesOk = c => Object.keys(c.ok).length;
+export const retr = (c, d) => c.f ? F.retrievability({ ...c.f, due: date(c.due), last_review: date(c.last) }, date(Math.max(d, c.last))) : 0;
+export const stability = c => c?.f ? c.f.stability : 0;
+/** 0 new, 1 just met, 2 getting there, 3 strong */
+export const level = c => { const s = stability(c); return !c || typesOk(c) < 1 ? 0 : s < 4 ? 1 : s < 14 || typesOk(c) < 2 ? 2 : 3; };
+
+// pick the quietest day close to the target so reviews do not bunch up
+function settle(S, d, days) {
+  if (days < 4) return d + days;
+  const w = Math.max(1, Math.round(days * 0.15)), load = {};
+  for (const k in S.cards) { const x = S.cards[k].due; if (x >= d + days - w && x <= d + days + w) load[x] = (load[x] || 0) + 1; }
+  let best = d + days, min = Infinity;
+  for (let i = 0; i <= w; i++) for (const x of [d + days - i, d + days + i]) if ((load[x] || 0) < min) { min = load[x] || 0; best = x; }
+  return best;
+}
+
+/** Record one answer. repeat = it already came up in this round after a miss. typeCount = how many question types exist for this skill. */
+export function record(S, key, { type, correct, ms = 5000, d, repeat = false, typeCount = 2, confused = null }) {
+  const isNew = !S.cards[key], c = S.cards[key] ??= { f: null, ok: {}, seen: 0, miss: 0, conf: {}, due: d, last: d, day: -1, since: d }, T = today(S, d);
+  c.seen++; T.all++; if (correct) T.ok++;
+  const rating = grade(S, type, correct, ms);
+  if (correct) {
+    if (!repeat) c.ok[type] = (c.ok[type] || 0) + 1;
+    if (ms < 60000) { const t = S.meta.times[type] ??= []; t.push(ms); if (t.length > 40) t.shift(); }
+  } else { c.miss++; c.lastMiss = d; if (confused) c.conf[confused] = (c.conf[confused] || 0) + 1; }
+  c.lt = type;
+  const firstToday = c.day !== d;
+  if (firstToday || (!correct && !c.failed)) {
+    if (firstToday && !isNew && c.due <= d) T.rev++;
+    const prev = c.f ? { ...c.f, due: date(c.due), last_review: date(c.last) } : createEmptyCard(date(d));
+    const { card } = F.next(prev, date(d), rating);
+    c.f = { stability: card.stability, difficulty: card.difficulty, reps: card.reps, lapses: card.lapses, state: card.state, elapsed_days: card.elapsed_days || 0, scheduled_days: card.scheduled_days, learning_steps: 0 };
+    c.last = d; c.day = d; c.failed = !correct;
+    let days = correct ? card.scheduled_days : 1;                                 // a miss always returns tomorrow
+    days = Math.max(1, Math.round(days * (1 - 0.5 * Math.min(1, c.miss / c.seen * 1.5))));  // often missed means more often seen
+    if (typesOk(c) < Math.min(2, typeCount)) days = Math.min(days, 2);            // one lucky guess proves little
+    c.due = settle(S, d, days);
+  }
+  return { isNew, rating, card: c };
+}
+
+// ---- what today looks like
+export const REVIEW_CAP = 45;
+export function plan(S, d, cfg = {}) {
+  const T = S.meta.days[d] || { rev: 0, neu: 0, skl: 0, plus: 0 }, due = [];
+  for (const k in S.cards) if (S.cards[k].due <= d) due.push(k);
+  due.sort((a, b) => retr(S.cards[a], d) - retr(S.cards[b], d));                   // weakest first
+  const cap = S.settings.cap || REVIEW_CAP, left = Math.max(0, Math.min(due.length, cap - T.rev));  // after a break the rest waits for tomorrow
+  let limit = S.settings.newPerDay ?? 8; const ft = S.meta.first.slice(-20);
+  if (cfg.adaptive && ft.length >= 12 && ft.reduce((a, b) => a + b, 0) / ft.length >= 0.8) limit *= 2;   // you already know these, move faster
+  const load = Math.min(1, Math.max(due.length, T.rev + left) / cap), room = Math.round(limit * Math.min(1, Math.max(0, 1.35 - 1.35 * load)));
+  return { due: due.slice(0, left), waiting: due.length - left, newLeft: Math.max(0, room - T.neu) + (T.plus || 0), skillLeft: Math.max(0, room - T.skl) };
+}
+
+export function finishRound(S, d, points) {
+  const m = S.meta, T = today(S, d); T.rounds++; m.points += points;
+  if (m.lastDay !== d) { m.streak = m.lastDay === d - 1 ? m.streak + 1 : 1; m.lastDay = d; m.best = Math.max(m.best, m.streak); }
+  const old = Object.keys(m.days).filter(x => x < d - 120); for (const x of old) delete m.days[x];
+}
+export const streakNow = (S, d) => S.meta.lastDay >= d - 1 ? S.meta.streak : 0;
+export const pointLevel = p => Math.floor(Math.sqrt(p / 120)) + 1;
+/** learned = right in two question types and expected to last a week */
+export const isLearned = c => c && typesOk(c) >= 2 && stability(c) >= 7;
+export function summary(S, d, cfg) {
+  const p = plan(S, d, cfg), ids = new Map();
+  for (const k in S.cards) { const id = k.slice(0, k.lastIndexOf('|')), c = S.cards[k], o = ids.get(id) || { l: false, g: false }; if (isLearned(c)) o.l = true; else o.g = true; ids.set(id, o); }
+  let learned = 0, growing = 0; for (const o of ids.values()) o.l ? learned++ : growing++;
+  return { due: p.due.length, fresh: p.newLeft, learned, growing, streak: streakNow(S, d), started: !!S.meta.started, level: pointLevel(S.meta.points), points: S.meta.points };
+}
+export const trickiest = (S, n = 10) => Object.entries(S.cards).filter(([, c]) => c.miss > 0).sort((a, b) => b[1].miss - stability(b[1]) / 10 - (a[1].miss - stability(a[1]) / 10)).slice(0, n);

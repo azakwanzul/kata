@@ -1,0 +1,8 @@
+japanese: 3469 words (469 core), 3201 with sentences, 353 with pictures, dictionary 219349
+core words without a sentence or a picture: 15
+JLPT reading not in JMdict, skipped: 管 くだ
+JLPT reading not in JMdict, skipped: 働 どう
+JLPT reading not in JMdict, skipped: 傷 しょう
+JLPT reading not in JMdict, skipped: 館 たち
+extended words left out of the game, no sentence evidence for the meaning: 1381
+sentences dropped because two furigana sources disagreed: 6951 of 141737

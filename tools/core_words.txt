@@ -1,0 +1,493 @@
+# english|pos|topic|spanish|mandarin|japanese(/reading)|arabic|picture     ";" = also accepted, "-" = left out
+hello|intj|social|hola|你好|こんにちは|مَرْحَبًا|👋
+thank you|intj|social|gracias|谢谢|ありがとう|شُكْرًا|
+now|adv|time|ahora|现在|今/いま|الْآنَ|
+here|adv|place|aquí;acá|这里|ここ|هُنَا|
+good|adj|quality|bueno|好|いい|جَيِّد|👍
+but|conj|grammar|pero|但是;可是|でも;しかし|لٰكِنْ|
+man|noun|people|hombre|男人|男/おとこ|رَجُل|👨
+woman|noun|people|mujer|女人|女/おんな|اِمْرَأَة|👩
+child|noun|people|niño|孩子|子供/こども|طِفْل|🧒
+friend|noun|people|amigo|朋友|友達/ともだち|صَدِيق|
+mother|noun|family|madre|妈妈;母亲|お母さん/おかあさん|أُمّ|
+house|noun|home|casa|房子|家/いえ|بَيْت|🏠
+work|noun|work|trabajo|工作|仕事/しごと|عَمَل|
+money|noun|work|dinero;plata|钱|お金/おかね|مَال|💵
+night|noun|time|noche|晚上|夜/よる|لَيْل|🌃
+car|noun|travel|coche;carro;auto|车;汽车|車/くるま|سَيَّارَة|🚗
+hand|noun|body|mano|手|手/て|يَد|✋
+door|noun|home|puerta|门|ドア|بَاب|🚪
+water|noun|drink|agua|水|水/みず|مَاء|💧
+food|noun|food|comida|食物|食べ物/たべもの|طَعَام|
+dog|noun|animals|perro|狗|犬/いぬ|كَلْب|🐕
+book|noun|school|libro|书|本/ほん|كِتَاب|📕
+big|adj|quality|grande|大|大きい/おおきい|كَبِير|
+small|adj|quality|pequeño;chico|小|小さい/ちいさい|صَغِير|
+new|adj|quality|nuevo|新|新しい/あたらしい|جَدِيد|
+to go|verb|action|ir|去|行く/いく|ذَهَبَ|
+to see|verb|action|ver|看;看见|見る/みる|رَأَى|
+to eat|verb|action|comer|吃|食べる/たべる|أَكَلَ|🍽️
+to drink|verb|action|beber;tomar|喝|飲む/のむ|شَرِبَ|🥤
+to sleep|verb|action|dormir|睡觉|寝る/ねる|نَامَ|😴
+yes|adv|social|sí|-|はい;ええ|نَعَمْ|
+no|adv|social|no|不|いいえ|لَا|
+please|adv|social|por favor|请|お願いします/おねがいします|-|
+goodbye|intj|social|adiós|再见|さようなら|-|
+I|pron|grammar|yo|我|私/わたし|أَنَا|
+you|pron|grammar|tú|你|あなた|أَنْتَ|
+he|pron|grammar|él|他|彼/かれ|هُوَ|
+she|pron|grammar|ella|她|彼女/かのじょ|هِيَ|
+we|pron|grammar|nosotros|我们|私たち/わたしたち|نَحْنُ|
+they|pron|grammar|ellos|他们|彼ら/かれら|هُمْ|
+this|pron|grammar|esto|这|これ|هٰذَا|
+that|pron|grammar|eso|那|それ|ذٰلِكَ|
+what|pron|question|qué|什么|何/なに|مَاذَا|
+who|pron|question|quién|谁|誰/だれ|مَنْ|
+where|adv|question|dónde|哪里;哪儿|どこ|أَيْنَ|
+when|adv|question|cuándo|什么时候|いつ|مَتَى|
+why|adv|question|por qué|为什么|なぜ;どうして|لِمَاذَا|
+how|adv|question|cómo|怎么|どう|كَيْفَ|
+how much|pron|question|cuánto|多少/duo1 shao5|いくら|كَمْ|
+to be|verb|action|ser;estar|是|です|كَانَ|
+to have|verb|action|tener|有|ある|-|
+to do|verb|action|hacer|做|する|فَعَلَ|
+to say|verb|action|decir|说|言う/いう|قَالَ|
+to want|verb|action|querer|想要;要|欲しい/ほしい|أَرَادَ|
+to know|verb|action|saber|知道|知る/しる|عَرَفَ|
+to come|verb|action|venir|来|来る/くる|جَاءَ|
+to give|verb|action|dar|给|あげる|أَعْطَى|
+to take|verb|action|tomar;coger|拿|取る/とる|أَخَذَ|
+to speak|verb|action|hablar|说话|話す/はなす|تَكَلَّمَ|🗣️
+to listen|verb|action|escuchar|听|聞く/きく|اِسْتَمَعَ|👂
+to read|verb|action|leer|读|読む/よむ|قَرَأَ|📖
+to write|verb|action|escribir|写|書く/かく|كَتَبَ|✍️
+to think|verb|action|pensar|想|考える/かんがえる|فَكَّرَ|🤔
+to love|verb|feeling|amar|爱/ai4|愛する/あいする|أَحَبَّ|❤️
+to like|verb|feeling|gustar|喜欢|好き/すき|-|
+to buy|verb|action|comprar|买|買う/かう|اِشْتَرَى|🛒
+to sell|verb|action|vender|卖|売る/うる|بَاعَ|
+to pay|verb|action|pagar|付|払う/はらう|دَفَعَ|💳
+to open|verb|action|abrir|开|開ける/あける|فَتَحَ|
+to close|verb|action|cerrar|关|閉める/しめる|أَغْلَقَ|
+to wait|verb|action|esperar|等|待つ/まつ|اِنْتَظَرَ|⏳
+to help|verb|action|ayudar|帮助|手伝う/てつだう|سَاعَدَ|
+to look for|verb|action|buscar|找|探す/さがす|بَحَثَ|🔍
+to find|verb|action|encontrar|找到|見つける/みつける|وَجَدَ|
+to use|verb|action|usar|用|使う/つかう|اِسْتَخْدَمَ|
+to learn|verb|school|aprender|学习;学|習う/ならう|تَعَلَّمَ|
+to study|verb|school|estudiar|-|勉強/べんきょう|دَرَسَ|
+to teach|verb|school|enseñar|教/jiao1|教える/おしえる|عَلَّمَ|
+to understand|verb|action|entender;comprender|明白;懂|分かる/わかる|فَهِمَ|
+to remember|verb|action|recordar|记得|覚える/おぼえる|تَذَكَّرَ|
+to forget|verb|action|olvidar|忘记|忘れる/わすれる|نَسِيَ|
+to walk|verb|action|caminar;andar|走|歩く/あるく|مَشَى|🚶
+to run|verb|action|correr|跑|走る/はしる|رَكَضَ|🏃
+to sit|verb|action|sentarse|坐|座る/すわる|جَلَسَ|🪑
+to stand|verb|action|-|站|立つ/たつ|وَقَفَ|🧍
+to swim|verb|action|nadar|游泳|泳ぐ/およぐ|سَبَحَ|🏊
+to sing|verb|action|cantar|唱歌|歌う/うたう|غَنَّى|🎤
+to dance|verb|action|bailar|跳舞|踊る/おどる|رَقَصَ|💃
+to play|verb|action|jugar|玩|遊ぶ/あそぶ|لَعِبَ|🎮
+to cook|verb|food|cocinar|做饭|料理/りょうり|طَبَخَ|🍳
+to wash|verb|home|lavar|洗|洗う/あらう|غَسَلَ|🧼
+to cry|verb|feeling|llorar|哭|泣く/なく|بَكَى|😢
+to laugh|verb|feeling|reír|笑|笑う/わらう|ضَحِكَ|😂
+to work|verb|work|trabajar|-|働く/はたらく|عَمِلَ|
+to live|verb|action|vivir|住|住む/すむ|عَاشَ|
+to die|verb|action|morir|死|死ぬ/しぬ|مَاتَ|💀
+to arrive|verb|travel|llegar|到|着く/つく|وَصَلَ|
+to leave|verb|travel|salir|离开|出る/でる|غَادَرَ|
+to return|verb|travel|volver;regresar|回|帰る/かえる|عَادَ|
+to begin|verb|action|empezar;comenzar|开始|始める/はじめる|بَدَأَ|
+to finish|verb|action|terminar;acabar|-|終わる/おわる|اِنْتَهَى|🏁
+to send|verb|action|enviar;mandar|送|送る/おくる|أَرْسَلَ|📤
+to ask|verb|action|preguntar|问|-|سَأَلَ|❓
+to answer|verb|action|responder;contestar|回答|答える/こたえる|أَجَابَ|
+to call|verb|tech|llamar|打电话|呼ぶ/よぶ|اِتَّصَلَ|📞
+to travel|verb|travel|viajar|旅行|旅行/りょこう|سَافَرَ|🧳
+to drive|verb|travel|conducir;manejar|开车|運転/うんてん|قَادَ|
+to lose|verb|action|perder|输|失う/うしなう|خَسِرَ|
+to win|verb|action|ganar|赢|勝つ/かつ|فَازَ|🏆
+to break|verb|action|romper|-|壊す/こわす|كَسَرَ|
+to change|verb|action|cambiar|变|変える/かえる|غَيَّرَ|
+to try|verb|action|intentar|试|試す/ためす|حَاوَلَ|
+to need|verb|action|necesitar|需要|要る/いる|اِحْتَاجَ|
+to believe|verb|action|creer|相信|信じる/しんじる|صَدَّقَ|
+to feel|verb|feeling|sentir|觉得|感じる/かんじる|شَعَرَ|
+to be able to|verb|action|poder|能;可以|できる|اِسْتَطَاعَ|
+to enter|verb|travel|entrar|进|入る/はいる|دَخَلَ|
+to fall|verb|action|caer|-|落ちる/おちる|سَقَطَ|🍂
+to rest|verb|action|descansar|休息|休む/やすむ|اِسْتَرَاحَ|
+to meet|verb|social|conocer|见面|会う/あう|قَابَلَ|
+father|noun|family|padre|爸爸;父亲|お父さん/おとうさん|أَب|
+brother|noun|family|hermano|-|兄弟/きょうだい|أَخ|
+older brother|noun|family|-|哥哥|お兄さん/おにいさん|-|
+older sister|noun|family|-|姐姐|お姉さん/おねえさん|-|
+younger brother|noun|family|-|弟弟|弟/おとうと|-|
+younger sister|noun|family|-|妹妹|妹/いもうと|-|
+sister|noun|family|hermana|-|-|أُخْت|
+son|noun|family|hijo|儿子|息子/むすこ|اِبْن|
+daughter|noun|family|hija|女儿|娘/むすめ|بِنْت|
+husband|noun|family|esposo;marido|丈夫|夫/おっと|زَوْج|
+wife|noun|family|esposa;mujer|妻子|妻/つま|زَوْجَة|
+grandfather|noun|family|abuelo|爷爷|お祖父さん/おじいさん|جَدّ|👴
+grandmother|noun|family|abuela|奶奶|お祖母さん/おばあさん|جَدَّة|👵
+family|noun|family|familia|家庭|家族/かぞく|عَائِلَة|👪
+baby|noun|family|bebé|婴儿;宝宝|赤ちゃん/あかちゃん|رَضِيع|👶
+boy|noun|people|chico|男孩|男の子/おとこのこ|وَلَد|👦
+girl|noun|people|chica|女孩|女の子/おんなのこ|فَتَاة|👧
+person|noun|people|persona|人|人/ひと|شَخْص|
+people|noun|people|gente|人们|人々/ひとびと|نَاس|👥
+name|noun|people|nombre|名字|名前/なまえ|اِسْم|
+doctor|noun|work|médico;doctor|医生|医者/いしゃ|طَبِيب|🧑‍⚕️
+teacher|noun|work|profesor;maestro|老师|先生/せんせい|مُعَلِّم|🧑‍🏫
+student|noun|school|estudiante|学生|学生/がくせい|طَالِب|🧑‍🎓
+police|noun|work|policía|警察|警察/けいさつ|شُرْطَة|👮
+king|noun|people|rey|国王|王/おう|مَلِك|🤴
+boss|noun|work|jefe|老板|上司/じょうし|رَئِيس|
+guest|noun|people|-|客人|客/きゃく|ضَيْف|
+neighbour|noun|people|vecino|邻居|隣/となり|جَار|
+enemy|noun|people|enemigo|敌人|敵/てき|عَدُوّ|
+soldier|noun|work|soldado|士兵|兵士/へいし|جُنْدِيّ|💂
+head|noun|body|cabeza|头|頭/あたま|رَأْس|
+eye|noun|body|ojo|眼睛|目/め|عَيْن|👁️
+ear|noun|body|oreja|耳朵|耳/みみ|أُذُن|👂
+nose|noun|body|nariz|鼻子|鼻/はな|أَنْف|👃
+mouth|noun|body|boca|嘴|口/くち|فَم|👄
+tooth|noun|body|diente|牙齿|歯/は|سِنّ|🦷
+hair|noun|body|pelo;cabello|头发|髪/かみ|شَعْر|
+face|noun|body|cara;rostro|脸|顔/かお|وَجْه|
+leg|noun|body|pierna|腿|足/あし|سَاق|🦵
+foot|noun|body|pie|脚|-|قَدَم|🦶
+arm|noun|body|brazo|胳膊;手臂|腕/うで|ذِرَاع|💪
+finger|noun|body|dedo|手指|指/ゆび|إِصْبَع|☝️
+heart|noun|body|corazón|心|心/こころ|قَلْب|🫀
+blood|noun|body|sangre|血/xie3|血/ち|دَم|🩸
+body|noun|body|cuerpo|身体|体/からだ|جِسْم|
+bone|noun|body|hueso|骨头|骨/ほね|عَظْم|🦴
+brain|noun|body|cerebro|大脑|脳/のう|دِمَاغ|🧠
+skin|noun|body|piel|皮肤|皮膚/ひふ|جِلْد|
+voice|noun|body|voz|声音|声/こえ|صَوْت|
+tongue|noun|body|lengua|舌头|舌/した|لِسَان|👅
+bread|noun|food|pan|面包|パン|خُبْز|🍞
+rice|noun|food|arroz|米饭|ご飯/ごはん|أَرُزّ|🍚
+meat|noun|food|carne|肉|肉/にく|لَحْم|🥩
+fish|noun|animals|pez|鱼|魚/さかな|سَمَك|🐟
+chicken|noun|food|pollo|鸡肉|鶏肉/とりにく|دَجَاج|🍗
+egg|noun|food|huevo|鸡蛋|卵/たまご|بَيْض|🥚
+milk|noun|drink|leche|牛奶|牛乳/ぎゅうにゅう|حَلِيب|🥛
+cheese|noun|food|queso|奶酪|チーズ|جُبْن|🧀
+fruit|noun|food|fruta|水果|果物/くだもの|فَاكِهَة|
+vegetable|noun|food|verdura|蔬菜|野菜/やさい|-|
+apple|noun|food|manzana|苹果|りんご|تُفَّاح|🍎
+banana|noun|food|plátano;banana|香蕉|バナナ|مَوْز|🍌
+orange|noun|food|naranja|橙子|オレンジ|بُرْتُقَال|🍊
+lemon|noun|food|limón|柠檬|レモン|لَيْمُون|🍋
+grapes|noun|food|uva|葡萄|葡萄/ぶどう|عِنَب|🍇
+watermelon|noun|food|sandía|西瓜|西瓜/すいか|بِطِّيخ|🍉
+potato|noun|food|patata;papa|土豆|じゃが芋/じゃがいも|بَطَاطَا|🥔
+tomato|noun|food|tomate|西红柿|トマト|طَمَاطِم|🍅
+onion|noun|food|cebolla|洋葱|玉ねぎ/たまねぎ|بَصَل|🧅
+salt|noun|food|sal|盐|塩/しお|مِلْح|🧂
+sugar|noun|food|azúcar|糖|砂糖/さとう|سُكَّر|
+coffee|noun|drink|café|咖啡|コーヒー|قَهْوَة|☕
+tea|noun|drink|té|茶|お茶/おちゃ|شَاي|🍵
+beer|noun|drink|cerveza|啤酒|ビール|بِيرَة|🍺
+wine|noun|drink|vino|葡萄酒|ワイン|نَبِيذ|🍷
+juice|noun|drink|jugo;zumo|果汁|ジュース|عَصِير|🧃
+soup|noun|food|sopa|汤|スープ|حَسَاء|🍲
+cake|noun|food|pastel;torta|蛋糕|ケーキ|كَعْكَة|🍰
+ice cream|noun|food|helado|冰淇淋|アイスクリーム|-|🍦
+breakfast|noun|food|desayuno|早饭;早餐|朝ご飯/あさごはん|فُطُور|
+lunch|noun|food|almuerzo|午饭|昼ご飯/ひるごはん|غَدَاء|
+dinner|noun|food|cena|晚饭|晩ご飯/ばんごはん|عَشَاء|
+cat|noun|animals|gato|猫/mao1|猫/ねこ|قِطّ|🐈
+bird|noun|animals|pájaro;ave|鸟|鳥/とり|طَائِر|🐦
+horse|noun|animals|caballo|马|馬/うま|حِصَان|🐎
+cow|noun|animals|vaca|牛|牛/うし|بَقَرَة|🐄
+pig|noun|animals|cerdo|猪|豚/ぶた|خِنْزِير|🐖
+sheep|noun|animals|oveja|羊|羊/ひつじ|-|🐑
+monkey|noun|animals|mono|猴子|猿/さる|قِرْد|🐒
+lion|noun|animals|león|狮子|ライオン|أَسَد|🦁
+tiger|noun|animals|tigre|老虎|虎/とら|نَمِر|🐅
+elephant|noun|animals|elefante|大象|象/ぞう|فِيل|🐘
+rabbit|noun|animals|conejo|兔子|兎/うさぎ|أَرْنَب|🐇
+mouse|noun|animals|ratón|老鼠|鼠/ねずみ|فَأْر|🐁
+snake|noun|animals|serpiente|蛇|蛇/へび|ثُعْبَان|🐍
+bear|noun|animals|oso|熊|熊/くま|دُبّ|🐻
+insect|noun|animals|insecto|虫子|虫/むし|حَشَرَة|🐛
+camel|noun|animals|camello|骆驼|駱駝/らくだ|جَمَل|🐪
+animal|noun|animals|animal|动物|動物/どうぶつ|حَيَوَان|
+sun|noun|nature|sol|太阳|太陽/たいよう|شَمْس|☀️
+moon|noun|nature|luna|月亮|月/つき|قَمَر|🌕
+star|noun|nature|estrella|星星|星/ほし|نَجْم|⭐
+sky|noun|nature|cielo|天空|空/そら|سَمَاء|
+earth|noun|nature|tierra|地球|地球/ちきゅう|أَرْض|🌍
+sea|noun|nature|mar|海|海/うみ|بَحْر|🌊
+river|noun|nature|río|河|川/かわ|نَهْر|
+mountain|noun|nature|montaña|山|山/やま|جَبَل|⛰️
+forest|noun|nature|bosque|森林|森/もり|غَابَة|
+tree|noun|nature|árbol|树|木/き|شَجَرَة|🌳
+flower|noun|nature|flor|花|花/はな|زَهْرَة|🌸
+grass|noun|nature|hierba|草|草/くさ|عُشْب|🌿
+stone|noun|nature|piedra|石头|石/いし|حَجَر|🪨
+fire|noun|nature|fuego|火|火/ひ|نَار|🔥
+island|noun|nature|isla|岛|島/しま|جَزِيرَة|🏝️
+desert|noun|nature|desierto|沙漠|砂漠/さばく|صَحْرَاء|🏜️
+beach|noun|nature|playa|海滩|-|شَاطِئ|🏖️
+rain|noun|weather|lluvia|雨|雨/あめ|مَطَر|🌧️
+snow|noun|weather|nieve|雪|雪/ゆき|ثَلْج|❄️
+wind|noun|weather|viento|风|風/かぜ|رِيح|🌬️
+cloud|noun|weather|nube|云|雲/くも|غَيْمَة|☁️
+weather|noun|weather|-|天气|天気/てんき|طَقْس|
+hot|adj|weather|caliente|热|暑い/あつい|حَارّ|🥵
+cold|adj|weather|frío|冷|寒い/さむい|بَارِد|🥶
+air|noun|nature|aire|空气|空気/くうき|هَوَاء|
+light|noun|nature|luz|光|光/ひかり|ضَوْء|💡
+room|noun|home|habitación;cuarto|房间|部屋/へや|غُرْفَة|
+kitchen|noun|home|cocina|厨房|台所/だいどころ|مَطْبَخ|
+bathroom|noun|home|baño|浴室|-|حَمَّام|🛁
+toilet|noun|home|-|厕所;洗手间|トイレ|مِرْحَاض|🚽
+bed|noun|home|cama|床|ベッド|سَرِير|🛏️
+table|noun|home|mesa|桌子|テーブル|طَاوِلَة|
+chair|noun|home|silla|椅子|椅子/いす|كُرْسِيّ|🪑
+window|noun|home|ventana|窗户|窓/まど|نَافِذَة|🪟
+wall|noun|home|pared|墙|壁/かべ|جِدَار|🧱
+floor|noun|home|suelo;piso|地板|床/ゆか|أَرْضِيَّة|
+key|noun|home|llave|钥匙|鍵/かぎ|مِفْتَاح|🔑
+knife|noun|home|cuchillo|刀|ナイフ|سِكِّين|🔪
+spoon|noun|home|cuchara|勺子|スプーン|مِلْعَقَة|🥄
+cup|noun|home|taza|杯子|コップ|كُوب|
+plate|noun|home|plato|盘子|皿/さら|طَبَق|
+bottle|noun|home|botella|瓶子|瓶/びん|زُجَاجَة|🍾
+box|noun|home|caja|盒子|箱/はこ|صُنْدُوق|📦
+garden|noun|home|jardín|花园|庭/にわ|حَدِيقَة|
+lamp|noun|home|lámpara|灯|-|مِصْبَاح|💡
+clock|noun|time|reloj|钟/zhong1|時計/とけい|سَاعَة|🕐
+umbrella|noun|things|paraguas|雨伞|傘/かさ|مِظَلَّة|☂️
+bag|noun|things|bolsa;bolso|包|鞄/かばん|حَقِيبَة|👜
+gift|noun|things|regalo|礼物|プレゼント|هَدِيَّة|🎁
+toy|noun|things|juguete|玩具|おもちゃ|لُعْبَة|🧸
+thing|noun|things|cosa|东西/dong1 xi5|物/もの|شَيْء|
+city|noun|city|ciudad|城市|都市/とし|مَدِينَة|🏙️
+village|noun|city|pueblo;aldea|村子|村/むら|قَرْيَة|🏘️
+street|noun|city|calle|街|道/みち|شَارِع|
+road|noun|travel|camino;carretera|路|道路/どうろ|طَرِيق|🛣️
+shop|noun|city|tienda|商店|店/みせ|مَتْجَر|🏪
+market|noun|city|mercado|市场|市場/いちば|سُوق|
+restaurant|noun|city|restaurante|饭馆;餐厅|レストラン|مَطْعَم|
+hotel|noun|travel|hotel|酒店;宾馆|ホテル|فُنْدُق|🏨
+hospital|noun|city|hospital|医院|病院/びょういん|مُسْتَشْفًى|🏥
+school|noun|school|escuela|学校|学校/がっこう|مَدْرَسَة|🏫
+university|noun|school|universidad|大学|大学/だいがく|جَامِعَة|
+library|noun|school|biblioteca|图书馆|図書館/としょかん|مَكْتَبَة|
+bank|noun|city|banco|银行|銀行/ぎんこう|بَنْك|🏦
+mosque|noun|city|mezquita|清真寺|-|مَسْجِد|🕌
+church|noun|city|iglesia|教堂|教会/きょうかい|كَنِيسَة|⛪
+park|noun|city|parque|公园|公園/こうえん|-|🏞️
+bridge|noun|city|puente|桥|橋/はし|جِسْر|🌉
+building|noun|city|edificio|楼|建物/たてもの|مَبْنًى|🏢
+office|noun|work|oficina|办公室|事務所/じむしょ|مَكْتَب|
+factory|noun|work|fábrica|工厂|工場/こうじょう|مَصْنَع|🏭
+airport|noun|travel|aeropuerto|机场|空港/くうこう|مَطَار|
+station|noun|travel|estación|车站|駅/えき|مَحَطَّة|🚉
+train|noun|travel|tren|火车|電車/でんしゃ|قِطَار|🚆
+bus|noun|travel|autobús|公共汽车|バス|حَافِلَة|🚌
+plane|noun|travel|avión|飞机|飛行機/ひこうき|طَائِرَة|✈️
+ship|noun|travel|barco|船|船/ふね|سَفِينَة|🚢
+bicycle|noun|travel|bicicleta|自行车|自転車/じてんしゃ|دَرَّاجَة|🚲
+taxi|noun|travel|taxi|出租车|タクシー|-|🚕
+ticket|noun|travel|billete;boleto|票|切符/きっぷ|تَذْكِرَة|🎫
+map|noun|travel|mapa|地图|地図/ちず|خَرِيطَة|🗺️
+passport|noun|travel|pasaporte|护照|パスポート|-|🛂
+country|noun|place|país|国家|国/くに|بَلَد|
+world|noun|place|mundo|世界|世界/せかい|عَالَم|
+place|noun|place|lugar|地方/di4 fang5|所/ところ|مَكَان|
+day|noun|time|día|天|日/ひ|يَوْم|
+today|adv|time|hoy|今天|今日/きょう|الْيَوْمَ|
+tomorrow|adv|time|mañana|明天|明日/あした|غَدًا|
+yesterday|adv|time|ayer|昨天|昨日/きのう|أَمْسِ|
+morning|noun|time|-|早上|朝/あさ|صَبَاح|🌅
+afternoon|noun|time|tarde|下午|午後/ごご|-|
+evening|noun|time|-|-|夕方/ゆうがた|مَسَاء|🌆
+week|noun|time|semana|星期|週/しゅう|أُسْبُوع|
+month|noun|time|mes|月|-|شَهْر|
+year|noun|time|año|年|年/とし|سَنَة;عَام|
+hour|noun|time|hora|小时|時間/じかん|-|
+minute|noun|time|minuto|分钟|分/ふん|دَقِيقَة|
+time|noun|time|tiempo|时间|時/とき|وَقْت|
+always|adv|time|siempre|总是|いつも|دَائِمًا|
+never|adv|time|nunca;jamás|从来|-|أَبَدًا|
+sometimes|adv|time|a veces|有时候|時々/ときどき|أَحْيَانًا|
+often|adv|time|a menudo|经常|よく|-|
+again|adv|time|otra vez|再|また|-|
+already|adv|time|ya|已经|もう|-|
+later|adv|time|después;luego|以后|後で/あとで|-|
+before|adv|time|antes|以前|前/まえ|قَبْلَ|
+after|prep|time|-|-|後/あと|بَعْدَ|
+Monday|noun|time|lunes|星期一|月曜日/げつようび|-|
+Friday|noun|time|viernes|星期五|金曜日/きんようび|-|
+Sunday|noun|time|domingo|星期日|日曜日/にちようび|-|
+birthday|noun|time|cumpleaños|生日|誕生日/たんじょうび|-|🎂
+holiday|noun|time|vacaciones|假期|休み/やすみ|عُطْلَة|
+spring|noun|time|primavera|春天|春/はる|رَبِيع|🌷
+summer|noun|time|verano|夏天|夏/なつ|صَيْف|
+autumn|noun|time|otoño|秋天|秋/あき|خَرِيف|🍁
+winter|noun|time|invierno|冬天|冬/ふゆ|شِتَاء|⛄
+one|num|number|uno|一|一/いち|وَاحِد|1️⃣
+two|num|number|dos|二|二/に|اِثْنَانِ|2️⃣
+three|num|number|tres|三|三/さん|ثَلَاثَة|3️⃣
+four|num|number|cuatro|四|四/よん|أَرْبَعَة|4️⃣
+five|num|number|cinco|五|五/ご|خَمْسَة|5️⃣
+six|num|number|seis|六|六/ろく|سِتَّة|6️⃣
+seven|num|number|siete|七|七/なな|سَبْعَة|7️⃣
+eight|num|number|ocho|八|八/はち|ثَمَانِيَة|8️⃣
+nine|num|number|nueve|九|九/きゅう|تِسْعَة|9️⃣
+ten|num|number|diez|十|十/じゅう|عَشَرَة|🔟
+hundred|num|number|cien;ciento|百|百/ひゃく|مِئَة|💯
+thousand|num|number|mil|千|千/せん|أَلْف|
+first|adj|number|primero|第一|最初/さいしょ|أَوَّل|🥇
+half|noun|number|mitad|半|半分/はんぶん|نِصْف|
+number|noun|number|número|号码|番号/ばんごう|رَقْم|🔢
+red|adj|colour|rojo|红|赤い/あかい|أَحْمَر|🟥
+blue|adj|colour|azul|蓝|青い/あおい|أَزْرَق|🟦
+green|adj|colour|verde|绿|緑/みどり|أَخْضَر|🟩
+yellow|adj|colour|amarillo|黄|黄色い/きいろい|أَصْفَر|🟨
+black|adj|colour|negro|黑|黒い/くろい|أَسْوَد|⬛
+white|adj|colour|blanco|白|白い/しろい|أَبْيَض|⬜
+brown|adj|colour|marrón;café|-|茶色/ちゃいろ|بُنِّيّ|🟫
+colour|noun|colour|color|颜色|色/いろ|لَوْن|🎨
+bad|adj|quality|malo|坏|悪い/わるい|سَيِّئ|👎
+old|adj|quality|viejo|旧|古い/ふるい|قَدِيم|
+young|adj|quality|joven|年轻|若い/わかい|شَابّ|
+long|adj|quality|largo|长/chang2|長い/ながい|طَوِيل|
+short|adj|quality|corto|短|短い/みじかい|قَصِير|
+tall|adj|quality|alto|高|高い/たかい|-|
+beautiful|adj|quality|hermoso;bonito;bello|漂亮;美丽|美しい/うつくしい|جَمِيل|
+clean|adj|quality|limpio|干净|綺麗/きれい|نَظِيف|
+dirty|adj|quality|sucio|脏/zang1|汚い/きたない|وَسِخ|
+easy|adj|quality|fácil|容易|簡単/かんたん|سَهْل|
+difficult|adj|quality|difícil|难|難しい/むずかしい|صَعْب|
+strong|adj|quality|fuerte|强|強い/つよい|قَوِيّ|💪
+weak|adj|quality|débil|弱|弱い/よわい|ضَعِيف|
+fast|adj|quality|rápido|快|速い/はやい|سَرِيع|
+slow|adj|quality|lento|慢|遅い/おそい|بَطِيء|🐌
+expensive|adj|quality|caro|贵|-|غَالٍ|
+cheap|adj|quality|barato|便宜|安い/やすい|رَخِيص|
+heavy|adj|quality|pesado|重|重い/おもい|ثَقِيل|
+light (not heavy)|adj|quality|ligero|轻|軽い/かるい|خَفِيف|🪶
+full|adj|quality|lleno|满|一杯/いっぱい|مُمْتَلِئ|
+empty|adj|quality|vacío|空|空っぽ/からっぽ|فَارِغ|
+important|adj|quality|importante|重要|大切/たいせつ|مُهِمّ|
+different|adj|quality|diferente;distinto|不同|違う/ちがう|مُخْتَلِف|
+same|adj|quality|mismo;igual|一样|同じ/おなじ|-|
+right (correct)|adj|quality|correcto|对|正しい/ただしい|صَحِيح|✅
+wrong|adj|quality|-|错|-|خَطَأ|❌
+possible|adj|quality|posible|可能|可能/かのう|مُمْكِن|
+free|adj|quality|libre|自由|自由/じゆう|حُرّ|
+dangerous|adj|quality|peligroso|危险|危ない/あぶない|خَطِير|
+safe|adj|quality|seguro|安全|安全/あんぜん|آمِن|
+sweet|adj|food|dulce|甜|甘い/あまい|حُلْو|🍬
+delicious|adj|food|delicioso;rico|好吃|美味しい/おいしい|لَذِيذ|😋
+spicy|adj|food|picante|辣|辛い/からい|-|🌶️
+happy|adj|feeling|feliz|高兴|嬉しい/うれしい|سَعِيد|😀
+sad|adj|feeling|triste|难过;伤心|悲しい/かなしい|حَزِين|😢
+angry|adj|feeling|enojado;enfadado|生气|怒る/おこる|غَاضِب|😠
+tired|adj|feeling|cansado|累|疲れる/つかれる|مُتْعَب|😩
+hungry|adj|feeling|-|饿|-|جَائِع|
+thirsty|adj|feeling|-|渴|-|عَطْشَان|
+sick|adj|health|enfermo|-|病気/びょうき|مَرِيض|🤒
+afraid|adj|feeling|-|害怕|-|خَائِف|😨
+busy|adj|work|ocupado|忙|忙しい/いそがしい|مَشْغُول|
+rich|adj|quality|rico|有钱|金持ち/かねもち|غَنِيّ|🤑
+poor|adj|quality|pobre|穷|貧乏/びんぼう|فَقِير|
+ready|adj|quality|listo|-|-|جَاهِز|
+love|noun|feeling|amor|-|愛/あい|حُبّ|❤️
+fear|noun|feeling|miedo|-|-|خَوْف|😱
+joy|noun|feeling|alegría|-|喜び/よろこび|فَرَح|😀
+dream|noun|feeling|sueño|梦|夢/ゆめ|حُلْم|💭
+pain|noun|health|dolor|-|痛み/いたみ|أَلَم|🤕
+medicine|noun|health|medicina;medicamento|药|薬/くすり|دَوَاء|💊
+health|noun|health|salud|健康|健康/けんこう|صِحَّة|
+life|noun|people|vida|生活|生活/せいかつ|حَيَاة|
+death|noun|people|muerte|死亡|死/し|مَوْت|💀
+war|noun|society|guerra|战争|戦争/せんそう|حَرْب|⚔️
+peace|noun|society|paz|和平|平和/へいわ|سَلَام|☮️
+law|noun|society|ley|法律|法律/ほうりつ|قَانُون|⚖️
+government|noun|society|gobierno|政府|政府/せいふ|حُكُومَة|🏛️
+problem|noun|work|problema|问题|問題/もんだい|مُشْكِلَة|
+question|noun|school|pregunta|-|質問/しつもん|سُؤَال|❓
+answer|noun|school|respuesta|答案|答え/こたえ|جَوَاب|
+word|noun|school|palabra|词|言葉/ことば|كَلِمَة|
+language|noun|school|idioma;lengua|语言|言語/げんご|لُغَة|
+letter|noun|school|carta|信|手紙/てがみ|رِسَالَة|✉️
+paper|noun|school|papel|纸|紙/かみ|وَرَق|📄
+pen|noun|school|bolígrafo|笔|ペン|قَلَم|🖊️
+pencil|noun|school|lápiz|铅笔|鉛筆/えんぴつ|-|✏️
+class|noun|school|clase|课|授業/じゅぎょう|فَصْل|
+lesson|noun|school|lección|-|-|دَرْس|
+exam|noun|school|examen|考试|試験/しけん|اِمْتِحَان|📝
+story|noun|school|historia;cuento|故事/gu4 shi5|話/はなし|قِصَّة|
+newspaper|noun|school|periódico;diario|报纸|新聞/しんぶん|جَرِيدَة|📰
+picture|noun|school|cuadro|画|絵/え|صُورَة|🖼️
+photo|noun|tech|foto|照片|写真/しゃしん|-|📷
+music|noun|school|música|音乐|音楽/おんがく|مُوسِيقَى|🎵
+song|noun|school|canción|歌|歌/うた|أُغْنِيَة|🎶
+film|noun|tech|película|电影|映画/えいが|فِيلْم|🎬
+telephone|noun|tech|teléfono|电话|電話/でんわ|هَاتِف|☎️
+mobile phone|noun|tech|móvil;celular|手机|携帯/けいたい|-|📱
+computer|noun|tech|ordenador;computadora|电脑|コンピューター|حَاسُوب|💻
+television|noun|tech|televisión|电视|テレビ|تِلْفَاز|📺
+camera|noun|tech|cámara|照相机|カメラ|-|📷
+shirt|noun|clothes|camisa|衬衫|シャツ|قَمِيص|👔
+trousers|noun|clothes|pantalón|裤子|ズボン|بَنْطَلُون|👖
+dress|noun|clothes|vestido|连衣裙|ドレス|فُسْتَان|👗
+shoe|noun|clothes|zapato|鞋|靴/くつ|حِذَاء|👞
+sock|noun|clothes|calcetín|袜子|靴下/くつした|جَوْرَب|🧦
+hat|noun|clothes|sombrero|帽子|帽子/ぼうし|قُبَّعَة|🎩
+coat|noun|clothes|abrigo|大衣|コート|مِعْطَف|🧥
+clothes|noun|clothes|ropa|衣服|服/ふく|ثِيَاب|
+glasses|noun|clothes|gafas;lentes|眼镜|眼鏡/めがね|-|👓
+ring|noun|clothes|anillo|戒指|指輪/ゆびわ|خَاتَم|💍
+gold|noun|things|oro|金|金/きん|ذَهَب|
+game|noun|sport|juego|游戏|ゲーム|-|🎮
+ball|noun|sport|pelota;balón|球|ボール|كُرَة|⚽
+sport|noun|sport|deporte|运动|スポーツ|رِيَاضَة|
+football|noun|sport|fútbol|足球|サッカー|-|⚽
+team|noun|sport|equipo|队|チーム|فَرِيق|
+party|noun|social|fiesta|晚会|パーティー|حَفْلَة|🎉
+wedding|noun|social|boda|婚礼|結婚式/けっこんしき|-|💒
+truth|noun|society|verdad|真相|本当/ほんとう|حَقِيقَة|
+lie|noun|society|mentira|谎言|嘘/うそ|كَذِب|🤥
+idea|noun|work|idea|主意|考え/かんがえ|فِكْرَة|💡
+help|noun|work|ayuda|-|助け/たすけ|مُسَاعَدَة|🆘
+news|noun|society|noticia|新闻|ニュース|خَبَر|
+very|adv|grammar|muy|很;非常|とても|جِدًّا|
+more|adv|grammar|más|更|もっと|أَكْثَر|➕
+less|adv|grammar|menos|-|-|أَقَلّ|➖
+a little|adv|grammar|poco|一点|少し/すこし|قَلِيل|
+many|adj|grammar|mucho|多|沢山/たくさん|كَثِير|
+all|adj|grammar|todo|都|全部/ぜんぶ|كُلّ|
+nothing|pron|grammar|nada|-|-|-|
+something|pron|grammar|algo|-|何か/なにか|-|
+also|adv|grammar|también|也|も|أَيْضًا|
+only|adv|grammar|solo|只|だけ|فَقَطْ|
+maybe|adv|grammar|quizás;tal vez|也许|多分/たぶん|رُبَّمَا|
+because|conj|grammar|porque|因为|から|لِأَنَّ|
+if|conj|grammar|si|如果|もし|إِذَا|
+and|conj|grammar|y|和|と|وَ|
+or|conj|grammar|o|或者|または|أَوْ|
+with|prep|grammar|con|-|-|مَعَ|
+without|prep|grammar|sin|-|-|بِدُونِ|
+in|prep|place|en|在|-|فِي|
+on top of|prep|place|encima|-|上/うえ|فَوْقَ|⬆️
+under|prep|place|debajo|-|下/した|تَحْتَ|⬇️
+left|noun|place|izquierda|左|左/ひだり|يَسَار|⬅️
+right|noun|place|derecha|右|右/みぎ|يَمِين|➡️
+near|adv|place|cerca|近|近い/ちかい|قَرِيب|
+far|adj|place|lejos|远|遠い/とおい|بَعِيد|
+inside|adv|place|dentro|里面|中/なか|دَاخِل|
+outside|adv|place|fuera|外面/wai4 mian4|外/そと|خَارِج|
+although|conj|grammar|aunque|虽然|-|-|
+together|adv|social|juntos|一起|一緒に/いっしょに|مَعًا|
+sorry|intj|social|perdón|对不起|ごめんなさい|آسِف|🙇

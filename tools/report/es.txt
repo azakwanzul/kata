@@ -1,0 +1,3 @@
+spanish: 3477 words (477 core), 3217 with sentences, 385 with pictures, dictionary 109602
+core words without a sentence or a picture: 5
+extended words left out of the game, no sentence evidence for the meaning: 823

@@ -1,0 +1,3 @@
+mandarin: 2771 words (465 core), 2739 with sentences, 347 with pictures, dictionary 122531
+core words without a sentence or a picture: 4
+extended words left out of the game, no sentence evidence for the meaning: 8633

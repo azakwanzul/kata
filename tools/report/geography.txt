@@ -1,0 +1,69 @@
+197 countries, 180 with shape questions, 188 with capital questions
+rivers 38, mountains 25, seas and straits 58, cities 140, landmarks 88, Malaysia 16, US 50
+capital sources differ for 16, land borders unsure for 10
+capital sources differ: Chile uses Santiago; also named: Valparaíso
+land border unsure, kept out of questions: China with HK, MO
+capital not asked: Israel (status of the capital is disputed)
+capital not asked: Palestine (status of the capital is disputed)
+capital sources differ: Tanzania uses Dodoma; also named: Dar es Salaam
+land border unsure, kept out of questions: France with SR, BR
+land border unsure, kept out of questions: Suriname with FR, GF
+capital sources differ: Morocco uses Rabat; also named: Laayoune
+land border unsure, kept out of questions: Morocco with ES, EH
+shape not asked: Ukraine (outline differs between map sources)
+capital sources differ: South Africa uses Pretoria / Cape Town / Bloemfontein; also named: Johannesburg
+capital sources differ: Kazakhstan uses Astana; also named: Nur-Sultan
+land border unsure, kept out of questions: Brazil with FR, GF
+capital sources differ: Mongolia uses Ulaanbaatar; also named: Ulan Bator
+land border unsure, kept out of questions: Spain with MA, GI
+land border unsure, kept out of questions: Zambia with BW
+capital sources differ: Netherlands uses Amsterdam; also named: The Hague
+capital sources differ: Côte d'Ivoire uses Yamoussoukro; also named: Abidjan
+capital sources differ: Nigeria uses Abuja; also named: Lagos
+land border unsure, kept out of questions: Botswana with ZM
+shape not asked: San Marino (too scattered or tiny)
+capital not asked: San Marino (city state or same name)
+shape not asked: Monaco (too scattered or tiny)
+capital not asked: Monaco (city state or same name)
+land border unsure, kept out of questions: Algeria with EH
+capital sources differ: Burundi uses Gitega; also named: Bujumbura
+capital sources differ: Myanmar uses Naypyidaw; also named: Yangon
+capital sources differ: Andorra uses Andorra la Vella; also named: Andorra
+capital not asked: Yemen (two rival capitals in the sources)
+land border unsure, kept out of questions: Mauritania with EH
+capital not asked: Equatorial Guinea (capital moved in 2026, sources disagree)
+shape not asked: Vatican City (too scattered or tiny)
+capital not asked: Vatican City (city state or same name)
+no ISO code, map only: Siachen Glacier
+capital sources differ: Philippines uses Manila; also named: Baguio
+shape not asked: Bahamas (too scattered or tiny)
+capital sources differ: Japan uses Tokyo; also named: Kyoto
+shape not asked: Seychelles (too scattered or tiny)
+shape not asked: Kiribati (too scattered or tiny)
+capital sources differ: Kiribati uses South Tarawa; also named: Tarawa
+shape not asked: Marshall Islands (too scattered or tiny)
+shape not asked: Cabo Verde (too scattered or tiny)
+island sharing a country code, map only: Indian Ocean Territories
+capital not asked: Singapore (city state or same name)
+shape not asked: Tonga (too scattered or tiny)
+shape not asked: Solomon Islands (too scattered or tiny)
+shape not asked: Tuvalu (too scattered or tiny)
+shape not asked: Maldives (too scattered or tiny)
+shape not asked: Nauru (too scattered or tiny)
+capital not asked: Nauru (no official capital)
+shape not asked: Micronesia (too scattered or tiny)
+shape not asked: Vanuatu (too scattered or tiny)
+shape not asked: Palau (too scattered or tiny)
+capital sources differ: Palau uses Ngerulmud; also named: Melekeok
+island sharing a country code, map only: Coral Sea Islands
+no ISO code, map only: Spratly Islands
+island sharing a country code, map only: Clipperton Island
+island sharing a country code, map only: Ashmore and Cartier Islands
+no ISO code, map only: Bajo Nuevo Bank (Petrel Is.)
+no ISO code, map only: Serranilla Bank
+no ISO code, map only: Scarborough Reef
+mountains not found: Titiwangsa Mountains
+mountains not found: Apennines
+state capital not asked: Labuan (Wikidata Victoria | Natural Earth )
+state capital not asked: Kuala Lumpur (Wikidata  | Natural Earth )
+state capital not asked: Putrajaya (Wikidata  | Natural Earth )

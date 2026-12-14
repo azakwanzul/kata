@@ -1,0 +1,77 @@
+// Builds and runs one round. Works for any game that offers: items, skills(item), types, can(type, item, env), make(type, item, env)
+import { plan, record, level, retr, stability, keyOf, today } from './memory.js';
+
+export const ROUND = 15;
+const shuffle = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export const split = key => { const i = key.lastIndexOf('|'); return [key.slice(0, i), key.slice(i + 1)]; };
+
+const typesFor = (g, item, skill, env) => g.types.filter(t => t.skill === skill && g.can(t.id, item, env));
+
+/** Choose a question type: easy ones first, harder ones as the item gets stronger, and one not proven yet when possible. */
+export function pickType(g, env, item, skill, card, easy = false) {
+  const all = typesFor(g, item, skill, env); if (!all.length) return null;
+  const lv = level(card); let ok = all.filter(t => t.min <= lv); if (!ok.length) ok = [all.reduce((a, b) => b.min < a.min ? b : a)];
+  const proven = card ? Object.keys(card.ok) : [];
+  if (proven.length === 1 && ok.every(t => proven.includes(t.id))) { const nx = all.filter(t => !proven.includes(t.id)); if (nx.length) ok = [nx.reduce((a, b) => b.min < a.min ? b : a)]; }
+  const w = ok.map(t => { let x = t.w || 1; if (easy) x *= t.min ? 0.2 : 2; else { if (!proven.includes(t.id)) x *= 4; x *= lv >= 2 ? 0.4 + t.min : 1; } if (card?.lt === t.id) x *= 0.15; return x; });
+  let r = env.rng() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < ok.length; i++) if ((r -= w[i]) <= 0) return ok[i].id; return ok.at(-1).id;
+}
+
+export function buildRound(g, S, env, d) {
+  const p = plan(S, d, g), slots = [], used = new Set(), add = (key, kind) => { if (used.has(key)) return false; const [id, skill] = split(key), item = env.byId.get(id); if (!item || !typesFor(g, item, skill, env).length) return false; used.add(key); slots.push({ key, item, skill, kind }); return true; };
+  const oncePerItem = new Set(), addSpread = (key, kind) => { const id = split(key)[0]; if (oncePerItem.has(id)) return false; if (add(key, kind)) { oncePerItem.add(id); return true; } return false; };
+  for (const k of p.due) { if (slots.length >= ROUND) break; addSpread(k, 'due'); }
+  for (const k of p.due) { if (slots.length >= ROUND) break; add(k, 'due'); }
+  // weak: missed lately, not due yet, not seen today
+  const weak = Object.keys(S.cards).filter(k => { const c = S.cards[k]; return c.miss > 1 && c.day !== d && c.due > d && d - (c.lastMiss ?? -99) < 21; }).sort((a, b) => retr(S.cards[a], d) - retr(S.cards[b], d));
+  let n = 0; for (const k of weak) { if (slots.length >= ROUND - 2 || n >= 3) break; if (addSpread(k, 'weak')) n++; }
+  // new skills of items you already started (you know the flag, now the shape)
+  let sk = p.skillLeft; const budget = () => ROUND - slots.length;
+  if (budget() > 1 && sk > 0) for (const id of env.startedIds(S)) {
+    if (sk <= 0 || budget() < 3 || n >= 8) break; const item = env.byId.get(id); if (!item || oncePerItem.has(id)) continue; const sks = g.skills(item, env);
+    for (let i = 1; i < sks.length; i++) if (!S.cards[keyOf(id, sks[i])]) { const pr = S.cards[keyOf(id, sks[i - 1])]; if (pr && pr.day !== d && Object.keys(pr.ok).length >= 2 && stability(pr) > 2 && addSpread(keyOf(id, sks[i]), 'skill')) { sk--; n++; } break; }
+  }
+  // new items, each shown twice in the round
+  const room = Math.min(p.newLeft, Math.ceil(budget() / 2)), fresh = []; if (room > 0) for (const item of env.items) { if (fresh.length >= room) break; const sks = g.skills(item, env); if (!sks.length || sks.some(s => S.cards[keyOf(item.id, s)]) || oncePerItem.has(item.id)) continue; const key = keyOf(item.id, sks[0]); if (!typesFor(g, item, sks[0], env).length) continue; fresh.push({ key, item, skill: sks[0], kind: 'new' }); used.add(key); oncePerItem.add(item.id); }
+  // nothing else to do: light practice of the least certain items
+  const gap = ROUND - slots.length - fresh.length * 2, extra = []; if (gap > 0) { const ks = Object.keys(S.cards).filter(k => !used.has(k)).map(k => [k, retr(S.cards[k], d) + (S.cards[k].day === d ? 0.3 : 0) + env.rng() * 0.1]).sort((a, b) => a[1] - b[1]); const keep = slots.length; for (const [k] of ks) { if (slots.length - keep >= gap) break; addSpread(k, 'extra'); } for (const [k] of ks) { if (slots.length - keep >= gap) break; add(k, 'extra'); } extra.push(...slots.splice(keep)); const base = [...slots, ...extra]; for (let i = 0; base.length > 3 && extra.length < gap; i++) extra.push({ ...base[i % base.length], kind: 'extra' }); }
+  // order: known items mixed with first looks, second looks later
+  const seconds = fresh.map(s => ({ ...s, kind: 'second' })).slice(0, ROUND - slots.length - extra.length - fresh.length), known = shuffle(slots, env.rng), q = [], half = Math.ceil((known.length + extra.length) / 2), A = known.slice(0, half), B = [...known.slice(half), ...extra];
+  const mix = (x, y) => { const o = []; x = [...x]; y = [...y]; while (x.length || y.length) { if (x.length && (!y.length || x.length >= y.length)) o.push(x.shift()); else o.push(y.shift()); } return o; };
+  q.push(...mix(A, fresh), ...mix(seconds, B));
+  for (let i = 1; i < q.length; i++) if (q[i].item === q[i - 1].item) { const j = q.findIndex((s, m) => m > i && s.item !== q[i].item && q[m + 1]?.item !== q[i].item); if (j > 0) [q[i], q[j]] = [q[j], q[i]]; }
+  return { q, pos: 0, points: 0, combo: 0, bestCombo: 0, right: 0, total: 0, missed: new Map(), newIds: new Set(), log: [] };
+}
+
+// never the same item twice in a row when anything else is left
+function spread(R) { const prev = R.q[R.pos - 1], now = R.q[R.pos]; if (!now || !prev || now.item !== prev.item) return; const j = R.q.findIndex((s, i) => i > R.pos && s.item !== prev.item); if (j > 0) R.q.splice(R.pos, 0, R.q.splice(j, 1)[0]); else if (now.kind === 'again' || now.kind === 'extra') R.q.length = R.pos; }
+
+/** The question for the current slot (cached so a redraw does not change it). */
+export function current(R, g, S, env) {
+  const s = R.q[R.pos]; if (!s) return null;
+  if (!s.question) { const c = S.cards[s.key], t = pickType(g, env, s.item, s.skill, s.kind === 'second' || s.kind === 'again' ? { ...(c || { ok: {} }), lt: s.avoid ?? c?.lt } : c, s.kind === 'again'); s.question = g.make(t, s.item, env); s.question.type = t; }
+  return s.question;
+}
+
+export function answer(R, g, S, env, d, { correct, ms, confused }) {
+  const s = R.q[R.pos], t = s.question.type, first = !R.log.some(l => l.key === s.key), types = typesFor(g, s.item, s.skill, env).length;
+  const res = record(S, s.key, { type: t, correct, ms, d, repeat: s.kind === 'again', typeCount: types, confused });
+  const T = today(S, d);
+  if (res.isNew) { if (s.kind === 'new') { T.neu++; if (T.plus) T.plus = Math.max(0, T.plus - 1); S.meta.first.push(correct ? 1 : 0); if (S.meta.first.length > 40) S.meta.first.shift(); R.newIds.add(s.item.id); } else T.skl++; }
+  let gain = 0; R.total++;
+  if (correct) { R.combo++; R.right++; R.bestCombo = Math.max(R.bestCombo, R.combo); gain = 10 + Math.min(10, Math.floor(R.combo / 3) * 2); R.points += gain; } else R.combo = 0;
+  R.log.push({ key: s.key, type: t, correct, ms });
+  if (!correct) {
+    R.missed.set(s.key, s); const tries = R.q.filter((x, i) => i > R.pos && x.key === s.key).length;
+    if (tries < 2 && R.q.length < ROUND + 4) {
+      const again = () => ({ key: s.key, item: s.item, skill: s.skill, kind: 'again', avoid: t });
+      const drop = () => { for (const kind of ['extra', 'weak', 'due', 'skill']) for (let i = R.q.length - 1; i > R.pos + 3; i--) if (R.q[i].kind === kind && !R.q[i].question) return R.q.splice(i, 1); };
+      const left = R.q.length - R.pos - 1; let put = 0;
+      if (s.kind !== 'again') { R.q.splice(Math.min(R.pos + 4, R.q.length), 0, again()); put++; }                       // after three others
+      if ((left >= 6 || s.kind === 'again') && !(s.kind === 'again' && left < 1 && R.q.length >= ROUND + 3)) { R.q.splice(Math.max(R.pos + 2, R.q.length - 1), 0, again()); put++; }   // and near the end
+      while (put-- > 0 && R.q.length > ROUND) if (!drop()) break;
+      while (R.q.length > ROUND + 4) { const i = R.q.findLastIndex(x => x.kind === 'again' && !x.question); if (i <= R.pos) break; R.q.splice(i, 1); }
+    }
+  }
+  R.pos++; spread(R); return { ...res, gain, done: R.pos >= R.q.length, key: s.key, first };
+}
