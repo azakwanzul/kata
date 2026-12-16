@@ -7,9 +7,11 @@ Five small learning games in one site: Spanish, Mandarin, Japanese, Arabic and G
 <p><img src="docs/home.jpg" width="230" alt="Home screen with five games"> <img src="docs/mandarin.jpg" width="230" alt="Mandarin question with pinyin and a sounds like spelling"> <img src="docs/geography.jpg" width="230" alt="Geography question with four flags"></p>
 
 - **Over 11,000 words** with example sentences, and 197 countries plus landmarks, cities, rivers, mountains and seas.
+- **Typed answers** once you know a word. Small slips still count, and Arabic has its own on-screen keys.
+- **Overview** for every game: today, the week, and sections by topic or continent that you can practise on their own.
 - **Level test** in every game, so it skips what you already know.
 - **Grammar**: short notes and questions built from real sentences, 67 topics in four languages. The notes were written by Claude, an AI.
-- **Readable for beginners**: romaji for Japanese, pinyin and a "sounds like" line for Mandarin, optional Latin letters for Arabic.
+- **Readable for beginners**: romaji for Japanese, pinyin for Mandarin, "sounds like" lines for Mandarin and Spanish, optional Latin letters for Arabic.
 - **Spaced repetition** with the FSRS method, separate for each game.
 - **Private and offline**: no account, progress stays on your device, works without internet after the first visit.
 - **Locked and in sync**: opens with a code, and phone and computer share progress through a Google Sheet.
@@ -45,6 +47,8 @@ After changing the script, use **Deploy > Manage deployments > Edit > New versio
 | `js/memory.js` | Review timing, daily limits, streaks |
 | `js/engine.js` | Builds a round and scores it |
 | `js/place.js` | The level test |
+| `js/type.js` | Checks typed answers |
+| `js/sound.js`, `js/sound-es.js` | "Sounds like" spelling |
 | `js/sync.js`, `backend/Code.gs` | Sync between devices |
 | `js/lang.js`, `js/geo.js` | Questions and wrong options |
 | `games/index.js` | Settings of each game |

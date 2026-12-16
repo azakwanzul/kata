@@ -1,6 +1,7 @@
 // Questions for the four language games. Pure logic: returns plain objects, the screen code draws them.
 import { level } from './memory.js';
 import { keyOf } from './memory.js';
+const TYPE_ASK = { es: 'Type it in Spanish', zh: 'Type the pinyin. Tones are not needed', ja: 'Type it in romaji', ar: 'Type it in Arabic' };
 
 const shuffle = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -72,7 +73,7 @@ export function readingOptions(lang, item, env) {
 }
 
 const TYPES = [
-  { id: 'pic-word', skill: 'meaning', min: 0 }, { id: 'word-pic', skill: 'meaning', min: 0 }, { id: 'word-mean', skill: 'meaning', min: 0 }, { id: 'mean-word', skill: 'meaning', min: 1 }, { id: 'gap', skill: 'meaning', min: 1, w: 1.3 },
+  { id: 'pic-word', skill: 'meaning', min: 0 }, { id: 'word-pic', skill: 'meaning', min: 0 }, { id: 'word-mean', skill: 'meaning', min: 0 }, { id: 'mean-word', skill: 'meaning', min: 1 }, { id: 'gap', skill: 'meaning', min: 1, w: 1.3 }, { id: 'type', skill: 'meaning', min: 2, w: 1.5, typed: 1 },
   { id: 'read', skill: 'reading', min: 0 }, { id: 'read-word', skill: 'reading', min: 1 },
   { id: 'let-sound', skill: 'letter', min: 0 }, { id: 'sound-let', skill: 'letter', min: 0 }, { id: 'gram', skill: 'grammar', min: 0 }, { id: 'gram-full', skill: 'grammar', min: 1 }];
 
@@ -86,6 +87,7 @@ export function langGame(lang) {
     can(t, item, env) {
       if (item.gram || t.startsWith('gram')) return !!item.gram && t.startsWith('gram');
       if (item.letter) return t === 'let-sound' || t === 'sound-let';
+      if (t === 'type') return env.settings.typing !== 'off' && !!(lang === 'zh' ? item.r : lang === 'ja' ? item.t : item.w);
       switch (t) { case 'pic-word': case 'word-pic': return !!item.pic; case 'word-mean': case 'mean-word': return true; case 'gap': return !!env.sents?.[item.id]; case 'read': case 'read-word': return hasReading(item) && env.settings.readings !== false; } return false;
     },
     make(t, item, env) {
@@ -95,6 +97,7 @@ export function langGame(lang) {
       const hints = !(lv >= 3);
       if (item.letter) { const same = env.letters.filter(x => x !== item && x.set === item.set && x.t !== item.t), conf = c?.conf || {}; same.sort((a, b) => score(b) - score(a)); function score(x) { x._r ??= 0; return (conf[x.id] || 0) * 3 + (lang === 'ar' && skeleton(x.w) === skeleton(item.w) ? 2.5 : 0) + (Math.abs(x._i - item._i) < 12 ? 1.2 : 0) + ((x._i * 7919 + item._i * 31 + (env.S.meta.points % 97)) % 10) / 5; } const bad = []; for (const x of same) if (!bad.some(y => y.t === x.t)) { bad.push(x); if (bad.length === 3) break; } const L = x => ({ kind: 'letter', id: x.id, item: x }), S = x => ({ kind: 'text', id: x.id, text: x.t, rom: 1 });
         return t === 'let-sound' ? { ask: 'What sound is this?', prompt: L(item), grid: 1, ...opt(bad.map(S), S(item), env) } : { ask: 'Which letter makes this sound?', prompt: { kind: 'text', text: item.t, rom: 1, big: 1 }, grid: 1, ...opt(bad.map(L), L(item), env) }; }
+      if (t === 'type') return { ask: TYPE_ASK[lang], typed: 1, skill: 'meaning', prompt: { kind: 'text', text: item.g, pic: item.pic, big: 1 }, note: lang === 'ar' && item.pos === 'verb' ? 'For verbs, the dictionary form: he did it.' : '', hints: false, opts: [], a: -1 };
       switch (t) {
         case 'pic-word': return { ask: 'Pick the word', prompt: P(item), hints, ...opt(distract(lang, item, env, 'word').map(W), W(item), env) };
         case 'word-pic': return { ask: 'Pick the picture', prompt: W(item), hints, grid: 1, ...opt(distract(lang, item, env, 'pic').map(P), P(item), env) };

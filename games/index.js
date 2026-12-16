@@ -2,9 +2,9 @@
 import { langGame } from '../js/lang.js';
 import { geoGame } from '../js/geo.js';
 
-const common = { newPerDay: 8 };
+const common = { newPerDay: 8, typing: 'more' };
 export const GAMES = {
-  spanish: { id: 'spanish', name: 'Spanish', mark: 'ñ', lang: 'es', tag: 'es', unit: 'words', ...langGame('es'), defaults: { ...common } },
+  spanish: { id: 'spanish', name: 'Spanish', mark: 'ñ', lang: 'es', tag: 'es', unit: 'words', ...langGame('es'), defaults: { ...common, sounds: true } },
   mandarin: { id: 'mandarin', name: 'Mandarin', mark: '字', lang: 'zh', tag: 'zh-Hans', unit: 'words', font: 'mandarin', ...langGame('zh'), defaults: { ...common, pinyin: 'first', sounds: true, readings: false } },
   japanese: { id: 'japanese', name: 'Japanese', mark: 'あ', lang: 'ja', tag: 'ja', unit: 'words', font: 'japanese', starter: ['hiragana', 'katakana'], ...langGame('ja'), defaults: { ...common, romaji: 'first', furigana: 'fade', readings: false, starter: [] } },
   arabic: { id: 'arabic', name: 'Arabic', mark: 'ع', lang: 'ar', tag: 'ar', rtl: true, unit: 'words', font: 'arabic', starter: ['letters'], ...langGame('ar'), defaults: { ...common, harakat: 'always', translit: 'off', readings: true, starter: [] } },

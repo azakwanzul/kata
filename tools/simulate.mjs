@@ -14,7 +14,7 @@ export function play(g, data, who, days, { seed = 7, gap = null, S = freshState(
       const R = buildRound(g, S, env, d); let last; if (!R.q.length) break;
       while (R.pos < R.q.length) {
         const q = current(R, g, S, env), s = R.q[R.pos]; if (last === s.key) dupes++; last = s.key;
-        if (q.a >= 0) { const o = q.opts; if (o.length !== 4 || new Set(o.map(x => x.id)).size !== 4 || !o[q.a]) { bad++; if (bad < 4) console.log('BAD', g.id, q.type, s.key, o.length); } }
+        globalThis.TY ??= {}; const ty = TY[g.id] ??= [0, 0]; ty[1]++; if (q.typed) ty[0]++; if (q.a >= 0) { const o = q.opts; if (o.length !== 4 || new Set(o.map(x => x.id)).size !== 4 || !o[q.a]) { bad++; if (bad < 4) console.log('BAD', g.id, q.type, s.key, o.length); } }
         const m = mind[s.key] ??= { s: 0, at: d, hard: .6 + rng() * .9, known: rng() < W.know }, p = m.known ? .95 : m.s ? Math.exp(-(d - m.at) / (m.s * 5)) * (1 - W.slip) : 0, chance = p + (1 - p) * (q.a < 0 ? .05 : .28), ok = rng() < chance;
         const wrong = ok ? null : q.a >= 0 ? q.opts.filter((_, j) => j !== q.a)[rng() * 3 | 0].id : null;
         const res = answer(R, g, S, env, d, { correct: ok, ms: (2200 + rng() * 2600) * (p > .8 ? .8 : 1.5), confused: wrong });
@@ -44,3 +44,5 @@ if (process.argv[1].endsWith('simulate.mjs')) {
   const after = JSON.stringify(play(GAMES.arabic, datas.arabic, 'poor', 10, { S: st.arabic }).S); say(`games kept apart: ${alone === after && !['mandarin', 'japanese', 'geography'].some(id => before[id] !== JSON.stringify(st[id])) ? 'yes (Arabic played after 30 days of Spanish is identical to Arabic played alone)' : 'NO'}`);
   fs.writeFileSync(new URL('./report/simulation.txt', import.meta.url), rep.join('\n'));
 }
+
+console.log('typed answers, share of all questions in 30 days: ' + Object.entries(TY).map(([k, v]) => `${k} ${(v[0] / v[1] * 100).toFixed(0)}%`).join(', '));

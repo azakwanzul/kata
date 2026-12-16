@@ -7,7 +7,8 @@ const TYPES = [
   { id: 'shape-name', skill: 'shape', min: 0 }, { id: 'name-shape', skill: 'shape', min: 0 },
   { id: 'cap-of', skill: 'capital', min: 0 }, { id: 'of-cap', skill: 'capital', min: 0 },
   { id: 'fname', skill: 'name', min: 0 }, { id: 'name-f', skill: 'name', min: 0 },
-  { id: 'pin-name', skill: 'place', min: 0 }, { id: 'name-pin', skill: 'place', min: 0 }, { id: 'photo-name', skill: 'place', min: 0 }, { id: 'name-photo', skill: 'place', min: 0 }];
+  { id: 'pin-name', skill: 'place', min: 0 }, { id: 'name-pin', skill: 'place', min: 0 }, { id: 'photo-name', skill: 'place', min: 0 }, { id: 'name-photo', skill: 'place', min: 0 },
+  ...['flag', 'location', 'capital', 'place'].map(s => ({ id: 'type-' + s, skill: s, min: 2, w: 1.5, typed: 1 }))];
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
 /** How wide the map has to be to show all these places, and the smallest gap between two of their numbers as a share of it. */
@@ -43,10 +44,12 @@ export function geoGame() {
     skills(x, env) { if (env.check?.has(x.id)) return this.all(x, env).slice(-1); return this.all(x, env).filter(s => !env.skip?.(x, s)); },
     all(x, env) { if (C(x)) return ['flag', 'location', x.nosh ? 0 : 'shape', x.nocap ? 0 : 'capital', env.settings.names && x.ln?.[env.settings.names] ? 'name' : 0].filter(Boolean); if (state(x)) return ['location', x.nosh ? 0 : 'shape', x.nocap ? 0 : 'capital'].filter(Boolean); return ['place']; },
     can(t, x, env) {
+      if (t.startsWith('type-')) return env.settings.typing !== 'off' && (t === 'type-flag' ? C(x) && !x.twin?.length : t === 'type-location' ? C(x) || state(x) : t === 'type-capital' ? !!x.cap?.length && !x.nocap : !C(x) && !state(x));
       switch (t) { case 'flag-name': case 'name-flag': return C(x); case 'map-name': case 'name-tap': return C(x) || state(x); case 'borders': return (C(x) || x.pack === 'us') && x.nb?.length > 0 && x.nb.length < 12; case 'shape-name': case 'name-shape': return (C(x) || state(x)) && !x.nosh; case 'cap-of': case 'of-cap': return !!x.cap?.length && !x.nocap; case 'fname': case 'name-f': return C(x) && !!env.settings.names && !!x.ln?.[env.settings.names]; case 'pin-name': return ['city', 'river', 'mountain', 'sea'].includes(x.pack); case 'name-pin': return ['city', 'river', 'mountain', 'sea'].includes(x.pack); case 'photo-name': case 'name-photo': return x.pack === 'landmark'; } return false;
     },
     make(t, x, env) {
       const noun = state(x) ? 'state' : 'country', map = state(x) ? x.pack : 'world';
+      if (t.startsWith('type-')) { const skill = t.slice(5), base = { typed: 1, skill, opts: [], a: -1 }; if (skill === 'capital') return { ...base, ask: x.cap.length > 1 ? `Type a capital of ${x.n}` : `Type the capital of ${x.n}`, prompt: { kind: C(x) ? 'flag' : 'shape', item: x, label: 1 } }; const b = this.make(skill === 'flag' ? 'flag-name' : skill === 'location' ? 'map-name' : x.pack === 'landmark' ? 'photo-name' : 'pin-name', x, env); return { ...base, ask: b.ask + ' Type the name', prompt: b.prompt }; }
       switch (t) {
         case 'flag-name': case 'name-flag': { const L = pick(x, env, 'flag', o => (x.look?.includes(o.id) ? 5 : 0) + region(x, o) + known(o, env), o => !x.twin?.includes(o.id)); return t === 'flag-name' ? { ask: 'Whose flag is this?', prompt: { kind: 'flag', item: x }, ...names(x, L, env) } : { ask: 'Pick the flag', prompt: { kind: 'text', text: x.n, big: 1 }, ...things('flag', x, L, env) }; }
         case 'map-name': return { ask: `Which ${noun} is highlighted?`, prompt: { kind: 'map', map, item: x }, ...names(x, pick(x, env, 'location', o => close(x, o) * 1.3 + region(x, o)), env) };

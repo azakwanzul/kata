@@ -10,7 +10,7 @@ const typesFor = (g, item, skill, env) => g.types.filter(t => t.skill === skill 
 /** Choose a question type: easy ones first, harder ones as the item gets stronger, and one not proven yet when possible. */
 export function pickType(g, env, item, skill, card, easy = false) {
   const all = typesFor(g, item, skill, env); if (!all.length) return null;
-  const lv = level(card); let ok = all.filter(t => t.min <= lv); if (!ok.length) ok = [all.reduce((a, b) => b.min < a.min ? b : a)];
+  const lv = level(card), min = t => t.typed && env.settings.typing === 'more' ? 1 : t.min; let ok = all.filter(t => min(t) <= lv); if (!ok.length) ok = [all.reduce((a, b) => b.min < a.min ? b : a)];
   const proven = card ? Object.keys(card.ok) : [];
   if (proven.length === 1 && ok.every(t => proven.includes(t.id))) { const nx = all.filter(t => !proven.includes(t.id)); if (nx.length) ok = [nx.reduce((a, b) => b.min < a.min ? b : a)]; }
   const w = ok.map(t => { let x = t.w || 1; if (easy) x *= t.min ? 0.2 : 2; else { if (!proven.includes(t.id)) x *= 4; x *= lv >= 2 ? 0.4 + t.min : 1; } if (card?.lt === t.id) x *= 0.15; return x; });
@@ -48,6 +48,22 @@ export function buildRound(g, S, env, d) {
 }
 /** A round on chosen items only, for practice. */
 export function practice(g, items, n = 10) { const q = []; for (let i = 0; i < n && items.length; i++) { const item = items[i % items.length]; q.push({ key: keyOf(item.id, 'grammar'), item, skill: 'grammar', kind: 'drill' }); } return roundOf(q); }
+/** Typed answers only, on things you have already got right. */
+export function typingRound(g, S, env, d, n = 10) {
+  const ks = Object.keys(S.cards).filter(k => { const c = S.cards[k]; return Object.keys(c.ok).length && typedType(g, k, env); }).map(k => [k, retr(S.cards[k], d) + (S.cards[k].ok[typedType(g, k, env)] ? .4 : 0) + (S.cards[k].day === d ? .2 : 0) + env.rng() * .15]).sort((a, b) => a[1] - b[1]), q = [], ids = new Set();
+  for (const [key] of ks) { const [id, skill] = split(key); if (ids.has(id)) continue; ids.add(id); q.push({ key, item: env.byId.get(id), skill, kind: 'drill', force: typedType(g, key, env) }); if (q.length === n) break; } return roundOf(q);
+}
+const typedType = (g, key, env) => { const [id, skill] = split(key), x = env.byId.get(id); return x && g.types.find(t => t.typed && t.skill === skill && g.can(t.id, x, env))?.id; };
+/** A round inside one section: what you met there and find hardest, plus up to five new ones. */
+export function sectionRound(g, S, env, d, items) {
+  const met = [], fresh = [], skipped = [];
+  for (const x of items) { const sk = g.all ? g.all(x, env) : g.skills(x, env), has = sk.filter(s => S.cards[keyOf(x.id, s)]), no = sk.filter(s => !S.cards[keyOf(x.id, s)] && typesFor(g, x, s, env).length);
+    for (const s of has) if (typesFor(g, x, s, env).length) met.push([keyOf(x.id, s), x, s]); if (!no.length || (has.length && no.length && S.cards[keyOf(x.id, has.at(-1))].day === d)) continue; const s = no.find(s => !env.skip?.(x, s)); if (s) fresh.push([keyOf(x.id, s), x, s]); else if (!has.length) skipped.push([keyOf(x.id, no[0]), x, no[0]]); }
+  met.sort((a, b) => score(a[0]) - score(b[0])); function score(k) { const c = S.cards[k]; return retr(c, d) + (c.day === d ? .3 : 0); }
+  const ids = new Set(), slot = kind => ([key, item, skill]) => ({ key, item, skill, kind }), one = l => l.filter(([, x]) => !ids.has(x.id) && ids.add(x.id)), nu = one(fresh).slice(0, met.length > 4 ? 4 : 6), check = shuffle(one(skipped), env.rng).slice(0, nu.length < 3 ? 12 : 3), old = one(met).slice(0, Math.max(0, ROUND - nu.length * 2 - check.length)), mid = shuffle([...old.map(slot('extra')), ...check.map(slot('new'))], env.rng), h = mid.length >> 1;
+  const q = [...shuffle([...mid.slice(0, h), ...nu.map(slot('new'))], env.rng), ...shuffle([...mid.slice(h), ...nu.map(slot('second'))], env.rng)];
+  for (let i = 1; i < q.length; i++) if (q[i].item === q[i - 1].item) { const j = q.findIndex((s, m) => m > i && s.item !== q[i].item); if (j > 0) [q[i], q[j]] = [q[j], q[i]]; } return roundOf(q);
+}
 const roundOf = q => {
   return { q, pos: 0, points: 0, combo: 0, bestCombo: 0, right: 0, total: 0, missed: new Map(), newIds: new Set(), log: [] };
 };
@@ -58,7 +74,7 @@ function spread(R) { if (R.q[R.pos]?.kind === 'drill') return; const prev = R.q[
 /** The question for the current slot (cached so a redraw does not change it). */
 export function current(R, g, S, env) {
   const s = R.q[R.pos]; if (!s) return null;
-  if (!s.question) { const c = S.cards[s.key], t = pickType(g, env, s.item, s.skill, s.kind === 'second' || s.kind === 'again' ? { ...(c || { ok: {} }), lt: s.avoid ?? c?.lt } : c, s.kind === 'again'); s.question = g.make(t, s.item, env); s.question.type = t; }
+  if (!s.question) { const c = S.cards[s.key], t = s.force || pickType(g, env, s.item, s.skill, s.kind === 'second' || s.kind === 'again' ? { ...(c || { ok: {} }), lt: s.avoid ?? c?.lt } : c, s.kind === 'again'); s.question = g.make(t, s.item, env); s.question.type = t; }
   return s.question;
 }
 
