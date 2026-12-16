@@ -3,7 +3,7 @@ import { freshState } from './memory.js';
 const open = name => new Promise((ok, no) => { const r = indexedDB.open(name, 1); r.onupgradeneeded = () => r.result.createObjectStore('s'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 const run = async (name, mode, fn) => { const db = await open(name); try { return await new Promise((ok, no) => { const t = db.transaction('s', mode), q = fn(t.objectStore('s')); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error); }); } finally { db.close(); } };
 const db = g => 'kata-' + g;
-export async function load(g) { const v = await run(db(g), 'readonly', s => s.get('state')).catch(() => null), f = freshState(); return v ? { cards: v.cards || {}, meta: { ...f.meta, ...v.meta }, settings: v.settings || {} } : f; }
+export async function load(g) { await queue[g]; const v = await run(db(g), 'readonly', s => s.get('state')).catch(() => null), f = freshState(); return v ? { cards: v.cards || {}, meta: { ...f.meta, ...v.meta }, settings: v.settings || {} } : f; }
 const queue = {};
 export const save = (g, S) => { const copy = structuredClone(S); return queue[g] = (queue[g] || Promise.resolve()).then(() => run(db(g), 'readwrite', s => s.put(copy, 'state'))).catch(e => console.warn('could not save', e)); };
 export const reset = async g => { await queue[g]; await new Promise((ok, no) => { const r = indexedDB.deleteDatabase(db(g)); r.onsuccess = ok; r.onerror = () => no(r.error); r.onblocked = ok; }); };

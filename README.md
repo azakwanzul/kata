@@ -10,6 +10,7 @@ Five small learning games in one site: Spanish, Mandarin, Japanese, Arabic and G
 - **Readable for beginners**: romaji for Japanese, pinyin and a "sounds like" line for Mandarin, Latin letters for Arabic.
 - **Spaced repetition** with the FSRS method, separate for each game.
 - **Private and offline**: no account, progress stays on your device, works without internet after the first visit.
+- **Optional sync** between phone and computer, through a Google Sheet you own.
 - Plain HTML, CSS and JavaScript. No framework, and no build step for the app.
 
 On an iPhone, open the link in Safari, then Share, Add to Home Screen.
@@ -22,6 +23,18 @@ python3 -m http.server 5178
 
 Run that inside the project folder, then open http://localhost:5178. Progress is saved in that browser only. In Settings, Save a backup moves it to another device or address.
 
+## Sync phone and computer
+
+Progress is kept in your own Google Sheet, through the small script in `backend/Code.gs`.
+
+1. Create a Google Sheet, then open **Extensions > Apps Script**.
+2. Replace everything there with [`backend/Code.gs`](backend/Code.gs) and save.
+3. **Deploy > New deployment > Web app**. Execute as: **Me**. Who has access: **Anyone**. Allow access when Google asks.
+4. Copy the web app address (ending in `/exec`). That is your sync code.
+5. In Kata open **Sync phone and computer** on the home page, paste the code and press **Connect**. Do the same on your other device. On iPhone, do it inside the Kata icon, not in Safari.
+
+Keep the code private and never commit it: anyone who has it can read and change your progress. After changing the script, use **Deploy > Manage deployments > Edit > New version**, which keeps the same address.
+
 ## Folders
 
 | Where | What |
@@ -29,6 +42,7 @@ Run that inside the project folder, then open http://localhost:5178. Progress is
 | `index.html`, `css/`, `js/` | The app |
 | `js/memory.js` | Review timing, daily limits, streaks |
 | `js/engine.js` | Builds a round and scores it |
+| `js/sync.js`, `backend/Code.gs` | Sync between devices |
 | `js/lang.js`, `js/geo.js` | Questions and wrong options |
 | `games/index.js` | Settings of each game |
 | `data/`, `img/`, `fonts/` | Everything the games show, made by `tools/` |
