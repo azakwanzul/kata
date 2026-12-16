@@ -4,7 +4,7 @@ import { buildRound, current, answer, split } from './engine.js';
 import { bare } from './lang.js';
 import * as store from './store.js';
 import { soundsLike } from './sound.js';
-import { merge, syncAll, talk, isAddress, isEmpty } from './sync.js';
+import { merge, syncAll, talk, SHEET } from './sync.js';
 import { mapView, around } from './map.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], main = $('#main'), top = $('#top');
@@ -28,16 +28,15 @@ function refreshEnv(data = E.data) { E = makeEnv(G, data, S); }
 const save = () => { dirty = true; return store.save(G.id, S); };
 
 // ---- keeping phone and computer in step, through a Google Sheet. Off until an address is added.
-let dirty = true, syncing = null, again = false, syncAt = 0, syncBad = '', syncUrl = null; const bad = { offline: 'You are offline. It will sync when you are back.', 'no answer': 'The sheet did not answer. It will try again.', busy: 'The sheet is busy. It will try again.', 'not kata': 'That address works, but it is not the Kata script.', invalid: 'The sheet refused the data.' };
-const clearSync = () => Promise.all(ORDER.flatMap(id => [store.app.set('base-' + id, null), store.app.set('pend-' + id, null)]));
+let dirty = true, syncing = null, again = false, syncAt = 0, syncBad = '', token = ''; const bad = { offline: 'You are offline. It will sync when you are back.', 'no answer': 'The sheet did not answer. It will try again.', busy: 'The sheet is busy. It will try again.', 'not kata': 'The sheet did not answer. It will try again.', wrong: 'That is not the code.', wait: 'Too many wrong codes. Try again in an hour.', 'no code': 'No code is set yet. Type one in the Code tab of the Kata sync sheet, in cell B1.', invalid: 'The sheet refused the data.' };
 function sync() { // one at a time
   if (syncing) { again = true; return syncing; }
   return syncing = (async () => {
-    const url = syncUrl ??= await store.app.get('sync') || ''; if (!url) return; let moved = [];
+    if (!SHEET || !token) return; let moved = [];
     do { again = false; dirty = false; syncNote();
-      try { moved.push(...await syncAll(ORDER, { ask: talk(url), kv: store.app, get: id => G?.id === id && S ? S : store.load(id),
+      try { moved.push(...await syncAll(ORDER, { ask: b => talk({ ...b, token }), kv: store.app, get: id => G?.id === id && S ? S : store.load(id),
         put: (id, was, now) => locked(async () => { if (G?.id === id && S) { const n = merge(was, JSON.parse(JSON.stringify(S)), now); S.cards = n.cards; S.meta = n.meta; S.settings = n.settings; await store.save(id, S); } else await store.save(id, merge(was, JSON.parse(JSON.stringify(await store.load(id))), now)); }) })); syncAt = Date.now(); syncBad = ''; store.app.set('sync-at', syncAt); }
-      catch (e) { dirty = true; syncBad = bad[e.message] || 'Something in the sheet could not be read.'; again = false; if (!bad[e.message]) console.error(e); }
+      catch (e) { dirty = true; if (e.message === 'locked') { await setToken(''); setTimeout(route); return; } syncBad = bad[e.message] || 'Something in the sheet could not be read.'; again = false; if (!bad[e.message]) console.error(e); }
     } while (again);
     if (moved.length && state === 'idle') { const [id, page = ''] = location.hash.replace(/^#\/?/, '').split('/'); if (!id && $('.cards')) home(); else if (moved.includes(id) && G?.id === id) { refreshEnv(); if (!page && $('.hero')) hub(); } }
     if (moved.includes(G?.id) && state !== 'idle') stale = true;
@@ -46,19 +45,23 @@ function sync() { // one at a time
 let stale = false; const ago = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? 'just now' : m < 60 ? plural(m, 'minutes') + ' ago' : m < 1440 ? plural(Math.round(m / 60), 'hours') + ' ago' : plural(Math.round(m / 1440), 'days') + ' ago'; };
 const syncText = () => syncing ? 'Syncing…' : syncBad || (syncAt ? 'Synced ' + ago(syncAt) : 'Not synced yet');
 function syncNote() { $$('[data-sync]').forEach(e => e.textContent = syncText()); }
-async function syncPage() {
-  document.body.removeAttribute('data-game'); document.documentElement.removeAttribute('data-game'); bar(''); const url = syncUrl ??= await store.app.get('sync') || '';
-  main.innerHTML = `<h1>Sync phone and computer</h1>` + (url ? `<section class="hero" style="margin-top:14px"><b role="status" data-sync>${esc(syncText())}</b><p class="quiet small" style="margin:6px 0 0">It syncs by itself while you play and when you open or leave Kata. If you play on both, both count.</p><div class="row"><button class="btn go" type="button" id="now">Sync now</button><button class="btn" type="button" id="copy">Copy sync code</button><button class="btn danger" type="button" id="off">Turn off here</button></div></section>
-  <h2>Add another device</h2><p>Tap Copy sync code and send it to yourself. On the other device open Kata, go to this page and paste it there. On iPhone do this inside the Kata icon, not in Safari.</p><p class="quiet small">Keep the code private. Anyone who has it can see and change your progress.</p>` : `<p style="margin-top:12px">Your progress is kept in a Google Sheet that belongs to you. Paste your sync code here to connect this device.</p><label class="small quiet" for="code">Sync code</label><input class="search" id="code" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/…/exec"><p class="small" id="msg" role="status"></p><button class="btn go wide" type="button" id="on">Connect</button><p class="quiet small" style="margin-top:14px">No code yet? The <a href="https://github.com/azakwanzul/kata#sync-phone-and-computer" target="_blank" rel="noopener">setup steps</a> take about five minutes, once.</p>`);
-  if (url) { $('#now').onclick = () => sync(); $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(url); toast('Copied. Paste it in Kata on your other device.'); } catch { prompt_(url); } }; $('#off').onclick = async () => { await store.app.set('sync', ''); syncUrl = ''; syncAt = 0; syncBad = ''; await clearSync(); toast('Sync is off here. Your progress stays on this device.'); syncPage(); }; return; }
-  const on = $('#on'), msg = $('#msg'); on.onclick = async () => {
-    const t = $('#code').value.trim(); if (!isAddress(t)) { msg.textContent = 'That is not a sync code. It starts with https://script.google.com and ends with /exec.'; return; }
-    on.disabled = true; msg.textContent = 'Connecting…';
-    try { await talk(t)({ op: 'get', have: {} }); } catch (e) { on.disabled = false; msg.textContent = e.message === 'no answer' ? 'No answer. Check that Who has access is set to Anyone.' : bad[e.message] || 'That did not work.'; return; }
-    await clearSync(); await store.app.set('sync', t); syncUrl = t; const p = sync(); syncPage(); await p;
+function syncPage() {
+  document.body.removeAttribute('data-game'); document.documentElement.removeAttribute('data-game'); bar('');
+  if (!SHEET) { location.hash = '#/'; return; }
+  main.innerHTML = `<h1>Sync</h1><section class="hero" style="margin-top:14px"><b role="status" data-sync>${esc(syncText())}</b><p class="quiet small" style="margin:6px 0 0">It syncs by itself while you play and when you open or leave Kata. If you play on both phone and computer, both count.</p><div class="row"><button class="btn go" type="button" id="now">Sync now</button><button class="btn" type="button" id="lock">Lock this device</button></div></section><p class="quiet small">To change your code, edit cell B1 in the Code tab of your Kata sync sheet. Every device then asks for the new one.</p>`;
+  $('#now').onclick = () => sync(); $('#lock').onclick = async () => { if (syncing) await syncing; await setToken(''); route(); };
+}
+const setToken = t => { token = t; return store.app.set('token', t); };
+function lockPage() {
+  document.body.removeAttribute('data-game'); document.documentElement.removeAttribute('data-game'); top.innerHTML = ''; document.title = 'Kata';
+  main.innerHTML = `<form id="gate" style="max-width:340px;margin:18vh auto 0"><h1>Kata</h1><p style="margin-top:12px"><label for="code">Type your code to open it.</label></p><input class="search" id="code" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required><p class="small" id="msg" role="status"></p><button class="btn go wide" id="on">Open</button></form>`;
+  const on = $('#on'), msg = $('#msg'), code = $('#code'); code.focus();
+  $('#gate').onsubmit = async e => {
+    e.preventDefault(); on.disabled = true; msg.textContent = 'Checking…';
+    try { await setToken((await talk({ op: 'unlock', code: code.value })).token); } catch (e) { on.disabled = false; msg.textContent = e.message === 'offline' ? 'You are offline. Opening a new device needs internet once.' : e.message === 'no answer' ? 'No answer. Please try again.' : bad[e.message] || 'That did not work. Please try again.'; code.select(); return; }
+    syncBad = ''; msg.textContent = 'Getting your progress…'; await sync(); route();
   };
 }
-const prompt_ = t => { $('#copy').insertAdjacentHTML('afterend', `<input class="search" readonly value="${esc(t)}" aria-label="Sync code">`); $('input.search').select(); };
 function offline(g, data) { // quietly keep this game's pictures for use without internet
   if (!navigator.serviceWorker || offline[g.id]) return; offline[g.id] = 1;
   const files = g.geo ? ['countries', 'places', 'world', 'my', 'us', 'shapes', 'names'] : ['words', 'sent', ...(g.starter ? ['starter'] : [])], u = [...files.map(f => `data/${g.id}/${f}.json`), ...(g.font ? [`fonts/${g.font}.woff2`] : []), ...(g.geo ? [...data.packs.country.map(c => flag(c.id)), ...data.packs.landmark.map(l => `img/place/${l.img}`)] : new Set(data.words.filter(w => w.pic).map(w => `img/pic/${w.pic}.svg`)))];
@@ -94,7 +97,7 @@ const tabs = (g, at) => `<nav class="sub" aria-label="${g.name}">${[['', 'Play']
 
 async function home() {
   document.body.removeAttribute('data-game'); document.documentElement.removeAttribute('data-game'); bar('home'); const st = await Promise.all(ORDER.map(id => store.load(id)));
-  main.innerHTML = `<h1>Pick a game</h1><div class="cards">${ORDER.map((id, i) => { const g = GAMES[id], m = summary(st[i], D(), g); return `<a class="gcard" data-game="${id}" href="#/${id}"><span class="mark">${mark(g)}</span><span><b>${g.name}</b><span class="st">${m.started ? `${m.streak ? plural(m.streak, 'days') + ' in a row, ' : ''}${m.learned} learned` : 'Not started yet'}</span></span><span class="pill num">${!m.started ? 'Start' : m.due ? m.due + ' due' : 'Play'}</span></a>`; }).join('')}</div><p class="center small" style="margin-top:26px"><a href="#/sync">${syncUrl ? `<span data-sync>${esc(syncText())}</span>` : 'Sync phone and computer'}</a></p><p class="center small"><a href="#/about">About and credits</a></p>`;
+  main.innerHTML = `<h1>Pick a game</h1><div class="cards">${ORDER.map((id, i) => { const g = GAMES[id], m = summary(st[i], D(), g); return `<a class="gcard" data-game="${id}" href="#/${id}"><span class="mark">${mark(g)}</span><span><b>${g.name}</b><span class="st">${m.started ? `${m.streak ? plural(m.streak, 'days') + ' in a row, ' : ''}${m.learned} learned` : 'Not started yet'}</span></span><span class="pill num">${!m.started ? 'Start' : m.due ? m.due + ' due' : 'Play'}</span></a>`; }).join('')}</div>${SHEET ? `<p class="center small" style="margin-top:26px"><a href="#/sync"><span data-sync>${esc(syncText())}</span></a></p>` : ''}<p class="center small"><a href="#/about">About and credits</a></p>`;
 }
 
 function hub() {
@@ -235,19 +238,19 @@ function settings() {
   ${L === 'zh' ? pickOne('pinyin', 'Pinyin', 'The marks show the tone: ā high and flat, á rising, ǎ dipping, à falling', FADE) + tick('sounds', '1', 'Sounds like spelling', 'Under the pinyin, nǐhǎo is nee-haow. Say aow as in now, igh as in high, oh as in go, ah as in father. A close guide, not exact.', s.sounds !== false) : ''}${L === 'ja' ? pickOne('romaji', 'Romaji', 'Japanese in Latin letters', FADE) + pickOne('furigana', 'Furigana', 'Small kana above kanji', FADE) : ''}${L === 'ar' ? pickOne('harakat', 'Vowel marks', '', FADE) + pickOne('translit', 'Latin letters', '', FADE) : ''}
   ${L && L !== 'es' ? tick('readings', '1', 'Reading questions', L === 'zh' ? 'Pick the right pinyin and tone' : L === 'ja' ? 'Pick how a kanji word is read. Answers show romaji too.' : 'Pick the right vowels for a word without marks', s.readings !== false) : ''}${(G.starter || []).map(k => tick('starter', k, k === 'letters' ? 'Arabic alphabet pack' : k[0].toUpperCase() + k.slice(1) + ' pack', 'A few letters mixed into your rounds', s.starter.includes(k))).join('')}
   ${G.geo ? `<h2>What to play</h2>${Object.entries(PACKS).map(([k, n]) => tick('packs', k, n, `${E.data.packs[k].length} in all`, s.packs.includes(k))).join('')}${pickOne('names', 'Country names in another language', 'Adds name questions for countries you have met. Stays inside Geography.', [['', 'Off'], ['es', 'Spanish'], ['zh', 'Mandarin'], ['ja', 'Japanese'], ['ar', 'Arabic']])}` : tick('auto', '1', 'Move on after a right answer', 'Tap the answer card to stay longer', s.auto !== false)}
-  <h2>Your data</h2><p class="quiet small">${syncUrl ? 'Saved on this device and in your Google Sheet.' : `Saved on this device only. <a href="#/sync">Sync your phone and computer</a>, or move ${G.name} with a backup file.`}</p><div class="row"><button class="btn" type="button" id="ex">Save a backup</button><button class="btn" type="button" id="im">Load a backup</button><input type="file" id="file" accept="application/json,.json" hidden><button class="btn danger" type="button" id="rs">Reset ${G.name}</button></div><div id="ask2"></div>`;
+  <h2>Your data</h2><p class="quiet small">${SHEET ? 'Saved on this device and in your Google Sheet.' : `Saved on this device only. A backup file moves ${G.name} to another device.`}</p><div class="row"><button class="btn" type="button" id="ex">Save a backup</button><button class="btn" type="button" id="im">Load a backup</button><input type="file" id="file" accept="application/json,.json" hidden><button class="btn danger" type="button" id="rs">Reset ${G.name}</button></div><div id="ask2"></div>`;
   const set = (k, v) => { S.settings[k] = v; save(); refreshEnv(); };
   $$('[data-n]').forEach(b => b.onclick = () => { const v = Math.max(0, Math.min(40, E.settings.newPerDay + +b.dataset.n)); set('newPerDay', v); $('output').textContent = v; }); $$('[data-k]').forEach(b => b.onchange = () => set(b.dataset.k, b.value));
   $$('[data-t]').forEach(b => b.onchange = () => { const k = b.dataset.t, v = b.dataset.v; if (k === 'packs' || k === 'starter') { const c = new Set(E.settings[k]); b.checked ? c.add(v) : c.delete(v); if (k === 'packs' && !c.size) { b.checked = true; return toast('Keep at least one switched on.'); } set(k, [...c]); if (k === 'starter') S.meta.starterSeen = 1; } else set(k, b.checked); });
   $('#ex').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([store.pack(G.id, S)], { type: 'application/json' })); a.download = `kata-${G.id}-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
   const confirm = (text, yes, fn) => { $('#ask2').innerHTML = `<div class="hero" style="margin-top:14px" role="alertdialog" aria-label="Please confirm"><p style="margin:0">${text}</p><div class="row"><button class="btn danger" type="button" id="y">${yes}</button><button class="btn" type="button" id="n">Cancel</button></div></div>`; $('#n').focus(); $('#n').onclick = () => $('#ask2').innerHTML = ''; $('#y').onclick = fn; };
   $('#im').onclick = () => $('#file').click(); $('#file').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const n = store.unpack(G.id, await f.text()); confirm(`Replace your ${G.name} progress on this device with this backup? It holds ${Object.keys(n.cards).length.toLocaleString('en')} memory cards.`, 'Replace', async () => { S = n; S.meta.era = Date.now(); await save(); sync(); refreshEnv(); toast('Backup loaded.'); go(''); }); } catch (err) { toast(err.message, 5000); } };
-  $('#rs').onclick = () => confirm(`Erase all ${G.name} progress, points and settings ${syncUrl ? 'on every synced device' : 'on this device'}? The other games stay as they are. This cannot be undone.`, 'Erase', async () => { await store.reset(G.id); S = freshState(); if (syncUrl) { S.meta.era = Date.now(); await save(); sync(); } refreshEnv(); toast(`${G.name} was reset.`); go(''); });
+  $('#rs').onclick = () => confirm(`Erase all ${G.name} progress, points and settings ${token ? 'on every synced device' : 'on this device'}? The other games stay as they are. This cannot be undone.`, 'Erase', async () => { await store.reset(G.id); S = freshState(); if (token) { S.meta.era = Date.now(); await save(); sync(); } refreshEnv(); toast(`${G.name} was reset.`); go(''); });
 }
 
 async function about() {
   document.body.removeAttribute('data-game'); document.documentElement.removeAttribute('data-game'); bar(''); const L = (t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`, by = 'CC BY-SA 4.0';
-  main.innerHTML = `<h1>About Kata</h1><p style="margin-top:12px">Five separate games. Each keeps its own progress on this device. Nothing is sent anywhere unless you turn on sync, which keeps a copy in your own Google Sheet. Reviews are timed with the FSRS method: what you miss comes back sooner, what you know comes back later.</p>
+  main.innerHTML = `<h1>About Kata</h1><p style="margin-top:12px">Five separate games. Each keeps its own progress on this device. Nothing is sent anywhere except to your own Google Sheet, which keeps your devices in step. Reviews are timed with the FSRS method: what you miss comes back sooner, what you know comes back later.</p>
   <h2>Maps</h2><p>Borders follow Natural Earth exactly as its free map draws them, which shows who controls an area on the ground. It is not a view on who it belongs to. For example it draws Crimea with Russia and most of Western Sahara with Morocco. Palestine, Taiwan, Kosovo and Vatican City are included as places to learn. Capitals are not asked where they are disputed or where sources disagree. Ukraine is asked by flag and map, not by outline. Western Sahara is on the map but not asked, because the source draws only part of it.</p><p>Outlines show the main land, north up, each centred on its own country. They are not to scale with each other.</p>
   <h2>Words</h2><p>The first 450 to 500 words of each language were picked by hand and checked against a dictionary. The rest were chosen by frequency and kept only when real translated sentences support the meaning. Mistakes are still possible. Arabic vowel marks were compared between two sources, and words confirmed by only one say so. Sentences are written by Tatoeba volunteers.</p>
   <h2>Sources</h2><ul class="list small">${[[L('Wiktionary', 'https://www.wiktionary.org') + ' through ' + L('kaikki.org', 'https://kaikki.org'), 'Spanish and Arabic words, ' + by], [L('CC-CEDICT', 'https://cc-cedict.org'), 'Chinese dictionary, ' + by], [L('JMdict and KANJIDIC2', 'https://www.edrdg.org'), `Japanese dictionary, property of the Electronic Dictionary Research and Development Group, used under its licence, ${by}`], [L('complete-hsk-vocabulary', 'https://github.com/drkameleon/complete-hsk-vocabulary'), 'Word levels, MIT'], [L('Jonathan Waller’s JLPT lists', 'https://www.tanos.co.uk/jlpt/'), 'Word levels, CC BY'], [L('FrequencyWords', 'https://github.com/hermitdave/FrequencyWords'), 'Word order from OpenSubtitles, ' + by], [L('Tatoeba', 'https://tatoeba.org'), 'Sentences, CC BY 2.0 FR. Each one links to its page with its authors'], [L('OpenMoji', 'https://openmoji.org'), 'Pictures, ' + by], [L('Natural Earth', 'https://www.naturalearthdata.com'), 'Maps, population, public domain'], [L('Wikidata', 'https://www.wikidata.org'), 'Capitals, borders, languages, area, CC0'], [L('countries by mledoze', 'https://github.com/mledoze/countries'), 'Second check on capitals, borders and languages, Open Database License 1.0'], [L('flag-icons', 'https://github.com/lipis/flag-icons'), 'Flags, MIT'], [L('ts-fsrs', 'https://github.com/open-spaced-repetition/ts-fsrs'), 'Review timing, MIT'], [L('Hanken Grotesk and Noto', 'https://fonts.google.com/noto'), 'Fonts, SIL Open Font License']].map(([a, b]) => `<li><span>${a}</span><span class="g">${b}</span></li>`).join('')}</ul><p class="small quiet" style="margin-top:12px">Word lists, meanings and sentences were selected, shortened and joined for this app, and stay under the licences above.</p><h2>Landmark photos</h2><div id="ph" class="small quiet">Loading…</div>`;
@@ -257,18 +260,18 @@ async function about() {
 // ---- moving between screens
 let turn = 0; const PAGES = { '': hub, play, search, progress: progressPage, atlas, settings };
 async function route() {
-  const me = ++turn, [id, page = ''] = location.hash.replace(/^#\/?/, '').split('/'); state = 'idle'; clearTimeout(timer); scrollTo(0, 0);
+  const me = ++turn, [id, page = ''] = location.hash.replace(/^#\/?/, '').split('/'); state = 'idle'; clearTimeout(timer); scrollTo(0, 0); if (SHEET && !token) return lockPage();
   try {
     if (!id) { store.app.set('last', ''); await home(); } else if (id === 'about') await about(); else if (id === 'sync') await syncPage(); else if (GAMES[id]) {
       bar(id); document.body.dataset.game = id; if (G?.id !== id || !packs[id] || !E) { main.innerHTML = `<p class="quiet center">Opening ${GAMES[id].name}…</p>`; await open(id); } else store.app.set('last', id); if (me !== turn) return; if (stale) { stale = false; refreshEnv(); } document.documentElement.dataset.game = id; await (PAGES[page] || hub)();
     } else location.hash = '#/';
-    document.title = GAMES[id] ? `${GAMES[id].name} · Kata` : 'Kata'; if (syncUrl && page !== 'play' && (dirty || Date.now() - syncAt > 6e4) && !syncBad) sync();
+    document.title = GAMES[id] ? `${GAMES[id].name} · Kata` : 'Kata'; if (token && page !== 'play' && (dirty || Date.now() - syncAt > 6e4) && !syncBad) sync();
   } catch (e) { console.error(e); if (me === turn) main.innerHTML = `<div class="hero"><b>This could not be loaded.</b><p class="quiet">Check your internet connection. A game needs it the first time you open it.</p><button class="btn go" type="button" onclick="location.reload()">Try again</button></div>`; }
 }
 addEventListener('hashchange', route);
-document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'ask') t0 = -1e9; if (syncUrl && (document.hidden ? dirty : Date.now() - syncAt > 6e4)) sync(); });
-addEventListener('online', () => { if (syncUrl) sync(); });
-setInterval(() => { if (syncUrl && !document.hidden && navigator.onLine !== false && (dirty || Date.now() - syncAt > 12e4)) sync(); else syncNote(); }, 3e4); // by itself, also in the middle of a round // left mid question, so the time says nothing
-syncUrl = await store.app.get('sync') || ''; syncAt = await store.app.get('sync-at') || 0; if (syncUrl) sync();
+document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'ask') t0 = -1e9; if (token && (document.hidden ? dirty : Date.now() - syncAt > 6e4)) sync(); });
+addEventListener('online', () => { if (token) sync(); });
+setInterval(() => { if (token && !document.hidden && navigator.onLine !== false && (dirty || Date.now() - syncAt > 12e4)) sync(); else syncNote(); }, 3e4); // by itself, also in the middle of a round // left mid question, so the time says nothing
+token = await store.app.get('token') || ''; syncAt = await store.app.get('sync-at') || 0; if (token) sync();
 if (!location.hash) { const last = await store.app.get('last'); if (last && GAMES[last]) history.replaceState(null, '', '#/' + last); } route();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { }); navigator.storage?.persist?.().catch(() => { });

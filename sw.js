@@ -1,5 +1,5 @@
 // Offline support. App files: newest when online, saved copy when not. Data, pictures and fonts: saved once, then reused.
-const V = 'kata-v3', DATA = 'kata-data-v1';
+const V = 'kata-v4', DATA = 'kata-data-v1';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/engine.js', 'js/geo.js', 'js/lang.js', 'js/map.js', 'js/memory.js', 'js/sound.js', 'js/store.js', 'js/sync.js', 'games/index.js', 'vendor/ts-fsrs.js', 'fonts/ui.woff2', 'fonts/roman.woff2', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('kata-') && x !== V && x !== DATA).map(x => caches.delete(x)))).then(() => self.clients.claim())));

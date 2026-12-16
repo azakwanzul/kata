@@ -10,7 +10,7 @@ Five small learning games in one site: Spanish, Mandarin, Japanese, Arabic and G
 - **Readable for beginners**: romaji for Japanese, pinyin and a "sounds like" line for Mandarin, Latin letters for Arabic.
 - **Spaced repetition** with the FSRS method, separate for each game.
 - **Private and offline**: no account, progress stays on your device, works without internet after the first visit.
-- **Optional sync** between phone and computer, through a Google Sheet you own.
+- **Locked and in sync**: opens with a code, and phone and computer share progress through a Google Sheet.
 - Plain HTML, CSS and JavaScript. No framework, and no build step for the app.
 
 On an iPhone, open the link in Safari, then Share, Add to Home Screen.
@@ -23,17 +23,17 @@ python3 -m http.server 5178
 
 Run that inside the project folder, then open http://localhost:5178. Progress is saved in that browser only. In Settings, Save a backup moves it to another device or address.
 
-## Sync phone and computer
+## Lock and sync
 
-Progress is kept in your own Google Sheet, through the small script in `backend/Code.gs`.
+The live site is for its owner: it opens with a code, then keeps phone and computer in step through the owner's Google Sheet. The script in `backend/Code.gs` checks the code (10 wrong tries an hour at most), so neither the code nor any progress is in this repository. This lock protects the progress. The app itself is open source.
 
-1. Create a Google Sheet, then open **Extensions > Apps Script**.
-2. Replace everything there with [`backend/Code.gs`](backend/Code.gs) and save.
-3. **Deploy > New deployment > Web app**. Execute as: **Me**. Who has access: **Anyone**. Allow access when Google asks.
-4. Copy the web app address (ending in `/exec`). That is your sync code.
-5. In Kata open **Sync phone and computer** on the home page, paste the code and press **Connect**. Do the same on your other device. On iPhone, do it inside the Kata icon, not in Safari.
+To run your own copy without a lock, empty `SHEET` in `js/sync.js`. To use your own sheet:
 
-Keep the code private and never commit it: anyone who has it can read and change your progress. After changing the script, use **Deploy > Manage deployments > Edit > New version**, which keeps the same address.
+1. Create a Google Sheet, open **Extensions > Apps Script**, paste [`backend/Code.gs`](backend/Code.gs) and save.
+2. **Deploy > New deployment > Web app**. Execute as: **Me**. Who has access: **Anyone**.
+3. Put the web app address in `SHEET` in `js/sync.js` and open Kata once. A tab called **Code** appears in the sheet. Type your code in B1.
+
+After changing the script, use **Deploy > Manage deployments > Edit > New version**, which keeps the same address.
 
 ## Folders
 

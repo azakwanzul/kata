@@ -43,9 +43,11 @@ const through = async (bytes, t) => new Uint8Array(await new Response(new Blob([
 export async function squeeze(o) { const u = new TextEncoder().encode(JSON.stringify(o)); return typeof CompressionStream === 'undefined' ? 'js' + b64(u) : 'gz' + b64(await through(u, new CompressionStream('gzip'))); }
 export async function unsqueeze(s) { let u = Uint8Array.from(atob(s.slice(2)), c => c.charCodeAt(0)); if (s.startsWith('gz')) u = await through(u, new DecompressionStream('gzip')); const o = JSON.parse(new TextDecoder().decode(u)); if (!o?.state?.cards || !o.state.meta) throw new Error('damaged'); o.state.settings ||= {}; o.ids ||= []; return o; }
 
-export const isAddress = t => /^https:\/\/script\.google\.com\/(a\/(macros\/)?[\w.-]+\/)?(macros\/)?s\/[\w-]{20,}\/exec$/.test(t);
+// The address of the owner's sheet script. It is public: the script gives nothing without the owner's code.
+// Empty it to run Kata without a lock and without sync.
+export const SHEET = 'https://script.google.com/macros/s/AKfycbwdeRv83kcCi4WuBQ4zTFW-ZQ_5Bv2QhmYGXGb1o3DuWl-wFhHm3EsErYdBem4SRTf_/exec';
 /** Talk to the sheet. Sent as plain text, because Google's scripts do not answer the check browsers make before sending JSON. */
-export const talk = url => async body => {
+export const talk = async (body, url = SHEET) => {
   const stop = new AbortController(), t = setTimeout(() => stop.abort(), 40000); let r, o;
   try { r = await fetch(url, { method: 'POST', body: JSON.stringify(body), signal: stop.signal, credentials: 'omit' }); o = await r.json(); } catch { throw new Error(navigator.onLine === false ? 'offline' : 'no answer'); } finally { clearTimeout(t); }
   if (o?.app !== 'kata') throw new Error('not kata'); if (o.error) throw new Error(o.error); return o;
