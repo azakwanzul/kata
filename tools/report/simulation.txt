@@ -1,20 +1,20 @@
 game       learner  | items  learned | questions a day: first week, last week | right | most reviews in a day | most waiting, at end | looks per word in week 2-4: often missed, rarely missed
-spanish    good     |   225     186  |   48, 48                            | 88% | 21 | 0, 0 | -, 5.5 (56)
-spanish    average  |   124      94  |   34, 32                            | 83% | 22 | 0, 0 | -, 4.9 (16)
-spanish    poor     |    78      37  |   34, 34                            | 77% | 24 | 0, 0 | 24.7 (6), 4.0 (6)
-   two weeks away, then: 45+28 waiting, 45+27 waiting, 45+14 waiting, 45+3 waiting, 33+0 waiting, 20+0 waiting, 18+0 waiting, 14+0 waiting
-mandarin   good     |   151     131  |   50, 48                            | 87% | 34 | 0, 0 | -, 4.1 (56)
-mandarin   average  |    76      63  |   34, 32                            | 83% | 25 | 0, 0 | 9.0 (1), 3.6 (22)
-mandarin   poor     |    56      38  |   35, 32                            | 77% | 23 | 0, 0 | 18.0 (8), 4.5 (8)
-   two weeks away, then: 45+37 waiting, 45+27 waiting, 45+11 waiting, 43+0 waiting, 27+0 waiting, 9+0 waiting, 8+0 waiting, 18+0 waiting
-japanese   good     |   157     131  |   50, 48                            | 87% | 32 | 0, 0 | -, 4.4 (53)
-japanese   average  |    83      70  |   34, 32                            | 83% | 22 | 0, 0 | -, 4.1 (21)
-japanese   poor     |    52      28  |   35, 33                            | 76% | 22 | 0, 0 | 21.5 (6), 4.5 (4)
-   two weeks away, then: 45+34 waiting, 45+22 waiting, 45+12 waiting, 45+2 waiting, 38+0 waiting, 22+0 waiting, 7+0 waiting, 15+0 waiting
-arabic     good     |   180     150  |   49, 49                            | 87% | 28 | 0, 0 | 6.0 (1), 4.6 (61)
-arabic     average  |   100      86  |   34, 33                            | 83% | 20 | 0, 0 | -, 4.3 (18)
-arabic     poor     |    72      47  |   35, 32                            | 78% | 23 | 0, 0 | 32.0 (2), 4.6 (7)
-   two weeks away, then: 45+33 waiting, 45+21 waiting, 45+6 waiting, 35+0 waiting, 19+0 waiting, 15+0 waiting, 9+0 waiting, 13+0 waiting
+spanish    good     |   208     172  |   49, 48                            | 88% | 26 | 0, 0 | -, 5.4 (57)
+spanish    average  |   119      92  |   34, 31                            | 84% | 20 | 0, 0 | -, 5.2 (26)
+spanish    poor     |    63      33  |   34, 33                            | 79% | 26 | 0, 0 | 20.8 (8), 5.8 (8)  same twice in a row 1
+   two weeks away, then: 45+27 waiting, 45+19 waiting, 43+0 waiting, 31+0 waiting, 21+0 waiting, 11+0 waiting, 9+0 waiting, 16+0 waiting
+mandarin   good     |   215     179  |   48, 48                            | 89% | 23 | 0, 0 | -, 5.7 (74)
+mandarin   average  |   117      89  |   34, 33                            | 84% | 21 | 0, 0 | -, 4.2 (16)  same twice in a row 1
+mandarin   poor     |    68      34  |   34, 33                            | 78% | 26 | 0, 0 | 17.8 (5), 5.2 (9)
+   two weeks away, then: 45+31 waiting, 45+24 waiting, 45+18 waiting, 45+7 waiting, 42+0 waiting, 27+0 waiting, 13+0 waiting, 18+0 waiting
+japanese   good     |   205     165  |   49, 47                            | 88% | 27 | 0, 0 | 7.0 (1), 5.3 (49)
+japanese   average  |   118      87  |   34, 33                            | 84% | 23 | 0, 0 | -, 4.6 (21)
+japanese   poor     |    65      32  |   35, 33                            | 79% | 23 | 0, 0 | 16.8 (6), 5.9 (11)
+   two weeks away, then: 45+29 waiting, 45+13 waiting, 45+5 waiting, 30+0 waiting, 22+0 waiting, 8+0 waiting, 13+0 waiting, 17+0 waiting
+arabic     good     |   163     134  |   49, 48                            | 87% | 31 | 0, 0 | 8.0 (1), 4.8 (69)  same twice in a row 1
+arabic     average  |    87      68  |   34, 33                            | 83% | 23 | 0, 0 | 9.3 (3), 4.6 (21)
+arabic     poor     |    61      34  |   35, 33                            | 78% | 23 | 0, 0 | 19.2 (5), 4.8 (11)
+   two weeks away, then: 45+27 waiting, 45+18 waiting, 45+2 waiting, 42+0 waiting, 31+0 waiting, 12+0 waiting, 17+0 waiting, 14+0 waiting
 geography  good     |   160     135  |   49, 48                            | 87% | 32 | 0, 0 | 10.5 (2), 4.3 (69)
 geography  average  |    66      55  |   34, 32                            | 82% | 24 | 0, 0 | 7.7 (3), 3.8 (18)
 geography  poor     |    59      37  |   34, 31                            | 78% | 24 | 0, 0 | 19.4 (7), 3.9 (9)

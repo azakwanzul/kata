@@ -31,14 +31,15 @@ function near(lang, a, b) { // how easily are these two written words confused
 export function distract(lang, item, env, by, n = 3, sameSkill = 'meaning') {
   const conf = env.S.cards[keyOf(item.id, sameSkill)]?.conf || {}, R = env.rng, at = item._i, cand = [];
   for (const o of env.words) {
-    if (Math.abs(o._i - at) > 700 && !conf[o.id]) continue; if (by === 'pic' && !o.pic) continue; if (clash(item, o)) continue;
+    if (Math.abs(o._i - at) > 700 && !conf[o.id]) continue; if (by === 'pic' && !o.pic) continue; if (clash(item, o) || sameSound(lang, item, o)) continue;
     let s = R() * 1.6 + (conf[o.id] ? 3 + conf[o.id] : 0);
     s += o.pos === item.pos ? 3 : -2; if (item.top && o.top === item.top) s += 3; if (Math.abs(o._i - at) < 150) s += 0.8; if (env.S.cards[keyOf(o.id, 'meaning')]) s += 0.7;
     if (by === 'mean') s -= Math.abs(o.g.length - item.g.length) / 5 + (o.g.includes(',') !== item.g.includes(',') ? 1 : 0); else if (by === 'word') s += near(lang, item, o) - Math.abs(o.w.length - item.w.length) / 4;
     cand.push([s, o]);
   }
-  cand.sort((a, b) => b[0] - a[0]); const out = []; for (const [, o] of cand) { if (out.some(x => clash(x, o))) continue; out.push(o); if (out.length === n) break; } return out;
+  cand.sort((a, b) => b[0] - a[0]); const out = []; for (const [, o] of cand) { if (out.some(x => clash(x, o) || sameSound(lang, x, o))) continue; out.push(o); if (out.length === n) break; } return out;
 }
+const sameSound = (lang, a, b) => lang === 'ja' ? a.t === b.t : lang === 'zh' && a.r === b.r; // in romaji or pinyin alone they would look the same
 
 // ---- wrong readings
 const TM = ['āáǎà', 'ēéěè', 'īíǐì', 'ōóǒò', 'ūúǔù', 'ǖǘǚǜ'];
@@ -73,20 +74,23 @@ export function readingOptions(lang, item, env) {
 const TYPES = [
   { id: 'pic-word', skill: 'meaning', min: 0 }, { id: 'word-pic', skill: 'meaning', min: 0 }, { id: 'word-mean', skill: 'meaning', min: 0 }, { id: 'mean-word', skill: 'meaning', min: 1 }, { id: 'gap', skill: 'meaning', min: 1, w: 1.3 },
   { id: 'read', skill: 'reading', min: 0 }, { id: 'read-word', skill: 'reading', min: 1 },
-  { id: 'let-sound', skill: 'letter', min: 0 }, { id: 'sound-let', skill: 'letter', min: 0 }];
+  { id: 'let-sound', skill: 'letter', min: 0 }, { id: 'sound-let', skill: 'letter', min: 0 }, { id: 'gram', skill: 'grammar', min: 0 }, { id: 'gram-full', skill: 'grammar', min: 1 }];
 
 /** makes the rules object for one language */
 export function langGame(lang) {
   const hasReading = item => lang !== 'es' && (lang === 'ja' ? !!item.r && item.r.length > 1 : lang === 'ar' ? (item.rx || []).length >= 3 : !!item.r);
   const opt = (list, good, env) => { const o = shuffle([good, ...list], env.rng); return { opts: o, a: o.indexOf(good) }; };
   return {
-    lang, types: TYPES,
-    skills: (item, env) => item.letter ? ['letter'] : hasReading(item) && env.settings.readings !== false ? ['meaning', 'reading'] : ['meaning'],
+    lang, types: TYPES, adaptive: true,
+    skills: (item, env) => item.gram ? ['grammar'] : item.letter ? ['letter'] : hasReading(item) && env.settings.readings !== false ? ['meaning', 'reading'] : ['meaning'],
     can(t, item, env) {
+      if (item.gram || t.startsWith('gram')) return !!item.gram && t.startsWith('gram');
       if (item.letter) return t === 'let-sound' || t === 'sound-let';
-      switch (t) { case 'pic-word': case 'word-pic': return !!item.pic; case 'word-mean': case 'mean-word': return true; case 'gap': return !!env.sents?.[item.id]; case 'read': return hasReading(item); case 'read-word': return hasReading(item); } return false;
+      switch (t) { case 'pic-word': case 'word-pic': return !!item.pic; case 'word-mean': case 'mean-word': return true; case 'gap': return !!env.sents?.[item.id]; case 'read': case 'read-word': return hasReading(item) && env.settings.readings !== false; } return false;
     },
     make(t, item, env) {
+      if (item.gram) { const q = item.q[(env.S.cards[keyOf(item.id, 'grammar')]?.seen || 0) % item.q.length], full = t === 'gram-full', at = q.t[q.b], all = [at, ...q.o].map((f, i) => full ? { kind: 'gsent', id: i ? 'x' + i : item.id, s: { ...q, t: q.t.map((x, j) => j === q.b ? f : x) } } : { kind: 'gform', id: i ? 'x' + i : item.id, f });
+        return { ask: full ? 'Which sentence is right?' : 'Fill the gap', prompt: full ? { kind: 'text', text: q.en, big: 1 } : { kind: 'gap', s: q, item }, s: q, hints: false, grid: !full && all.every(x => x.f.at(-1).length < 14), ...opt(all.slice(1), all[0], env) }; }
       const c = env.S.cards[keyOf(item.id, item.letter ? 'letter' : t.includes('read') ? 'reading' : 'meaning')], lv = level(c), W = x => ({ kind: 'word', id: x.id, item: x }), M = x => ({ kind: 'text', id: x.id, text: x.g }), P = x => ({ kind: 'pic', id: x.id, pic: x.pic, label: x.g });
       const hints = !(lv >= 3);
       if (item.letter) { const same = env.letters.filter(x => x !== item && x.set === item.set && x.t !== item.t), conf = c?.conf || {}; same.sort((a, b) => score(b) - score(a)); function score(x) { x._r ??= 0; return (conf[x.id] || 0) * 3 + (lang === 'ar' && skeleton(x.w) === skeleton(item.w) ? 2.5 : 0) + (Math.abs(x._i - item._i) < 12 ? 1.2 : 0) + ((x._i * 7919 + item._i * 31 + (env.S.meta.points % 97)) % 10) / 5; } const bad = []; for (const x of same) if (!bad.some(y => y.t === x.t)) { bad.push(x); if (bad.length === 3) break; } const L = x => ({ kind: 'letter', id: x.id, item: x }), S = x => ({ kind: 'text', id: x.id, text: x.t, rom: 1 });

@@ -66,7 +66,7 @@ export function record(S, key, { type, correct, ms = 5000, d, repeat = false, ty
 export const REVIEW_CAP = 45;
 export function plan(S, d, cfg = {}) {
   const T = S.meta.days[d] || { rev: 0, neu: 0, skl: 0, plus: 0 }, due = [];
-  for (const k in S.cards) if (S.cards[k].due <= d) due.push(k);
+  const noRead = (S.settings.readings ?? cfg.defaults?.readings) === false; for (const k in S.cards) if (S.cards[k].due <= d && !(noRead && k.endsWith('|reading'))) due.push(k);
   due.sort((a, b) => retr(S.cards[a], d) - retr(S.cards[b], d));                   // weakest first
   const cap = S.settings.cap || REVIEW_CAP, left = Math.max(0, Math.min(due.length, cap - T.rev));  // after a break the rest waits for tomorrow
   let limit = S.settings.newPerDay ?? 8; const ft = S.meta.first.slice(-20);
@@ -86,7 +86,7 @@ export const pointLevel = p => Math.floor(Math.sqrt(p / 120)) + 1;
 export const isLearned = c => c && typesOk(c) >= 2 && stability(c) >= 7;
 export function summary(S, d, cfg) {
   const p = plan(S, d, cfg), ids = new Map();
-  for (const k in S.cards) { const id = k.slice(0, k.lastIndexOf('|')), c = S.cards[k], o = ids.get(id) || { l: false, g: false }; if (isLearned(c)) o.l = true; else o.g = true; ids.set(id, o); }
+  for (const k in S.cards) { if (k.startsWith('g:')) continue; const id = k.slice(0, k.lastIndexOf('|')), c = S.cards[k], o = ids.get(id) || { l: false, g: false }; if (isLearned(c)) o.l = true; else o.g = true; ids.set(id, o); }
   let learned = 0, growing = 0; for (const o of ids.values()) o.l ? learned++ : growing++;
   return { due: p.due.length, fresh: p.newLeft, learned, growing, streak: streakNow(S, d), started: !!S.meta.started, level: pointLevel(S.meta.points), points: S.meta.points };
 }

@@ -40,7 +40,8 @@ export function geoGame() {
   const things = (kind, item, list, env) => { const o = shuffle([item, ...list], env.rng); return { opts: o.map(x => ({ kind, id: x.id, item: x })), a: o.indexOf(item), grid: 1 }; };
   return {
     adaptive: true, types: TYPES,
-    skills(x, env) { if (C(x)) return ['flag', 'location', x.nosh ? 0 : 'shape', x.nocap ? 0 : 'capital', env.settings.names && x.ln?.[env.settings.names] ? 'name' : 0].filter(Boolean); if (state(x)) return ['location', x.nosh ? 0 : 'shape', x.nocap ? 0 : 'capital'].filter(Boolean); return ['place']; },
+    skills(x, env) { if (env.check?.has(x.id)) return this.all(x, env).slice(-1); return this.all(x, env).filter(s => !env.skip?.(x, s)); },
+    all(x, env) { if (C(x)) return ['flag', 'location', x.nosh ? 0 : 'shape', x.nocap ? 0 : 'capital', env.settings.names && x.ln?.[env.settings.names] ? 'name' : 0].filter(Boolean); if (state(x)) return ['location', x.nosh ? 0 : 'shape', x.nocap ? 0 : 'capital'].filter(Boolean); return ['place']; },
     can(t, x, env) {
       switch (t) { case 'flag-name': case 'name-flag': return C(x); case 'map-name': case 'name-tap': return C(x) || state(x); case 'borders': return (C(x) || x.pack === 'us') && x.nb?.length > 0 && x.nb.length < 12; case 'shape-name': case 'name-shape': return (C(x) || state(x)) && !x.nosh; case 'cap-of': case 'of-cap': return !!x.cap?.length && !x.nocap; case 'fname': case 'name-f': return C(x) && !!env.settings.names && !!x.ln?.[env.settings.names]; case 'pin-name': return ['city', 'river', 'mountain', 'sea'].includes(x.pack); case 'name-pin': return ['city', 'river', 'mountain', 'sea'].includes(x.pack); case 'photo-name': case 'name-photo': return x.pack === 'landmark'; } return false;
     },

@@ -33,6 +33,7 @@ export function merge(B, L, R) {
   const ends = [lm, rm].filter(m => m.lastDay === lastDay).map(m => m.streak || 0), streak = lastDay ? Math.max(run, ...ends) : 0;
   const meta = { ...rm, ...lm, points: num(lm.points, rm.points, bm.points), lastDay, streak, best: Math.max(lm.best || 0, rm.best || 0, streak), days, times, first: pick(lm.first, rm.first, bm.first) || [...(kin ? [] : rm.first || []), ...(lm.first || [])].slice(-40), started: Math.min(...[lm.started, rm.started].filter(Boolean), Infinity) };
   if (!isFinite(meta.started)) meta.started = 0; const era = Math.max(lm.era || 0, rm.era || 0); if (era) meta.era = era;
+  const place = (lm.place?.at || 0) >= (rm.place?.at || 0) ? lm.place : rm.place; if (place) meta.place = place;       // the newest level test counts
   const settings = {}; for (const k of keys(L.settings, R.settings, B?.settings)) { const l = L.settings[k], r = R.settings[k], v = B ? (same(l, B.settings[k]) ? r : l) : r ?? l; if (v !== undefined) settings[k] = v; }
   return clone({ cards, meta, settings });
 }
