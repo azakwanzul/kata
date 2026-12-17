@@ -22,7 +22,7 @@ export function play(g, data, who, days, { seed = 7, gap = null, S = freshState(
       }
       if (R.q.length > ROUND + 4) bad++; finishRound(S, d, R.points);
     }
-    const T = S.meta.days[d] || {}; row.rev = T.rev || 0; row.neu = T.neu || 0; out.push(row);
+    const T = S.meta.days[d] || {}; row.rev = T.rev || 0; row.neu = T.neu || 0; row.elo = S.meta.elo?.v; out.push(row);
   }
   const end = from + days + 6, keeps = Object.values(mind).filter(m => !m.known && m.s).reduce((a, m) => a + Math.exp(-(end - m.at) / (m.s * 5)), 0); return { S, out, bad, dupes, keeps };
 }

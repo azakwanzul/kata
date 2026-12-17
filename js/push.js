@@ -14,7 +14,7 @@ export const lately = S => { const r = (peek(S).r || []).slice(-24); return { n:
 export const aimNow = S => clamp(AIM - 1.3 * (rate(S) - AIM), .12, .88);
 
 // ---- how far into the list you are. Right on a first look moves it ahead, wrong moves it back.
-const spot = (env, lane, i) => Math.pow((Math.max(0, i) + .5) / env.size(lane), lane === 'words' ? .5 : 1), place = (env, lane, t) => Math.round(Math.pow(clamp(t, 0, .97), lane === 'words' ? 2 : 1) * env.size(lane) - .5);
+export const spot = (env, lane, i) => Math.pow((Math.max(0, i) + .5) / env.size(lane), lane === 'words' ? .5 : 1), place = (env, lane, t) => Math.round(Math.pow(clamp(t, 0, .97), lane === 'words' ? 2 : 1) * env.size(lane) - .5);
 export function front(S, env, lane) {
   const j = peek(S).j?.[lane]; if (j !== undefined) return j; const c = env._front ??= {}; if (c[lane] !== undefined) return c[lane]; let low = Infinity;
   for (const x of env.items) { if (x.own || env.check.has(x.id)) continue; for (const s of env.skillsOf(x)) if (env.lane(x, s) === lane && !S.cards[keyOf(x.id, s)]) low = Math.min(low, x._i); }
@@ -29,8 +29,8 @@ function step(S, g, env, x, skill, right) {
 }
 
 // ---- the guess
-const HARD = { type: 1.7, 'verb-type': 1.5, 'term-type': 1.5, 'calc-type': .9, order: 1, 'phrase-order': 1, 'name-tap': .7, 'mean-word': .4, gap: .6, 'read-word': .4, 'gram-full': .5, 'def-term': -.2, q: .7, 'calc-pick': .7, fx: .4, 'shape-name': .3, 'name-shape': .2 };
-const luck = (g, t) => t.typed || /order$/.test(t.id) ? 0 : t.id === 'name-tap' ? .04 : g.study ? 1 / 3 : .25, hard = t => HARD[t.id] ?? (t.typed ? 1.5 : 0);
+export const HARD = { type: 1.7, 'verb-type': 1.5, 'term-type': 1.5, 'calc-type': .9, order: 1, 'phrase-order': 1, 'name-tap': .7, 'mean-word': .4, gap: .6, 'read-word': .4, 'gram-full': .5, 'def-term': -.2, q: .7, 'calc-pick': .7, fx: .4, 'shape-name': .3, 'name-shape': .2 };
+export const luck = (g, t) => t.typed || /order$/.test(t.id) ? 0 : t.id === 'name-tap' ? .04 : g.study ? 1 / 3 : .25, hard = t => HARD[t.id] ?? (t.typed ? 1.5 : 0);
 const who = (c, kind, d) => !c ? 'new' : kind === 'again' || c.day === d ? 'again' : 'old';
 function knows(g, S, env, d, s) {
   const c = S.cards[s.key], x = s.item;

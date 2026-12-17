@@ -1,0 +1,40 @@
+// The rating screens: one line chart per subject, and a page with all of them.
+import { now, series, SURE } from './rating.js';
+export function ratingScreens(A) {
+  const { $, $$, esc, icon, main, plural, mainTabs, tabs, GAMES, ORDER, store } = A, num = n => Math.round(n).toLocaleString('en'), date = d => new Date(d * 864e5).toLocaleDateString('en', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const move = (n, what) => n === null ? '' : `<span class="mv ${n > 0 ? 'up' : n < 0 ? 'dn' : ''}">${n > 0 ? '▲ ' : n < 0 ? '▼ ' : ''}${n ? `<span class="vh">${n > 0 ? 'up' : 'down'}</span> ${num(Math.abs(n))}` : 'No change'} ${what}</span>`;
+  const path = (p, W, H, pad = 3) => { const v = p.map(q => q.v), lo = Math.min(...v), hi = Math.max(...v), r = Math.max(hi - lo, 20), mid = (hi + lo) / 2; return p.map((q, i) => `${i ? 'L' : 'M'}${(pad + i / Math.max(1, p.length - 1) * (W - 2 * pad)).toFixed(1)},${(H / 2 - (q.v - mid) / r * (H - 2 * pad)).toFixed(1)}`).join(''); };
+  const spark = (S, d) => { const p = series(S, d, 'last'); return p.length < 2 ? '' : `<svg class="spark" viewBox="0 0 96 34" aria-hidden="true"><path d="${path(p, 96, 34)}"/></svg>`; };
+  const ago = r => r.sure ? '' : `<p class="quiet small" style="margin:6px 0 0">Still settling. It moves in bigger steps for the first ${SURE} answers, ${SURE - r.n} to go.</p>`;
+
+  /** the card on a game's overview */
+  function card() { const r = now(A.S, A.D()); return !r ? '' : `<a class="hero rcard" href="#/${A.G.id}/rating"><span><b>Rating</b><span class="rnum num">${num(r.v)}${r.sure ? '' : '?'}</span>${move(r.today, 'today')}</span>${spark(A.S, A.D())}</a>`; }
+
+  /** line chart with a crosshair: pointer, touch or arrow keys */
+  function chart(box, p, byDay) {
+    const W = Math.max(260, box.clientWidth), H = 220, L = 46, Rr = 16, T = 16, B = 28, v = p.map(q => q.v), lo0 = Math.min(...v), hi0 = Math.max(...v), span = Math.max(hi0 - lo0, 40), step = [10, 20, 25, 50, 100, 200, 250, 500].find(s => span / s <= 4) || 1000, mid = (hi0 + lo0) / 2, lo = Math.floor((mid - span / 2) / step) * step, hi = Math.ceil((mid + span / 2) / step) * step;
+    const x = i => L + (p.length < 2 ? .5 : i / (p.length - 1)) * (W - L - Rr), y = n => T + (hi - n) / (hi - lo) * (H - T - B), ticks = []; for (let t = lo; t <= hi; t += step) ticks.push(t);
+    const name = q => byDay ? date(q.x) : q.x === p.length - 1 ? 'Now' : plural(p.length - 1 - q.x, 'answers') + ' ago', ends = p.length > 2 ? [0, p.length - 1] : p.map((_, i) => i), end = p.length - 1;
+    box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="Rating from ${num(p[0].v)} to ${num(p[end].v)}. Lowest ${num(lo0)}, highest ${num(hi0)}. Use the arrow keys to read each point.">${ticks.map(t => `<path class="gr" d="M${L} ${y(t)}H${W - Rr}"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end">${num(t)}</text>`).join('')}${ends.map(i => `<text x="${x(i)}" y="${H - 6}" text-anchor="${p.length < 2 ? 'middle' : i ? 'end' : 'start'}">${name(p[i])}</text>`).join('')}<path class="ln" d="${p.map((q, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(q.v).toFixed(1)}`).join('')}"/><circle class="pt" cx="${x(end)}" cy="${y(p[end].v)}" r="4.5"/><g class="cross" visibility="hidden"><path d="M0 ${T}V${H - B}"/><circle class="pt" r="4.5"/></g></svg><div class="tip" hidden><b class="num"></b><span></span></div>`;
+    const svg = $('svg', box), g = $('.cross', box), tip = $('.tip', box); let at = end;
+    const show = i => { at = Math.max(0, Math.min(end, i)); const q = p[at], X = x(at); g.setAttribute('visibility', 'visible'); $('path', g).setAttribute('transform', `translate(${X})`); $('circle', g).setAttribute('cx', X); $('circle', g).setAttribute('cy', y(q.v)); tip.hidden = false; $('b', tip).textContent = num(q.v); $('span', tip).textContent = name(q) + (byDay && !q.hit ? ', not played' : ''); const w = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(W - w, X - w / 2)) + 'px'; }, hide = () => { g.setAttribute('visibility', 'hidden'); tip.hidden = true; };
+    const point = e => show(Math.round((e.clientX - svg.getBoundingClientRect().left - L) / (W - L - Rr) * end)); svg.onpointermove = svg.onpointerdown = point; svg.onpointerleave = hide; svg.onfocus = () => svg.matches(':focus-visible') && show(end); svg.onblur = hide; svg.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { e.preventDefault(); show(at + k); } };
+  }
+  const HOW = `<h2>How it works</h2><p>It works like a chess rating. You play against the question, and every question has a rating too. Rarer words, typed answers and things you have not seen for a long time are rated higher.</p><p>Beat a hard question and you gain a lot. Miss an easy one and you lose a lot. Only your first answer to a card each day counts.</p><p class="quiet small">This is Kata's own scale. It is not a chess.com rating, a language level such as B1, or a CFA score, and you cannot compare subjects with each other.</p>`;
+
+  let range = '';
+  function page() {
+    const { G, S } = A, d = A.D(), r = now(S, d); if (!r) { main.innerHTML = `${tabs(G, '')}<a class="back" href="#/${G.id}">${icon('back')}Overview</a><h1>${esc(G.name)} rating</h1><p style="margin-top:12px">Play a round and your rating starts here.</p>${HOW}`; return; }
+    const R = [['last', 'Last 100'], ['30', '30 days'], ['all', 'All time']]; let on = range || (r.days.length > 2 ? '30' : 'last');
+    main.innerHTML = `${tabs(G, '')}<a class="back" href="#/${G.id}">${icon('back')}Overview</a><h1>${esc(G.name)} rating</h1><div class="rtop"><span class="rbig num">${num(r.v)}${r.sure ? '' : '?'}</span><span>${move(r.today, 'today')}${move(r.week, 'in 7 days')}</span></div>${ago(r)}<div class="seg" role="group" aria-label="Time shown">${R.map(([k, n]) => `<button type="button" data-r="${k}">${n}</button>`).join('')}</div><div class="rchart" id="rc"></div><p class="quiet small" id="rn"></p><div class="stats num three"><div><b>${num(r.best)}</b><span>best day</span></div><div><b>${num(r.n)}</b><span>answers</span></div><div><b>${num(r.days.length)}</b><span>days</span></div></div><details class="topic"><summary><b>Day by day</b></summary><ul class="list">${[...r.days].reverse().slice(0, 60).map((k, i, l) => { const b = r.days[r.days.indexOf(k) - 1]; return `<li><span>${date(k)}</span><span class="g num">${num(S.meta.elo.h[k])} ${b === undefined ? '' : move(Math.round(S.meta.elo.h[k]) - Math.round(S.meta.elo.h[b]), '')}</span></li>`; }).join('')}</ul></details>${HOW}`;
+    const draw = () => { const p = series(S, d, on); $$('[data-r]').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === on)); chart($('#rc'), p, on !== 'last'); $('#rn').textContent = on !== 'last' && p.length < 2 ? 'One point per day. The line starts on your second day.' : ''; }; $$('[data-r]').forEach(b => b.onclick = () => { range = on = b.dataset.r; draw(); }); draw(); page.draw = draw;
+  }
+  addEventListener('resize', () => { if ($('#rc')) page.draw?.(); });
+
+  async function all() {
+    A.plain(); const here = location.hash, d = A.D(), st = await Promise.all(ORDER.map(id => store.load(id))); if (location.hash !== here) return;
+    main.innerHTML = `${mainTabs('ratings')}<h1 class="big1">Ratings</h1><div class="cards" style="margin-top:0">${ORDER.map((id, i) => { const r = now(st[i], d); return `<a class="gcard rrow" data-game="${id}" href="#/${id}/rating"><span><b>${GAMES[id].name}</b>${r ? `<span class="rnum num">${num(r.v)}${r.sure ? '' : '?'}</span>${move(r.week, 'in 7 days')}` : '<span class="st">Play a round to get a rating</span>'}</span>${r ? spark(st[i], d) : ''}</a>`; }).join('')}</div><p class="quiet small" style="margin-top:14px">Lines show your last 100 rated answers. A question mark means the rating is still settling. Tap a subject for its chart over time.</p>${HOW}`;
+  }
+  const after = (was, r) => !r ? '' : `<p class="rend"><b>Rating <span class="num">${num(r.v)}${r.sure ? '' : '?'}</span></b> ${move(r.v - Math.round(was ?? r.v), 'this round')}</p>`;
+  return { card, page, all, after };
+}

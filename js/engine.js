@@ -1,5 +1,6 @@
 // Builds and runs one round. Works for any game that offers: items, skills(item), types, can(type, item, env), make(type, item, env)
 import { dayOf, plan, record, level, retr, stability, keyOf, today } from './memory.js';
+import { rate as rated } from './rating.js';
 import { pushOn, choose, tune, before, learnFrom, freshPool, rate, busy } from './push.js';
 
 export const ROUND = 15;
@@ -100,7 +101,7 @@ export function current(R, g, S, env, d = dayOf()) {
 export function answer(R, g, S, env, d, { correct, ms, confused }) {
   const s = R.q[R.pos], t = s.question.type, gram = s.item.gram, first = !R.log.some(l => l.key === s.key), types = typesFor(g, s.item, s.skill, env).length, on = pushOn(S, g);
   if (on && s.shown && s.kind !== 'drill') learnFrom(g, S, env, d, s, t, correct, s.shown);
-  const res = record(S, s.key, { type: t, correct, ms, d, repeat: s.kind === 'again', typeCount: types, confused, solo: !!g.study && types < 2, push: on, sure: !!g.types.find(x => x.id === t)?.typed });
+  const elo = rated(g, S, env, d, s, t, correct), res = record(S, s.key, { type: t, correct, ms, d, repeat: s.kind === 'again', typeCount: types, confused, solo: !!g.study && types < 2, push: on, sure: !!g.types.find(x => x.id === t)?.typed });
   const T = today(S, d);
   if (res.isNew) { if (gram) T.grm = (T.grm || 0) + 1; else if (s.kind === 'new') { T.neu++; if (T.plus) T.plus = Math.max(0, T.plus - 1); S.meta.first.push(correct ? 1 : 0); if (S.meta.first.length > 40) S.meta.first.shift(); R.newIds.add(s.item.id); } else if (s.kind !== 'drill' && s.kind !== 'train') T.skl++; }
   let gain = 0; R.total++;
@@ -118,5 +119,5 @@ export function answer(R, g, S, env, d, { correct, ms, confused }) {
       while (R.q.length > ROUND + 4) { const i = R.q.findLastIndex(x => x.kind === 'again' && !x.question); if (i <= R.pos) break; R.q.splice(i, 1); }
     }
   }
-  R.pos++; spread(R); return { ...res, gain, done: R.pos >= R.q.length, key: s.key, first };
+  R.pos++; spread(R); return { ...res, gain, elo, done: R.pos >= R.q.length, key: s.key, first };
 }
