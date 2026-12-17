@@ -1,0 +1,507 @@
+@ corp | Corporate Finance | 6-9 | city
+# issuers | Forms of business and owners
+> Corporations separate ownership from management, give limited liability and raise money easily. The cost is double taxation in many countries.
+- sole proprietorship = one owner who runs it and is liable for all debts
+- general partnership = two or more owners who share profits and unlimited liability
+- limited partnership = one partner with unlimited liability runs it, the rest risk only their stake
+- corporation = legal entity separate from its owners, who have limited liability
+- limited liability = owners can lose only what they invested
+- double taxation = profit is taxed at the firm and again when paid to owners
+- initial public offering = a private firm sells shares to the public for the first time
+- direct listing = shares start trading on an exchange with no new money raised
+- leveraged buyout = investors buy a firm mostly with borrowed money
+- special purpose acquisition company = listed shell that raises cash first and then buys a private firm
+? Compared with shareholders, lenders to a firm have:
++ limited upside and a prior claim on cash flows
+x unlimited upside and a prior claim on cash flows
+x limited upside and a residual claim on cash flows
+! Debt gets fixed payments first. Equity gets whatever is left.
+? A firm's debt holders most likely prefer that management:
++ takes less risk
+x takes more risk
+x pays larger dividends
+! Lenders do not share in the upside, but they bear the loss if the firm defaults.
+? A firm goes public without raising any new capital or using underwriters. This is:
++ a direct listing
+x an initial public offering
+x a special purpose acquisition
+! Existing shares simply begin to trade.
+# governance | Stakeholders and governance
+> Agency problem: the agent (manager) may serve their own interest, not the principal (owner). Boards, pay plans and covenants reduce it.
+- principal-agent problem = one party acts for another but has different interests
+- information asymmetry = managers know more about the firm than outsiders
+- stakeholder theory = managers should balance all groups the firm affects
+- shareholder theory = managers should mainly raise the value for owners
+- proxy voting = shareholder lets someone else cast their vote
+- cumulative voting = votes can be pooled on one candidate, helping small owners
+- dual-class shares = classes with different voting rights, often keeping founders in control
+- independent director = board member with no material tie to the firm
+- audit committee = board group that oversees reporting and the outside auditor
+- staggered board = only some directors are up for election each year
+- shareholder activism = investors push a firm to change its strategy or management
+- materiality = information matters if it could change an investor's decision
+? Which voting method gives minority shareholders the best chance to elect a director?
++ Cumulative voting
+x Statutory voting
+x Staggered elections
+! They can put all their votes on one seat.
+? A staggered board most likely:
++ makes it harder to replace the board quickly
+x makes hostile takeovers easier to finish
+x gives every share more than one vote
+! Only part of the board can change each year.
+? Paying managers with options that have already lost most of their value may lead them to:
++ take too much risk
+x take too little risk
+x cut the firm's debt
+! They gain if a gamble works and lose little if it fails.
+? Strong governance most likely leads to:
++ a lower cost of debt and equity
+x a higher cost of debt and equity
+x a higher chance of default
+! Investors ask for less return when they trust control and reporting.
+# liquidity | Working capital and liquidity
+> Cash conversion cycle = days of inventory + days of receivables − days of payables. Shorter is better for cash.
+- working capital = current assets minus current liabilities
+- net working capital = current assets and liabilities without cash and short-term debt
+- cash conversion cycle = days from paying suppliers to collecting from customers
+- trade credit discount = price cut for paying a supplier early
+- primary sources of liquidity = cash, short-term funds and cash flow from operations
+- secondary sources of liquidity = selling assets, renegotiating debt or filing for protection
+- drag on liquidity = cash comes in slower than expected, such as bad debts
+- pull on liquidity = cash goes out sooner, such as paying suppliers early
+- committed line of credit = bank must lend up to a limit and charges a fee for it
+- revolving credit agreement = most reliable bank line, often for several years
+- factoring = selling receivables to another firm at a discount
+? Which is a drag on liquidity?
++ Obsolete inventory
+x Paying suppliers early
+x Lower credit limits from banks
+! Drags slow the cash coming in. The other two pull cash out.
+? A firm uses a secondary source of liquidity. Analysts should most likely see this as:
++ a possible sign of weakness
+x a normal part of daily business
+x a sign of strong cash flow
+! Selling assets or renegotiating debt can change how the firm operates.
+? Which bank line of credit is the most reliable for a borrower?
++ Revolving
+x Uncommitted
+x Committed
+! Revolving lines are committed for longer periods, often years.
+~ A firm takes longer to pay its suppliers | Days of payables: up | Cash conversion cycle: down | ! Suppliers fund the firm for longer.
+~ A firm collects from customers faster | Days of receivables: down | Cash conversion cycle: down | Receivables turnover: up | ! Cash returns sooner.
+# capital-inv | Capital investments
+> Take projects with NPV above zero. If NPV and IRR disagree on projects you must choose between, follow NPV.
+> Count only incremental after-tax cash flows. Ignore sunk costs and financing costs.
+- net present value = value today of all project cash flows minus the cost
+- internal rate of return = discount rate that makes net present value zero
+- return on invested capital = after-tax operating profit divided by the money put in
+- sunk cost = money already spent that cannot be recovered
+- cannibalization = new product takes sales from the firm's own products
+- externality = effect of a project on other parts of the firm or on others
+- mutually exclusive projects = choosing one means you cannot do the other
+- capital rationing = limited funds, so not all good projects can be done
+- real option = right to change a project later, such as to delay, expand or abandon
+- abandonment option = right to stop a project if results are bad
+- timing option = right to wait before investing
+? Two mutually exclusive projects: A has the higher NPV, B has the higher IRR. The firm should choose:
++ project A
+x project B
+x neither project
+! NPV shows the money added to the firm's value.
+? A firm spent $2 million on research last year. When judging whether to launch now, this amount should be:
++ ignored, as a sunk cost
+x included, as an initial outlay
+x included, as an opportunity cost
+! It is gone whether the firm launches or not.
+? A normal project is discounted at exactly its IRR. Its NPV is:
++ zero
+x positive
+x negative
+! That is how the IRR is defined.
+? A project with NPV of −$2 million includes an expansion option worth $3 million. The firm should most likely:
++ accept it, since total value is positive
+x reject it, since base NPV is negative
+x reject it, since options cannot be valued
+! −2 + 3 = +1 million.
+~ The discount rate for a normal project rises | Net present value: down | Internal rate of return: same | ! IRR depends only on the cash flows.
+# cap-structure | Capital structure
+> MM without taxes: the mix of debt and equity does not change firm value. With taxes: debt adds value. In reality: balance tax savings and distress costs.
+- weighted average cost of capital = average after-tax cost of all funding, by market weight
+- target capital structure = debt and equity mix the firm aims for over time
+- cost of financial distress = direct and indirect costs when a firm struggles to pay its debt
+- static trade-off theory = balances the tax savings of debt against distress costs
+- pecking order theory = firms use internal cash first, then debt, then new shares
+- tax shield = tax saved because interest is deductible
+- agency costs of equity = costs because managers may not act for owners
+- Modigliani-Miller Proposition I = firm value does not depend on its funding mix, with no taxes
+- Modigliani-Miller Proposition II = cost of equity rises in line with leverage
+? Under MM with no taxes, when a firm takes on more debt, its WACC:
++ stays the same
+x falls steadily
+x rises steadily
+! Equity gets more costly by just enough to offset the cheaper debt.
+? Under MM with corporate taxes and no distress costs, firm value is highest with:
++ 100% debt
+x 50% debt
+x no debt
+! Every bit of debt adds a tax shield.
+? According to pecking order theory, the last choice for funding is:
++ new shares
+x new debt
+x retained cash
+! Issuing shares may signal that managers think the stock is overpriced.
+? Which firm can most likely carry the most debt?
++ One with steady cash flows and tangible assets
+x One with volatile sales and mostly intangible assets
+x One with high growth and no current profit
+! Lenders like steady cash and assets they can sell.
+~ A firm with taxable profit replaces some equity with debt, with low distress risk | WACC: down | Cost of equity: up | Financial leverage: up | ! The tax shield makes debt cheap, but owners carry more risk.
+# bus-models | Business models
+> A business model says who the customer is, what is offered, how it reaches them and how it makes money.
+- value proposition = why customers would choose this product
+- value chain = steps inside a firm that create value for customers
+- unit economics = revenue and cost measured for one unit sold
+- network effect = product becomes more useful as more people use it
+- freemium pricing = basic version is free, better features cost money
+- razor and blades pricing = low price on the device, high margin on refills
+- tiered pricing = different prices for different amounts or versions
+- dynamic pricing = price changes with demand and time
+- bundling = selling several products together
+- franchising = owner lets others run outlets under its brand for a fee
+- crowdsourcing = users provide the content or the work
+- two-sided platform = links two groups who each need the other
+? A printer maker sells printers near cost and earns most profit from ink. This is:
++ razor and blades pricing
+x freemium pricing
+x dynamic pricing
+! The low-margin device locks in demand for high-margin refills.
+? A ride app gets more riders when it has more drivers, and the other way round. This is:
++ a network effect
+x an economy of scope
+x a price bundle
+! Each side makes the platform more valuable to the other.
+@ fsa | Financial Statement Analysis | 11-14 | story
+# fsa-intro | Statements and reports
+> The exam assumes IFRS unless the question says US GAAP.
+> Audit opinions: unqualified is clean, qualified has an exception, adverse is not fair, disclaimer means no opinion.
+- balance sheet = what a firm owns and owes at one point in time
+- income statement = revenue, expenses and profit over a period
+- cash flow statement = cash in and out over a period, in three groups
+- comprehensive income = all changes in equity except dealings with owners
+- unqualified opinion = auditor finds the statements fairly presented
+- qualified opinion = auditor finds them fair except for a stated item
+- adverse opinion = auditor finds the statements not fairly presented
+- disclaimer of opinion = auditor could not reach a view
+- management commentary = managers discuss results, trends and risks
+- proxy statement = filing with board elections and manager pay, sent before a vote
+- going concern = assumption that the firm will keep operating
+? Details about the accounting methods and estimates a firm uses are found mainly in the:
++ notes to the financial statements
+x management commentary
+x auditor's report
+! Notes are audited and explain policies and estimates.
+? An auditor finds that statements materially break accounting standards as a whole. The opinion is:
++ adverse
+x qualified
+x a disclaimer
+! Qualified is for limited exceptions. A disclaimer is when the auditor cannot tell.
+# income | Income statement
+> Revenue has five steps: contract, obligations, price, allocate, recognize when the obligation is met.
+> Capitalize now: higher profit, assets and operating cash flow today, lower profit later.
+- performance obligation = promise in a contract to deliver a distinct good or service
+- accrual accounting = records revenue when earned and costs when used, not when cash moves
+- matching principle = costs are recorded in the same period as the revenue they help earn
+- period costs = expenses recorded when they happen, such as admin
+- capitalized cost = spending recorded as an asset and expensed over time
+- discontinued operations = part of the firm sold or to be sold, shown separately after tax
+- basic EPS = profit for common holders divided by the weighted average shares
+- diluted EPS = earnings per share if all dilutive securities turned into shares
+- antidilutive security = would raise earnings per share if converted
+- treasury stock method = assumes option cash is used to buy back shares at the average price
+- if-converted method = treats bonds or preferred shares as if already turned into common
+- common-size income statement = shows every line as a percentage of sales
+? A firm builds a bridge over three years and the customer controls it as it is built. Revenue should be recorded:
++ over time, by progress
+x at the end, on delivery
+x at the start, on signing
+! Control passes as the work is done.
+? A change in an accounting estimate, such as an asset's useful life, is applied:
++ from now on only
+x to past years as well
+x to the opening equity balance
+! A change in policy is usually applied to past years. An estimate is not.
+? A firm's convertible bond would raise EPS if converted. In diluted EPS the bond should be:
++ left out, as antidilutive
+x included, as dilutive
+x included at half of its weight
+! Diluted EPS can never be above basic EPS.
+? A 2-for-1 stock split happens in December. For the year's weighted average shares, the split is:
++ applied to the whole year
+x weighted for one month
+x ignored until next year
+! Splits and stock dividends are applied as if they happened at the start.
+~ A firm capitalizes a cost instead of expensing it, in the first year | Net income: up | Cash flow from operations: up | Cash flow from investing: down | Total assets: up | ! The cost moves to the balance sheet and to investing cash flow. Total cash is the same, before tax effects.
+~ Same firm, in later years, with the capitalized cost now being depreciated | Net income: down | ! Depreciation is charged later, with no such charge for the firm that expensed it.
+# balance | Balance sheet
+> Goodwill comes only from buying another firm. It is not amortized, only tested for impairment.
+- goodwill = price paid for a firm above the fair value of its net assets
+- identifiable intangible asset = non-physical asset that can be sold or comes from legal rights
+- amortized cost = value for debt held to collect, based on original price and effective rate
+- fair value through profit or loss = marked to market, with changes in net income
+- fair value through OCI = marked to market, with changes kept out of net income
+- current asset = turned into cash or used within one year or the operating cycle
+- deferred revenue = cash received before the goods are delivered
+- allowance for doubtful accounts = estimate of receivables that will not be paid
+- minority interest = share of a subsidiary owned by others
+- treasury stock = the firm's own shares it has bought back
+- retained earnings = all past profit not paid out as dividends
+? A firm writes off its internally created brand name. In its balance sheet before this, the brand was most likely:
++ not recorded at all
+x recorded at fair value
+x recorded at cost
+! Internally created brands are expensed as they are built.
+? A bond is classed at fair value through OCI. A rise in its market price will:
++ raise equity but not net income
+x raise both equity and net income
+x change neither equity nor net income
+! The gain goes to other comprehensive income, which is part of equity.
+? Cash received for a one-year subscription paid in advance is first recorded as:
++ a liability
+x revenue
+x equity
+! The firm still owes the service.
+~ A firm raises its estimate of bad debts | Net receivables: down | Net income: down | ! The allowance rises and the extra expense cuts profit.
+# cashflow | Cash flow statement
+> Indirect method: start with net income, add back non-cash costs, take out gains, adjust for working capital.
+> IFRS gives a choice for interest and dividends. US GAAP puts interest paid, interest received and dividends received in operating.
+- direct method = lists cash received from customers and paid to suppliers
+- indirect method = starts with net income and adjusts to reach operating cash
+- cash flow from operations = cash from day to day business
+- cash flow from investing = cash from buying and selling long-term assets
+- cash flow from financing = cash from and to owners and lenders
+- free cash flow to firm = cash for all investors after operating costs and investment
+- free cash flow to equity = cash left for shareholders after debt payments and investment
+- cash flow adequacy = whether operating cash covers debt payments and investment
+? Under US GAAP, dividends paid to shareholders are classed as:
++ financing
+x operating
+x investing
+! Dividends received are operating. Dividends paid are financing. IFRS allows operating or financing for dividends paid.
+? A firm sells a machine for a gain. In the indirect method the gain is:
++ subtracted from net income
+x added to net income
+x left inside operating cash
+! The whole sale price is in investing, so the gain must leave operating.
+? A firm buys a building by issuing shares to the seller. This is shown:
++ in a note, as a non-cash transaction
+x as both investing and financing cash flow
+x as an operating cash flow
+! No cash changed hands.
+? A mature, healthy firm usually has:
++ positive operating and negative investing cash flow
+x negative operating and positive investing cash flow
+x negative operating and positive financing cash flow
+! It funds its investments from its own business.
+~ Accounts receivable rise during the year | Operating cash flow compared with net income: down | ! Sales were recorded but the cash has not come in.
+~ Accounts payable rise during the year | Operating cash flow compared with net income: up | ! Costs were recorded but not yet paid.
+# inventory | Inventories
+> Rising prices: LIFO gives higher cost of goods sold, lower profit, lower tax and lower inventory. IFRS does not allow LIFO.
+- FIFO = oldest goods are treated as sold first
+- LIFO = newest goods are treated as sold first
+- weighted average cost = every unit carries the same average cost
+- specific identification = tracks the actual cost of each item sold
+- net realizable value = expected selling price minus costs to finish and sell
+- lower of cost or net realizable value = inventory rule under IFRS
+- LIFO reserve = FIFO inventory minus LIFO inventory
+- LIFO liquidation = selling old cheap layers, which lifts profit for a time
+- inventory write-down = cutting inventory value when it falls below cost
+? Under IFRS, inventory that was written down later recovers in value. The firm:
++ may reverse it, up to the original cost
+x may never reverse the write-down
+x may raise it above the original cost
+! US GAAP does not allow a reversal.
+? Inventory costs that must be expensed at once include:
++ abnormal waste of materials
+x freight to bring goods in
+x factory wages for production
+! Normal production and delivery-in costs are part of inventory.
+? A firm using LIFO lets its stock run very low, with prices rising for years. Its gross margin will most likely:
++ rise, but not in a lasting way
+x fall, and stay lower for years
+x stay the same, as costs are fixed
+! Old cheap costs are matched with current prices. This is LIFO liquidation.
+~ Prices are rising, and a firm uses LIFO rather than FIFO | Cost of goods sold: up | Net income: down | Ending inventory: down | Operating cash flow: up | ! Higher costs mean lower taxes, so more cash is kept.
+~ Inventory is written down | Net income: down | Current ratio: down | Inventory turnover: up | ! The asset shrinks and cost of goods sold rises.
+# long-assets | Long-term assets
+> IFRS impairment: one step, compare carrying value with recoverable amount. US GAAP: first test undiscounted cash flows, then measure at fair value.
+- depreciation = spreading the cost of a physical asset over its useful life
+- amortization = spreading the cost of an intangible asset with a finite life
+- straight-line method = same expense every year
+- double-declining balance = higher expense early, based on carrying value
+- units-of-production method = expense follows how much the asset is used
+- component depreciation = each major part is expensed over its own life
+- impairment = cut in value when an asset is worth less than its carrying amount
+- recoverable amount = higher of value in use and fair value less selling costs
+- revaluation model = carries assets at fair value, allowed under IFRS only
+- cost model = cost minus depreciation and impairment
+- derecognition = removing an asset when it is sold, swapped or abandoned
+? Under US GAAP, a write-down of a machine held for use that later recovers:
++ cannot be reversed
+x can be reversed up to cost
+x can be reversed to fair value
+! IFRS allows reversal. US GAAP does not for assets held for use.
+? Under IFRS, spending in the development stage of a project may be:
++ capitalized if certain conditions are met
+x capitalized in all cases from the start
+x expensed only after the product is launched
+! Research is expensed. Development may be capitalized. US GAAP expenses most of both.
+? A patent with a finite life should be:
++ amortized and tested when there are signs of impairment
+x tested every year but never amortized
+x held at cost with no changes at all
+! Only indefinite-life intangibles skip amortization.
+~ A firm uses accelerated instead of straight-line depreciation, early in an asset's life | Net income: down | Carrying value of the asset: down | Total asset turnover: up | ! More expense comes early, so the asset base shrinks faster.
+~ A firm records an impairment this year | Net income this year: down | Depreciation in later years: down | Operating cash flow this year: same | ! It is a non-cash charge that lowers the base for later expense.
+# long-liab | Leases and pensions
+> Lessee, IFRS: every long lease puts an asset and a liability on the balance sheet, like a finance lease.
+- finance lease = lease that works like buying the asset with a loan
+- operating lease = lease that works like renting
+- right-of-use asset = what a lessee puts on its balance sheet for a leased item
+- defined contribution plan = employer pays a set amount and the worker bears the risk
+- defined benefit plan = employer promises a set pension and bears the risk
+- net pension liability = pension promise larger than the plan's assets
+- stock-based compensation = paying workers with shares or options
+- vesting period = time workers must stay before they own the award
+- service cost = value of pension benefits earned in the year
+? In which pension plan does the employee carry the investment risk?
++ Defined contribution
+x Defined benefit
+x Funded defined benefit
+! The employer owes only the agreed payments.
+? Over the life of a finance lease, the lessee's total yearly expense is:
++ higher in early years and lower later
+x the same in each of the years
+x lower in early years and higher later
+! Interest is largest at first, when the liability is largest.
+? Stock options given to employees are expensed at:
++ fair value on the grant date, over the vesting period
+x market value on the exercise date, all at once
+x zero, since the firm pays no cash for them
+! It is a real cost of work, even without cash.
+# taxes | Income taxes
+> Taxable profit first, then taxes payable. Book tax expense = taxes payable + change in DTL − change in DTA.
+- taxable income = profit under the tax rules
+- income tax payable = tax owed on this year's tax return
+- income tax expense = tax shown in the income statement, including deferred tax
+- deferred tax liability = tax that will be paid later because book profit came first
+- deferred tax asset = tax saving that will come later because tax was paid first
+- permanent difference = gap between book and tax profit that never reverses
+- temporary difference = gap between book and tax values that reverses later
+- valuation allowance = cut to a tax asset that may not be used
+- tax loss carryforward = past losses used to lower future taxable income
+- effective tax rate = tax expense divided by profit before tax
+- statutory tax rate = rate set by law
+? A firm uses faster depreciation for tax than for its books. At first this creates a:
++ deferred tax liability
+x deferred tax asset
+x permanent difference
+! It pays less tax now and will pay more later.
+? Warranty costs are expensed now but deductible for tax only when paid. This creates a:
++ deferred tax asset
+x deferred tax liability
+x permanent difference
+! Tax is paid now and the saving comes later.
+? A fine that is never tax deductible causes:
++ a higher effective tax rate
+x a deferred tax asset
+x a deferred tax liability
+! It is a permanent difference, so there is no deferred tax.
+~ The statutory tax rate rises, for a firm with a net deferred tax liability | Deferred tax liability: up | Net income this year: down | ! The same difference will cost more tax later.
+~ A valuation allowance is increased | Net deferred tax asset: down | Income tax expense: up | Net income: down | ! The firm now expects to use less of the asset.
+# quality | Reporting quality
+> Ask two things. Does the report show reality? Are the earnings sustainable?
+- earnings quality = how sustainable and how close to cash the profit is
+- financial reporting quality = how complete, useful and unbiased the report is
+- conservative accounting = choices that lower profit now and raise it later
+- aggressive accounting = choices that raise profit now and lower it later
+- channel stuffing = pushing extra goods to dealers to lift sales early
+- bill-and-hold sale = customer is billed but the goods stay with the seller
+- big bath = taking large losses at once so later profits look better
+- non-GAAP measure = profit figure that leaves out some required items
+- fraud triangle = opportunity, incentive and rationalization
+? Net income grows every year while operating cash flow keeps falling. This is most likely a sign of:
++ aggressive revenue or cost accounting
+x conservative accounting choices
+x high quality of earnings
+! Profit that does not turn into cash is a warning sign.
+? A firm lengthens the useful life of its equipment with no good reason. This is most likely:
++ aggressive, as it raises current profit
+x conservative, as it lowers current profit
+x neutral, as cash flow does not change
+! Lower depreciation now means higher reported profit.
+? Days of receivables jump while sales growth stays strong. An analyst should first suspect:
++ channel stuffing
+x a LIFO liquidation
+x a big bath
+! Goods may be shipped early to customers who have not paid.
+# ratios | Ratio analysis
+> DuPont: ROE = net margin × asset turnover × leverage. It tells you why ROE changed.
+- current ratio = current assets divided by current liabilities
+- quick ratio = cash, short-term investments and receivables over current liabilities
+- cash ratio = cash and short-term investments over current liabilities
+- inventory turnover = cost of goods sold divided by average inventory
+- days of sales outstanding = average days to collect from customers
+- total asset turnover = revenue divided by average total assets
+- financial leverage ratio = average total assets divided by average equity
+- interest coverage = operating profit divided by interest payments
+- net profit margin = net income divided by revenue
+- return on equity = net income divided by average equity
+- DuPont analysis = breaks return on equity into margin, turnover and leverage
+- sustainable growth rate = retention rate times return on equity
+- segment reporting = results split by product line or region
+? ROE rose while net margin and asset turnover did not change. The cause was:
++ higher financial leverage
+x better cost control
+x faster inventory sales
+! Of the three DuPont parts, only leverage is left.
+? A firm has a high current ratio but a low quick ratio. Most likely it holds a lot of:
++ inventory
+x receivables
+x cash
+! The quick ratio leaves inventory out.
+? A ratio is most useful when it is compared with:
++ the firm's own past and its industry
+x a single fixed number for all firms
+x the same ratio for a very different industry
+! There is no one right level for every business.
+~ A firm uses cash to pay off part of its accounts payable. Its current ratio was above 1 | Current ratio: up | Working capital: same | ! Both sides fall by the same amount, which lifts a ratio that is above 1.
+~ A firm buys back shares with new debt | Financial leverage: up | Debt-to-equity ratio: up | Total assets: same | ! Debt replaces equity.
+# modeling | Financial modelling
+> Build from sales, then costs, then working capital and capital spending, then funding. Stress it with scenarios.
+- top-down approach = starts with the economy or market, then works to the firm
+- bottom-up approach = starts with products, stores or segments and adds them up
+- growth relative to GDP approach = forecasts sales as GDP growth plus or minus a gap
+- market share approach = market size times the firm's part of it
+- sensitivity analysis = changes one input at a time to see the effect
+- scenario analysis = changes several inputs together to describe a possible future
+- overconfidence bias = forecast ranges are too narrow
+- confirmation bias = looking only for facts that support your view
+- representativeness bias = judging by how well something fits a known type
+- anchoring bias = staying too close to a starting number
+- conservatism bias = reacting too slowly to new information
+? An analyst forecasts sales by multiplying the number of stores by sales per store. This is:
++ bottom-up
+x top-down
+x a hybrid
+! It starts with units inside the firm.
+? Input costs rise sharply. The firm can pass them on most easily when its products have:
++ inelastic demand
+x elastic demand
+x many close substitutes
+! Customers keep buying even when the price goes up.
+? An analyst hardly changes a forecast after a major profit warning. This is mostly:
++ conservatism bias
+x overconfidence bias
+x representativeness bias
+! Conservatism means too little weight on new information.

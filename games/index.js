@@ -2,6 +2,7 @@
 import { langGame } from '../js/lang.js';
 import { extraItems } from '../js/extra.js';
 import { geoGame } from '../js/geo.js';
+import { studyGame } from '../js/study.js';
 
 const common = { newPerDay: 8, typing: 'more' };
 export const GAMES = {
@@ -9,14 +10,16 @@ export const GAMES = {
   mandarin: { id: 'mandarin', name: 'Mandarin', mark: '字', lang: 'zh', tag: 'zh-Hans', unit: 'words', font: 'mandarin', ...langGame('zh'), defaults: { ...common, pinyin: 'first', sounds: true, readings: false } },
   japanese: { id: 'japanese', name: 'Japanese', mark: 'あ', lang: 'ja', tag: 'ja', unit: 'words', font: 'japanese', starter: ['hiragana', 'katakana'], ...langGame('ja'), defaults: { ...common, romaji: 'first', furigana: 'fade', readings: false, starter: [] } },
   arabic: { id: 'arabic', name: 'Arabic', mark: 'ع', lang: 'ar', tag: 'ar', rtl: true, unit: 'words', font: 'arabic', starter: ['letters'], ...langGame('ar'), defaults: { ...common, harakat: 'always', translit: 'off', readings: true, starter: [] } },
-  geography: { id: 'geography', name: 'Geography', mark: 'globe', geo: true, unit: 'places', ...geoGame(), defaults: { ...common, packs: ['country', 'landmark'], names: '', topics: ['money', 'food', 'history'] } }
+  geography: { id: 'geography', name: 'Geography', mark: 'globe', geo: true, unit: 'places', ...geoGame(), defaults: { ...common, packs: ['country', 'landmark'], names: '', topics: ['money', 'food', 'history'] } },
+  cfa: { id: 'cfa', name: 'CFA Level 1', mark: 'coin', unit: 'cards', ...studyGame(), defaults: { ...common, newPerDay: 12, kinds: ['term', 'q', 'calc', 'fx'], focus: '', known: [] } }
 };
-export const ORDER = ['spanish', 'mandarin', 'japanese', 'arabic', 'geography'];
+export const ORDER = ['spanish', 'mandarin', 'japanese', 'arabic', 'geography', 'cfa'];
 export const PACKS = { country: 'Countries', landmark: 'Landmarks', my: 'Malaysian states', us: 'US states', city: 'Major cities', river: 'Rivers', mountain: 'Mountain ranges', sea: 'Seas and straits' };
 
 /** Loads the data pack of one game. getJson(path) lets the simulation use the same code. */
 export async function loadPack(g, getJson) {
   const D = `data/${g.id}/`;
+  if (g.study) return g.readPack(await getJson(D + 'pack.json'));
   if (!g.geo) {
     const [words, sents, starter, grammar, extra] = await Promise.all([getJson(D + 'words.json'), getJson(D + 'sent.json'), g.starter ? getJson(D + 'starter.json') : {}, getJson(D + 'grammar.json'), getJson(D + 'extra.json')]);
     grammar.forEach((x, i) => { x._i = i; x.gram = true; });
@@ -34,7 +37,7 @@ export async function loadPack(g, getJson) {
 /** The list new items are taken from, in learning order, for the current settings. */
 export function makeEnv(g, data, S, { rng = Math.random } = {}) {
   const settings = { ...g.defaults, ...S.settings }; let items, own = [];
-  if (g.geo) {
+  if (g.study) items = g.order(data, settings); else if (g.geo) {
     const on = settings.packs.filter(p => data.packs[p]), lists = on.map(p => data.packs[p]), main = on.includes('country') ? data.packs.country : null; items = [];
     if (main && on.length > 1) { // two or three countries, then one from the other packs in turn
       const rest = on.filter(p => p !== 'country').map(p => [...data.packs[p]]), gap = on.length === 2 && on.includes('landmark') ? 4 : 2; let r = 0;
@@ -48,12 +51,12 @@ export function makeEnv(g, data, S, { rng = Math.random } = {}) {
     own = O.filter(([, o]) => o.w).map(([id, o]) => ({ id, w: o.w, r: o.r, t: o.t, a: o.a, g: o.g, pos: /^to /.test(o.g) ? 'verb' : 'noun', s: [], alt: [], own: 1, _i: 300 }));
     if (O.length) items = [...own, ...soon, ...items.filter(x => !soon.includes(x))];
   }
-  const pool = g.geo ? data.all : [...data.words, ...data.letters, ...data.grammar, ...data.extras], base = data._by ??= new Map(pool.map(x => [x.id, x])), byId = own.length ? { get: id => base.get(id) || own.find(x => x.id === id) } : base;
+  const pool = g.geo || g.study ? data.all : [...data.words, ...data.letters, ...data.grammar, ...data.extras], base = data._by ??= new Map(pool.map(x => [x.id, x])), byId = own.length ? { get: id => base.get(id) || own.find(x => x.id === id) } : base;
   // after a level test: skip what you know, start with what the test caught, and slip in one known item in six as a check
   const P = S.meta.place, miss = new Set(P?.miss), lane = (x, s) => x.gram ? 'grammar' : g.geo ? (x.pack === 'country' ? s : x.pack) : x.letter ? '' : 'words';
-  const skip = (x, s) => !!P && !x.own && !x.verb && !x.fam && !x.phrase && x._i < (P.n[lane(x, s)] || 0) && !S.cards[x.id + '|' + s] && !miss.has(x.id + '|' + s);
+  const skip = g.study ? x => settings.known.includes(x.u) : (x, s) => !!P && !x.own && !x.verb && !x.fam && !x.phrase && x._i < (P.n[lane(x, s)] || 0) && !S.cards[x.id + '|' + s] && !miss.has(x.id + '|' + s);
   let check = new Set();
-  if (P) {
+  if (g.study) items = items.filter(x => !skip(x)); else if (P) {
     const first = [], fresh = [], known = [], env0 = { S, settings: { ...settings, topics: [] }, skip }, has = new Set(Object.keys(S.cards).map(k => k.slice(0, k.lastIndexOf('|')))), mid = new Set([...miss].map(k => k.slice(0, k.lastIndexOf('|'))));
     for (const x of items) { if (x.own) continue; if (mid.has(x.id)) first.push(x); else if (g.geo ? g.skills(x, env0).length : !skip(x, 'meaning')) fresh.push(x); else if (!has.has(x.id)) known.push(x); }
     check = new Set(known.map(x => x.id)); known.sort((a, b) => (a._i * 7919 + 13) % 1009 - (b._i * 7919 + 13) % 1009); items = [...own, ...first];

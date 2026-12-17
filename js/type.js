@@ -26,7 +26,7 @@ const forms = (n, pack) => [n, ...(ALSO[n]?.split(',') || [])].flatMap(t => { co
 
 /** want: what it should have been. Gives { ok, slip, exact, other, retry } */
 export function judge(g, x, q, text, env) {
-  const raw = text.normalize('NFC').trim().toLowerCase(); if (!raw) return null;
+  const raw = text.normalize('NFC').trim().toLowerCase(); if (!raw) return null; if (g.study) return g.judge(x, q, text, env);
   if (g.geo) {
     const cap = q.skill === 'capital', pack = cap ? 'capital' : x.pack, good = (cap ? x.cap : [x.n]).flatMap(n => geoForms(n, pack)), t = FOLD.geo(raw), cut = CUT[pack] ? t.replace(CUT[pack], ' ').trim() : t; if (!t) return null;
     if (good.includes(t) || (cut && good.includes(cut))) return { ok: true, exact: true };

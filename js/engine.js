@@ -80,7 +80,7 @@ export function current(R, g, S, env) {
 
 export function answer(R, g, S, env, d, { correct, ms, confused }) {
   const s = R.q[R.pos], t = s.question.type, gram = s.item.gram, first = !R.log.some(l => l.key === s.key), types = typesFor(g, s.item, s.skill, env).length;
-  const res = record(S, s.key, { type: t, correct, ms, d, repeat: s.kind === 'again', typeCount: types, confused });
+  const res = record(S, s.key, { type: t, correct, ms, d, repeat: s.kind === 'again', typeCount: types, confused, solo: !!g.study && types < 2 });
   const T = today(S, d);
   if (res.isNew) { if (gram) T.grm = (T.grm || 0) + 1; else if (s.kind === 'new') { T.neu++; if (T.plus) T.plus = Math.max(0, T.plus - 1); S.meta.first.push(correct ? 1 : 0); if (S.meta.first.length > 40) S.meta.first.shift(); R.newIds.add(s.item.id); } else if (s.kind !== 'drill' && s.kind !== 'train') T.skl++; }
   let gain = 0; R.total++;

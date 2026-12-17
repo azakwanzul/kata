@@ -1,7 +1,7 @@
 // Typed answers: every right answer passes, no other word does. Also the new round kinds and the Spanish spelling. node tools/type-test.mjs
 import fs from 'fs'; import assert from 'assert/strict'; import { GAMES, ORDER, loadPack, makeEnv } from '../games/index.js'; import { freshState, record, keyOf } from '../js/memory.js'; import { judge, slips } from '../js/type.js'; import { clash } from '../js/lang.js'; import { typingRound, sectionRound, buildRound, current, answer } from '../js/engine.js'; import { esWord, esSounds } from '../js/sound-es.js';
 const get = async p => JSON.parse(fs.readFileSync(new URL('../' + p, import.meta.url))); let seed = 9; const rng = () => (seed = seed * 16807 % 2147483647) / 2147483647, E = {};
-for (const id of ORDER) {
+for (const id of ORDER) { if (GAMES[id].study) continue;
   const g = GAMES[id], data = await loadPack(g, get), S = freshState(), env = E[id] = makeEnv(g, data, S, { rng }), bad = [], no = [], say = []; let n = 0, m = 0, slip = 0, close = [];
   const ask = g.types.filter(t => t.typed), all = g.geo ? data.all : data.words;
   for (const x of all) for (const t of ask) { if (!g.can(t.id, x, env)) continue; const q = g.make(t.id, x, env); assert.ok(q.typed && q.ask && q.prompt); n++;

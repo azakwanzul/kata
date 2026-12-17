@@ -37,7 +37,7 @@ export function merge(B, L, R) {
   if (!isFinite(meta.started)) meta.started = 0; const era = Math.max(lm.era || 0, rm.era || 0); if (era) meta.era = era;
   delete meta.froze; if (froze.size) meta.froze = [...froze].sort((a, b) => a - b).slice(-12);
   const late = (l, r) => !l ? r : !r ? l : l.at !== r.at ? (l.at > r.at ? l : r) : canon(l) >= canon(r) ? l : r;      // own words, memory tricks and reports: the newest version of each
-  for (const [f, join] of [['own', late], ['tricks', late], ['rep', late], ['badges', (l, r) => Math.min(l || r, r || l)], ['read', (l, r) => Math.min(l || r, r || l)], ['games', (l, r) => Math.max(l || 0, r || 0)]]) { const o = {}; for (const k of keys(rm[f], lm[f])) o[k] = join(lm[f]?.[k], rm[f]?.[k]); if (Object.keys(o).length) meta[f] = o; }
+  for (const [f, join] of [['own', late], ['tricks', late], ['rep', late], ['badges', (l, r) => Math.min(l || r, r || l)], ['read', (l, r) => Math.min(l || r, r || l)], ['games', (l, r) => Math.max(l || 0, r || 0)], ['mocks', (l, r) => l || r]]) { const o = {}; for (const k of keys(rm[f], lm[f])) o[k] = join(lm[f]?.[k], rm[f]?.[k]); if (Object.keys(o).length) meta[f] = o; }
   const place = (lm.place?.at || 0) >= (rm.place?.at || 0) ? lm.place : rm.place; if (place) meta.place = place;       // the newest level test counts
   const settings = {}; for (const k of keys(L.settings, R.settings, B?.settings)) { const l = L.settings[k], r = R.settings[k], v = B ? (same(l, B.settings[k]) ? r : l) : r ?? l; if (v !== undefined) settings[k] = v; }
   return clone({ cards, meta, settings });
@@ -61,12 +61,13 @@ export const talk = async (body, url = SHEET) => {
 
 /**
  * One full sync. get(id) gives the progress on this device, put(id, was, now) stores the joined progress (was = what get gave),
- * kv remembers the base. Returns the ids of games that changed here.
+ * kv remembers the base. Returns the ids of games that changed here. A game the sheet does not know yet is left out, and named in `refused`.
  */
 export async function syncAll(ids, { ask, get, put, kv }) {
   const recs = {}, have = {}; for (const id of ids) { recs[id] = await kv.get('base-' + id); have[id] = recs[id]?.rev || 0; }
-  const got = (await ask({ op: 'get', have })).games, moved = [];
-  for (const id of ids) if (await one(id, recs[id], got[id])) moved.push(id); return moved;
+  const got = (await ask({ op: 'get', have })).games, moved = []; moved.refused = [];
+  for (const id of ids) try { if (await one(id, recs[id], got[id])) moved.push(id); } catch (e) { if (e.message !== 'invalid' || recs[id]) throw e; await kv.set('pend-' + id, null); moved.refused.push(id); }
+  return moved;
 
   async function one(id, rec, far) {
     let changedHere = false;

@@ -1,7 +1,7 @@
 // Checks the level test with made-up learners, and every grammar question. node tools/place-test.mjs
 import fs from 'fs'; import assert from 'assert/strict'; import { GAMES, ORDER, loadPack, makeEnv } from '../games/index.js'; import { freshState, record, plan, finishRound } from '../js/memory.js'; import { lanes, nextItem, learn, finishTest } from '../js/place.js'; import { buildRound, current, answer, practice, ROUND } from '../js/engine.js'; import { merge } from '../js/sync.js';
 const get = async p => JSON.parse(fs.readFileSync(new URL('../' + p, import.meta.url))); let seed = 11; const rng = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-for (const id of ORDER) {
+for (const id of ORDER) { if (GAMES[id].study) continue;
   const g = GAMES[id], data = await loadPack(g, get), say = [];
   for (const real of [0, .05, .15, .4, .8]) { const off = [], waste = []; for (let t = 0; t < 40; t++) {
     const S = freshState(), env = makeEnv(g, data, S, { rng }), ls = lanes(g, env), knows = (l, i) => rng() < 1 / (1 + Math.exp((Math.pow(i / l.list.length, l.bend) - Math.pow(real, l.bend)) / .05));

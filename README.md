@@ -1,10 +1,10 @@
 # Kata
 
-Five small learning games in one site: Spanish, Mandarin, Japanese, Arabic and Geography. A round takes about three minutes. What you miss comes back sooner, what you know comes back later.
+Six small learning games in one site: Spanish, Mandarin, Japanese, Arabic, Geography and CFA Level 1. A round takes about three minutes. What you miss comes back sooner, what you know comes back later.
 
 **Play: https://azakwanzul.github.io/kata/**
 
-<p><img src="docs/home.jpg" width="230" alt="Home screen with five games"> <img src="docs/mandarin.jpg" width="230" alt="Mandarin question with pinyin and a sounds like spelling"> <img src="docs/geography.jpg" width="230" alt="Geography question with four flags"></p>
+<p><img src="docs/home.jpg" width="230" alt="Home screen with the games"> <img src="docs/mandarin.jpg" width="230" alt="Mandarin question with pinyin and a sounds like spelling"> <img src="docs/geography.jpg" width="230" alt="Geography question with four flags"> <img src="docs/cfa.jpg" width="230" alt="CFA Level 1 overview"></p>
 
 - **Over 11,000 words** with example sentences, and 197 countries plus landmarks, cities, rivers, mountains and seas.
 - **Typed answers** once you know a word. Small slips still count, and Arabic has its own on-screen keys.
@@ -16,6 +16,7 @@ Five small learning games in one site: Spanish, Mandarin, Japanese, Arabic and G
 - **Short stories and situations**: tap any word for its meaning, and practise phrases for eating out, travel, shops and meeting people.
 - **Map games**: a 60 second sprint, travel from one country to another over land, and guess the country from clues. Also money, famous food and a little history.
 - **Yours**: add your own words, write memory tricks, set a goal with a date, win a badge for each section, read your week, and hide a bad question with one tap.
+- **CFA Level 1**: ten topics in 72 units, with 791 terms, 264 exam style questions, 100 calculations that get new numbers every time, a formula sheet, topic tests and a timed practice exam of up to 180 questions. Everything in it was written by Claude, an AI.
 - **Malay links**: marks words a Malay speaker half knows, and warns when the meaning is different.
 - **Readable for beginners**: romaji for Japanese, pinyin for Mandarin, "sounds like" lines for Mandarin and Spanish, optional Latin letters for Arabic.
 - **Spaced repetition** with the FSRS method, separate for each game.
@@ -27,7 +28,11 @@ On an iPhone, open the link in Safari, then Share, Add to Home Screen.
 
 ## Written by an AI
 
-The five stories per language with their word meanings, the Malay links, the famous dishes, the history lines and the grammar notes were written by Claude, an AI, and have not been checked by a teacher. The app says so where they appear. Words, sentences, verb forms and map facts come from the sources in `CREDITS.md`. Regular Arabic verb forms are made by rule from two forms in Wiktionary.
+The five stories per language with their word meanings, the Malay links, the famous dishes, the history lines and the grammar notes were written by Claude, an AI, and have not been checked by a teacher. The app says so where they appear. All CFA Level 1 terms, notes, questions and calculations were also written by Claude, in its own words. Nothing is copied from CFA Institute or from a prep book, and no teacher has checked it. It follows the 2026 topics with the [2027 exam weights](https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam) and the 2027 changes that are public.
+
+CFA Institute does not endorse, promote or warrant the accuracy or quality of Kata. CFA® and Chartered Financial Analyst® are registered trademarks owned by CFA Institute.
+
+Words, sentences, verb forms and map facts come from the sources in `CREDITS.md`. Regular Arabic verb forms are made by rule from two forms in Wiktionary.
 
 ## Run it yourself
 
@@ -63,6 +68,7 @@ After changing the script, use **Deploy > Manage deployments > Edit > New versio
 | `js/lang.js`, `js/geo.js` | Questions and wrong options |
 | `js/extra.js` | Sentence building, verbs, tones, roots, phrases, boss rounds, land routes, clues |
 | `js/more.js` | Screens for stories, goal, week, own words, reports and map games |
+| `js/study.js`, `js/study-ui.js`, `js/calc.js` | The CFA game: questions, screens, calculations |
 | `games/index.js` | Settings of each game |
 | `data/`, `img/`, `fonts/` | Everything the games show, made by `tools/` |
 | `sw.js` | Offline support |
@@ -96,6 +102,7 @@ tools/.venv/bin/python tools/build_lang.py && node tools/build_geo.mjs && tools/
 
 - Grammar notes and the rules that pick questions are in `tools/build_grammar.mjs`. To drop a question, add it to `tools/grammar_drop.json`, then run `node tools/build_grammar.mjs`.
 - Stories, Malay links, dishes and history lines are in `tools/extra_text.mjs`. To drop a phrase, add it to `tools/phrase_drop.json`. Then run `node tools/build_extra.mjs`, which also makes the verbs, roots and currencies.
+- CFA text is in `tools/cfa/`. Edit it, then run `node tools/build_cfa.mjs`. Calculations are in `js/calc.js`, and `tools/study-test.mjs` works each one out a second way.
 - The scripts read the downloaded source files in `tools/cache/`, which is not part of the repository. `fetch_geo.py` and `build_assets.py` download their own. The dictionary, sentence and frequency files were downloaded by hand from the places listed in `CREDITS.md`.
 - Change `kata-data-v1` in `sw.js` to the next number whenever anything in `data/`, `img/` or `fonts/` changes. Otherwise returning visitors keep the old copy.
 

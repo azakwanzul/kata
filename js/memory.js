@@ -21,7 +21,7 @@ export function grade(S, type, correct, ms) {
   return ms > m * 1.8 ? Rating.Hard : ms < m * 0.65 ? Rating.Easy : Rating.Good;
 }
 
-const typesOk = c => Object.keys(c.ok).length;
+const typesOk = c => { const n = Object.keys(c.ok).length; return c.one && n ? 2 : n; };   // some study cards have only one kind of question
 export const retr = (c, d) => c.f ? F.retrievability({ ...c.f, due: date(c.due), last_review: date(c.last) }, date(Math.max(d, c.last))) : 0;
 export const stability = c => c?.f ? c.f.stability : 0;
 /** 0 new, 1 just met, 2 getting there, 3 strong */
@@ -38,9 +38,9 @@ function settle(S, d, days) {
 }
 
 /** Record one answer. repeat = it already came up in this round after a miss. typeCount = how many question types exist for this skill. */
-export function record(S, key, { type, correct, ms = 5000, d, repeat = false, typeCount = 2, confused = null }) {
+export function record(S, key, { type, correct, ms = 5000, d, repeat = false, typeCount = 2, confused = null, solo = false }) {
   const isNew = !S.cards[key], c = S.cards[key] ??= { f: null, ok: {}, seen: 0, miss: 0, conf: {}, due: d, last: d, day: -1, since: d }, T = today(S, d);
-  c.seen++; T.all++; if (correct) T.ok++;
+  if (solo) c.one = 1; c.seen++; T.all++; if (correct) T.ok++;
   const rating = grade(S, type, correct, ms);
   if (correct) {
     if (!repeat) c.ok[type] = (c.ok[type] || 0) + 1;
@@ -80,7 +80,7 @@ export function plan(S, d, cfg = {}) {
   const noRead = (S.settings.readings ?? cfg.defaults?.readings) === false, no = hiddenKeys(S); for (const k in S.cards) if (S.cards[k].due <= d && !(noRead && k.endsWith('|reading')) && !no.has(k)) due.push(k);
   due.sort((a, b) => retr(S.cards[a], d) - retr(S.cards[b], d));                   // weakest first
   const cap = S.settings.cap || REVIEW_CAP, left = Math.max(0, Math.min(due.length, cap - T.rev));  // after a break the rest waits for tomorrow
-  const goal = goalNow(S, d), aim = goal && !goal.over && !goal.done; let limit = aim ? goal.perDay : S.settings.newPerDay ?? 8; const ft = S.meta.first.slice(-20);
+  const goal = goalNow(S, d), aim = goal && !goal.over && !goal.done; let limit = aim ? goal.perDay : S.settings.newPerDay ?? cfg.defaults?.newPerDay ?? 8; const ft = S.meta.first.slice(-20);
   if (cfg.adaptive && !aim && ft.length >= 12 && ft.reduce((a, b) => a + b, 0) / ft.length >= 0.8) limit *= 2;   // you already know these, move faster
   const load = Math.min(1, Math.max(due.length, T.rev + left) / cap), room = Math.round(limit * Math.min(1, Math.max(0, 1.35 - 1.35 * load)));
   return { due: due.slice(0, left), waiting: due.length - left, newLeft: Math.max(0, room - T.neu) + (T.plus || 0), skillLeft: Math.max(0, room - T.skl) };

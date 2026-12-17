@@ -1,0 +1,578 @@
+@ quant | Quantitative Methods | 11-14 | chart
+# rates | Interest rates
+> An interest rate is three things at once: the return you require, the rate you discount with, and the cost of not using the money elsewhere.
+> Nominal rate = real risk-free rate + inflation + premiums for default, liquidity and maturity.
+- real risk-free rate = return on a safe loan when no inflation is expected
+- inflation premium = extra return that makes up for prices expected to rise
+- default risk premium = extra return because the borrower may not pay
+- liquidity premium = extra return because the asset is hard to sell fast at a fair price
+- maturity premium = extra return because long-dated prices move more when rates change
+- opportunity cost = what you give up by choosing one use of money over the next best
+? A 1-year Treasury bill yields 4% and expected inflation is 2.5%. The 1.5% left is best described as the:
++ real risk-free rate
+x maturity premium
+x default risk premium
+! A short government bill has almost no default, liquidity or maturity risk, so nominal minus inflation is about the real risk-free rate.
+? Two bonds have the same issuer, maturity and coupon. One trades rarely. Its higher yield most likely reflects:
++ a liquidity premium
+x a default risk premium
+x an inflation premium
+! Same issuer means same default risk, and same maturity means same inflation exposure. Only ease of selling differs.
+# returns | Types of return
+> Arithmetic mean answers "what is a typical single period?" Geometric mean answers "what did my money actually grow at?"
+> Harmonic ≤ geometric ≤ arithmetic. They are equal only when every value is the same.
+> Continuously compounded returns add up over time. Simple returns multiply.
+- holding period return = total gain including income, divided by the starting price
+- arithmetic mean return = simple average of the returns of each period
+- geometric mean return = constant yearly rate that gives the same final value
+- harmonic mean = right average price when you invest the same amount each period
+- trimmed mean = average after dropping the most extreme values at both ends
+- winsorized mean = average after replacing extreme values with less extreme ones
+- gross return = return after trading costs but before management fees
+- net return = return after all management and administration fees
+- real return = return after taking out inflation
+- leveraged return = return on your own money when part of the position is borrowed
+- continuously compounded return = natural log of the ending price over the starting price
+? An investor puts $1,000 into a fund every month. The average price paid per share is best given by the:
++ harmonic mean of the prices
+x geometric mean of the prices
+x arithmetic mean of the prices
+! A fixed sum buys more shares when the price is low, so low prices count more. That is the harmonic mean.
+? A fund returns +50% then −50%. Compared with the arithmetic mean of 0%, the geometric mean is:
++ lower, because the fund ends with less money
+x equal, because the gains and losses cancel out
+x higher, because the gains came before the losses
+! 1.5 × 0.5 = 0.75, so money shrank 25% over two years. The geometric mean is about −13.4% a year.
+? Which return is best for comparing the skill of two fund managers of different size?
++ Gross return
+x Net return
+x After-tax return
+! Fees and fund expenses depend on size and pricing, not investment skill. Gross return leaves them out.
+? An investor's leveraged return will be lower than the unleveraged return when:
++ borrowing costs more than the assets earn
+x the assets earn a positive but small return
+x debt is larger than the investor's own money
+! R = r + (D/E)(r − cost of debt). The second part turns negative when the assets earn less than the debt costs.
+~ Returns become more volatile, but the arithmetic mean stays the same | Geometric mean return: down | Gap between arithmetic and geometric mean: up | ! Geometric mean is roughly the arithmetic mean minus half the variance.
+# benchmark | Measuring and benchmarking returns
+> Time-weighted return ignores when clients add or take out money, so it judges the manager. Money-weighted return is the IRR of the client's own cash flows.
+> Index weighting decides what moves the index: price-weighted follows high-priced shares, cap-weighted follows big firms.
+- time-weighted return = growth rate that is not affected by when cash is added or withdrawn
+- money-weighted return = internal rate of return of all the investor's cash flows
+- price-weighted index = index where each share counts by its price
+- equal-weighted index = index that gives every security the same share of money
+- market-capitalization-weighted index = index where each firm counts by its total market value
+- float-adjusted weighting = counts only the shares the public can actually trade
+- fundamental weighting = weights by firm size measures such as sales, earnings or dividends
+- price return index = counts only changes in market price, not dividends or interest
+- total return index = index that counts price changes plus reinvested income
+- rebalancing = trading to bring index weights back to their targets
+- reconstitution = changing which securities are in an index
+? A manager does not control when clients deposit money. Performance is best judged with the:
++ time-weighted return
+x money-weighted return
+x arithmetic return on deposits
+! Time-weighted return removes the effect of client deposits and withdrawals.
+? A client adds a large sum just before the fund falls. The money-weighted return will most likely be:
++ lower than the time-weighted return
+x higher than the time-weighted return
+x the same as the time-weighted return
+! More money was exposed to the bad period, so the dollar-based measure is pulled down.
+? A stock in a price-weighted index splits 2 for 1. To keep the index level the same, the provider must:
++ lower the divisor
+x raise the divisor
+x add a replacement stock
+! The sum of prices falls after the split, so the divisor has to fall as well.
+? Which index needs rebalancing most often?
++ Equal-weighted
+x Price-weighted
+x Market-cap-weighted
+! Every price move breaks equal weights. Cap weights adjust by themselves when prices move.
+? Compared with a cap-weighted index, a fundamentally weighted index tends to have a:
++ value tilt
+x growth tilt
+x momentum tilt
+! It holds more of firms whose price is low compared with sales or earnings.
+# tvm | Time value of money
+> Draw the timeline first. Every problem is the same idea: value today = future cash ÷ (1 + r) for each period.
+> Cash flow additivity: two sets of cash flows with the same value today must have the same price, or there is free money.
+- present value = worth today of money that arrives later
+- future value = worth later of money invested today
+- annuity = equal payments at equal time steps for a set number of periods
+- annuity due = equal payments that come at the start of each period
+- perpetuity = equal payments that never end
+- effective annual rate = true yearly rate once compounding within the year is counted
+- cash flow additivity = present values at the same date can be added, so equal cash flows must cost the same
+- implied growth rate = the g that makes a dividend model match the market price
+- implied forward rate = future rate that makes a long investment equal two shorter ones
+? Same payments, same rate, same number of periods. Compared with an ordinary annuity, an annuity due is worth:
++ more, because each payment comes one period earlier
+x less, because each payment is discounted once more
+x the same, because the number of payments is equal
+! Annuity due value = ordinary annuity value × (1 + r).
+? A stock trades at 25 with a dividend of 1 expected next year and a required return of 9%. The implied constant growth rate is:
++ 5%
+x 4%
+x 13%
+! g = r − D1/P = 9% − 1/25 = 9% − 4% = 5%.
+? A 2-year rate is above the 1-year rate. With no arbitrage, the 1-year rate one year from now must be:
++ above the 2-year rate
+x between the two rates
+x below the 1-year rate
+! The 2-year rate is an average. If it is above year one, year two must be higher still to pull the average up.
+~ A bank compounds more often at the same stated rate | Effective annual rate: up | Future value of a deposit: up | Stated annual rate: same | ! Interest starts earning interest sooner.
+~ The discount rate rises | Present value of a future payment: down | Future value of money invested today: up | Price of a perpetuity: down | ! A higher rate shrinks today's value of later cash and speeds up growth of today's cash.
+# stats | Describing returns
+> Standard deviation treats gains and losses the same. Semideviation looks only below a target.
+> Most asset returns have fat tails. Normal-based models then underestimate big losses.
+- variance = average squared distance from the mean
+- standard deviation = square root of the average squared distance from the mean
+- mean absolute deviation = average distance from the mean, ignoring signs
+- semideviation = spread that counts only results below the mean
+- target downside deviation = spread that counts only results below a chosen minimum
+- coefficient of variation = standard deviation divided by the mean, so risk per unit of return
+- positive skew = long tail on the right, with mean above median
+- negative skew = long tail on the left, with mean below median
+- excess kurtosis = kurtosis minus three, showing how fat the tails are
+- leptokurtic = more peaked than normal, with fatter tails
+- platykurtic = flatter than normal, with thinner tails
+- correlation = covariance scaled to lie between −1 and +1
+- interquartile range = distance between the 25th and 75th percentiles
+? A return distribution has frequent small gains and a few very large losses. It is most likely:
++ negatively skewed
+x positively skewed
+x symmetric with thin tails
+! A few very bad results stretch the left tail.
+? For a positively skewed distribution, which order is correct?
++ Mode < median < mean
+x Mean < median < mode
+x Median < mode < mean
+! Extreme high values pull the mean the most, then the median.
+? Fund A: mean 8%, standard deviation 12%. Fund B: mean 5%, standard deviation 10%. Which has less risk per unit of return?
++ Fund A, with a ratio of 1.5
+x Fund B, with a ratio of 2.0
+x Fund B, since it has lower deviation
+! CV = 12/8 = 1.5 for A and 10/5 = 2.0 for B. Lower is better.
+? Two variables have a correlation of zero. The safest conclusion is that they have:
++ no linear relationship
+x no relationship of any kind
+x a weak causal relationship
+! Correlation only picks up straight-line links. A curved link can still give zero.
+? If returns are leptokurtic and a risk model assumes a normal distribution, the model will most likely:
++ understate the chance of extreme losses
+x overstate the chance of extreme losses
+x understate the average return
+! Fat tails mean extreme results come more often than the normal curve says.
+# prob | Probability, expected value and Bayes
+> Expected value = sum of each result × its probability. With a tree, work from the branches back.
+> Bayes: new probability = old probability × (chance of the news if true ÷ chance of the news overall).
+- expected value = probability-weighted average of all possible results
+- conditional probability = chance of one event given that another has happened
+- joint probability = chance that two events both happen
+- total probability rule = adds up the chance of an event across all scenarios
+- Bayes' formula = updates a prior probability when new information arrives
+- prior probability = your belief before the new information
+- posterior probability = your belief after the new information
+- probability tree = diagram of scenarios with a chance on each branch
+- mutually exclusive events = events that cannot happen at the same time
+- exhaustive events = events that together cover every possible result
+? Good news is more common for strong firms than for firms in general. After good news, the probability that a firm is strong should:
++ rise above the prior
+x fall below the prior
+x stay equal to the prior
+! The likelihood ratio is above 1, so the posterior is above the prior.
+? Two events are independent. The probability that both happen is:
++ the product of their probabilities
+x the sum of their probabilities
+x zero, since they cannot meet
+! P(AB) = P(A) × P(B) when one does not affect the other. Zero is for mutually exclusive events.
+? Conditional variance means the variance of a variable:
++ given a certain scenario
+x across all the scenarios
+x after removing outliers
+! It measures spread inside one branch of the tree.
+# port-math | Portfolio return and risk
+> Portfolio return is a weighted average. Portfolio risk is usually less than the weighted average, because assets do not move in step.
+> Two assets: variance = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂.
+- covariance = measure of how two returns move together, in squared units
+- minimum-variance portfolio = mix of risky assets with the lowest possible risk
+- efficient frontier = risky portfolios with the highest return for each risk level
+- capital allocation line = all mixes of the risk-free asset with one risky portfolio
+- capital market line = mixes of the risk-free asset with the market portfolio
+- shortfall risk = chance that a portfolio falls below a minimum level
+- safety-first ratio = return above a minimum level, divided by standard deviation
+- diversification = cutting risk by holding assets that do not move in step
+? Two assets have the same standard deviation and a correlation of 1. A 50/50 portfolio will have a standard deviation that is:
++ equal to each asset's
+x half of each asset's
+x lower than each asset's
+! With perfect positive correlation there is no diversification benefit.
+? Adding a risky asset to a portfolio lowers risk the most when its correlation with the portfolio is:
++ close to −1
+x close to 0
+x close to +1
+! The lower the correlation, the more the moves cancel out.
+? Using Roy's safety-first rule, an investor should pick the portfolio with the:
++ highest safety-first ratio
+x lowest standard deviation
+x highest expected return
+! A higher ratio means a lower chance of falling below the minimum, if returns are normal.
+~ The correlation between two held assets falls | Portfolio expected return: same | Portfolio standard deviation: down | ! Return depends only on weights and returns. Risk depends on how they move together.
+# simulate | Simulation
+> Monte Carlo draws from a distribution you assume. Historical simulation uses what really happened. Bootstrapping redraws from your sample, putting each draw back.
+- Monte Carlo simulation = many random results drawn from assumed distributions
+- historical simulation = applies actual past changes to today's portfolio
+- bootstrap resampling = repeated samples drawn from your own data, with replacement
+- lognormal distribution = skewed to the right and never below zero, used for asset prices
+- normal distribution = symmetric bell shape set only by its mean and variance
+- pseudo-random numbers = computer-made draws that look random and can be repeated
+? Asset prices are usually modelled as lognormal rather than normal because prices:
++ cannot fall below zero
+x have no upward trend
+x are spread evenly
+! A normal variable can be negative. A lognormal one cannot.
+? A main weakness of historical simulation is that it:
++ cannot show events that never happened in the sample
+x needs a distribution to be chosen for every variable
+x can only be used for a single asset at a time
+! The past may not include the next crisis. Choosing distributions is a Monte Carlo step.
+? If continuously compounded returns are normally distributed, then the asset's price is:
++ lognormally distributed
+x normally distributed
+x uniformly distributed
+! Price = start × e^(return). The exponential of a normal variable is lognormal.
+? Which method can best value a complex option whose payoff depends on the price path?
++ Monte Carlo simulation
+x A single-period average
+x Simple linear regression
+! Simulating many paths lets you work out the payoff on each and average them.
+# inference | Estimation and hypothesis tests
+> Standard error = standard deviation ÷ √n. Four times the data halves it.
+> Reject the null when the test statistic is beyond the critical value, or when the p-value is below the significance level.
+- central limit theorem = sample means become roughly normal when the sample is large
+- standard error = standard deviation of a sample statistic such as the mean
+- simple random sampling = every member has the same chance of being picked
+- stratified random sampling = splits the population into groups and samples from each
+- cluster sampling = picks whole groups at random, each like a small population
+- convenience sampling = uses whichever data are easy to get
+- judgmental sampling = picks data using the researcher's experience
+- null hypothesis = the claim being tested, always containing the equals sign
+- Type I error = rejecting a null that is true
+- Type II error = failing to reject a null that is false
+- power of a test = chance of rejecting a null that is false
+- significance level = accepted chance of rejecting a true null
+- p-value = smallest significance level at which the null is rejected
+- chi-square test = tests one variance, or independence in a contingency table
+- F-test = compares two variances
+? A test gives a p-value of 0.03. At the 5% significance level you should:
++ reject the null
+x fail to reject the null
+x accept the null as proven
+! 0.03 is below 0.05. A null is never proven.
+? Lowering the significance level from 5% to 1%, with the same sample, will:
++ raise the chance of a Type II error
+x raise the chance of a Type I error
+x raise the power of the test
+! It becomes harder to reject, so false nulls survive more often.
+? The best way to cut both Type I and Type II errors at once is to:
++ use a larger sample
+x use a lower critical value
+x use a one-tailed test
+! With a fixed sample, lowering one raises the other.
+? You test whether the mean returns of the same 30 funds differ before and after a rule change. The right test is a:
++ paired comparisons t-test
+x chi-square test of variance
+x difference in means test for independent samples
+! The two samples are the same funds, so they are dependent.
+? To test whether one population variance equals a set value, use the:
++ chi-square statistic
+x t-statistic
+x F-statistic
+! Chi-square tests one variance. F compares two.
+? A bond index tracker picks bonds from each issuer, maturity and coupon group. This is:
++ stratified random sampling
+x convenience sampling
+x cluster sampling
+! Each group (stratum) is represented in proportion.
+~ The sample size increases | Standard error of the mean: down | Width of a confidence interval: down | Power of the test: up | ! More data gives a more precise estimate.
+# regression | Simple linear regression
+> Slope = covariance(X, Y) ÷ variance(X). R² = share of the variation in Y that X explains.
+> With one X variable, R² is the square of the correlation.
+- dependent variable = the Y whose changes you want to explain
+- independent variable = the X used to explain changes in Y
+- slope coefficient = expected change in Y when X rises by one unit
+- intercept = expected value of Y when X is zero
+- residual = actual Y minus the Y the line predicts
+- homoskedasticity = the spread of the errors is the same for all X
+- coefficient of determination = share of the total variation in Y that is explained
+- sum of squared errors = part of the variation in Y the line does not explain
+- standard error of estimate = typical size of the prediction error
+- log-lin model = Y in logs and X as it is, so the slope is a relative change per unit
+- log-log model = both variables in logs, so the slope is an elasticity
+- indicator variable = X that is either 0 or 1
+? Residuals fan out and get wider as X rises. The assumption most clearly broken is:
++ homoskedasticity
+x linearity
+x normality
+! Constant error variance means an even band of residuals.
+? In a regression with one X, the correlation between X and Y is 0.8. The share of variation explained is:
++ 64%
+x 80%
+x 36%
+! R² = 0.8² = 0.64.
+? Regressing a stock's excess return on the market's excess return, the slope estimates the stock's:
++ beta
+x alpha
+x Sharpe ratio
+! This is the CAPM regression. The intercept is the estimate of alpha.
+? A slope estimate is 1.2 with a standard error of 0.4. The t-statistic for testing whether it equals zero is:
++ 3.0
+x 0.48
+x 1.6
+! t = (1.2 − 0) ÷ 0.4 = 3.0, which is significant at 5% for normal sample sizes.
+# datasci | Data science, AI and fintech
+> Overfitting: the model learns the noise. It looks great on training data and fails on new data.
+- big data = information that comes in huge volume, high speed and many forms
+- structured data = data in neat rows and columns, such as prices
+- unstructured data = data such as text, images and voice
+- supervised learning = trains on data where the right answer is labelled
+- unsupervised learning = looks for patterns in data without labels
+- deep learning = uses neural networks with many layers
+- overfitting = model learns the noise in the training data and fails on new data
+- underfitting = model is too simple and misses real patterns
+- natural language processing = computers working with human text and speech
+- large language model = AI trained on huge amounts of text to predict and write words
+- training data set = data used to fit the model
+- test data set = new data used to judge how the model does
+? A model predicts training data almost perfectly but does badly on new data. The problem is:
++ overfitting
+x underfitting
+x too little model detail
+! It treated noise as a real pattern.
+? Grouping firms by similarity with no labels given in advance is an example of:
++ unsupervised learning
+x supervised learning
+x a regression model
+! Clustering finds structure by itself.
+? An analyst uses a large language model to summarize filings. The most important safeguard is to:
++ check the output against the source filings
+x use the longest possible summary each time
+x rely on the model when its tone is confident
+! These models can write fluent text that is wrong.
+@ econ | Economics | 6-9 | globe
+# firms | Firms and market structures
+> Every firm maximizes profit where marginal revenue = marginal cost.
+> Short run: keep going if price covers average variable cost. Long run: price must cover average total cost.
+- perfect competition = many firms, identical products, no control over price
+- monopolistic competition = many firms with differentiated products and easy entry
+- oligopoly = a few large firms that watch each other closely
+- monopoly = one seller, no close substitutes and high barriers to entry
+- breakeven point = price equals average total cost, so economic profit is zero
+- shutdown point = price equals average variable cost in the short run
+- economies of scale = long-run average cost falls as output grows
+- diseconomies of scale = long-run average cost rises as output grows
+- Herfindahl-Hirschman Index = sum of the squared market shares
+- concentration ratio = combined market share of the largest firms
+- Nash equilibrium = no firm gains by changing its choice alone
+- price leadership model = other firms follow the price set by the dominant one
+- kinked demand curve = rivals match price cuts but ignore price rises
+? Price is below average total cost but above average variable cost. In the short run the firm should:
++ keep operating
+x shut down now
+x raise its price
+! Each sale still covers some of the fixed cost, which must be paid anyway.
+? In long-run equilibrium, firms under monopolistic competition earn:
++ zero economic profit
+x positive economic profit
+x negative economic profit
+! Free entry competes the profit away, as in perfect competition.
+? A weakness of the N-firm concentration ratio is that it:
++ barely reacts to mergers among the largest firms
+x needs the elasticity of demand for each firm
+x gives large firms too much extra weight
+! If the top two merge, the total of the top four hardly moves. The HHI does react.
+? For a monopolist facing a downward-sloping demand curve, marginal revenue is:
++ less than price
+x equal to price
+x greater than price
+! To sell one more unit it must cut the price on all units.
+# cycles | Business cycles
+> Leading indicators turn first, coincident ones turn with the economy, lagging ones turn after.
+> Credit cycles are often longer and deeper than business cycles.
+- expansion = output and jobs are growing
+- contraction = output is falling, also called recession if it lasts
+- peak = turning point where growth ends
+- trough = turning point where decline ends
+- leading indicator = changes direction before the economy does
+- lagging indicator = changes direction after the economy has
+- coincident indicator = changes direction together with the economy
+- credit cycle = swings in how easy and cheap it is to borrow
+- inventory to sales ratio = tends to rise when demand slows before production is cut
+? Which is most likely a leading indicator?
++ Building permits
+x Industrial production
+x Average length of unemployment
+! Permits come before building. Production moves with the economy and length of unemployment follows it.
+? Early in a recovery, firms usually meet higher demand first by:
++ using existing workers for more hours
+x hiring many permanent workers
+x building new factories
+! Firms wait until they are sure that demand will last.
+? Near the end of an expansion, the inventory to sales ratio most likely:
++ rises, as sales slow before production does
+x falls, as firms run down their stock fast
+x stays level, as output tracks sales closely
+! Unsold goods pile up first, then firms cut output.
+# fiscal | Fiscal policy
+> Automatic stabilizers work without a vote. Discretionary policy needs a decision, so it comes late.
+- fiscal policy = government use of spending and taxes to steer the economy
+- budget deficit = government spending above tax revenue
+- automatic stabilizers = taxes and benefits that react to the cycle by themselves
+- discretionary policy = spending or tax changes that need a government decision
+- fiscal multiplier = change in output for each unit of extra spending
+- crowding out = government borrowing raises rates and cuts private investment
+- Ricardian equivalence = people save a tax cut because they expect higher taxes later
+- structural deficit = the deficit the government would run at full employment
+- recognition lag = time to notice that the economy has a problem
+- action lag = time to pass a decision and start it
+- impact lag = time before a policy has an effect
+? The government raises spending and taxes by the same amount. Total demand most likely:
++ rises
+x falls
+x does not change
+! Spending adds the full amount. People cut consumption by less than the tax, because part comes from saving.
+? In a recession with no change in law, the budget deficit most likely:
++ grows, through automatic stabilizers
+x shrinks, through automatic stabilizers
+x stays level, since no law has changed
+! Tax income falls and benefits rise.
+? If Ricardian equivalence holds fully, a tax cut paid for by debt will:
++ leave total demand unchanged
+x raise total demand strongly
+x lower total demand slightly
+! People save all of it for the taxes they expect later.
+~ The marginal propensity to consume rises | Fiscal multiplier: up | ! Multiplier = 1 ÷ [1 − MPC(1 − t)]. More of each dollar is spent again.
+~ The income tax rate rises | Fiscal multiplier: down | Disposable income: down | ! Tax takes part of each round of spending.
+# monetary | Monetary policy
+> Central banks want stable prices first. Their main tools are the policy rate, open market operations and reserve requirements.
+> Policy is expansionary when the policy rate is below the neutral rate.
+- policy rate = interest rate the central bank sets to guide other rates
+- open market operations = central bank buying and selling government securities
+- reserve requirement = share of deposits that banks must keep aside
+- quantitative easing = large asset purchases when short rates are near zero
+- neutral rate = rate that neither speeds up nor slows down the economy
+- inflation targeting = central bank commits to a set rate of price growth
+- liquidity trap = people hold cash and more money does not lower rates
+- operational independence = central bank picks the policy rate by itself
+- target independence = central bank also sets its own inflation goal
+- deflation = a lasting fall in the general price level
+? Trend growth is 2% and the inflation target is 2%. A policy rate of 3% is:
++ expansionary
+x contractionary
+x neutral
+! Neutral rate = 2% + 2% = 4%. A rate below it supports growth.
+? The central bank raises its policy rate without warning. The home currency most likely:
++ appreciates
+x depreciates
+x is not affected
+! Higher returns attract foreign money.
+? Monetary policy is least effective at lifting demand when the economy is in:
++ a liquidity trap
+x a housing boom
+x an early expansion
+! Extra money is held as cash and spending does not rise.
+? Expansionary fiscal policy together with contractionary monetary policy most likely leads to:
++ higher interest rates and a larger public sector
+x lower interest rates and a smaller public sector
+x lower interest rates and a larger public sector
+! Both the borrowing and the tight money push rates up.
+~ The central bank buys government bonds | Bank reserves: up | Short-term interest rates: down | Money supply: up | ! It pays with new money, which ends up in banks.
+# geopolitics | Geopolitics
+> Tools are national security, economic or financial. Judge a risk by likelihood, speed and size of impact.
+- autarky = country aims to be self-sufficient with little outside trade
+- hegemony = one country leads and shapes rules, often using its resources
+- multilateralism = countries cooperate and follow shared trade rules
+- bilateralism = agreements between two countries at a time
+- cabotage = right to carry goods or people within another country
+- event risk = geopolitical risk with a known date, such as an election
+- exogenous risk = sudden and unexpected shock, such as an invasion
+- thematic risk = known issue that grows over a long time, such as climate change
+? An election planned for next year is best classed as:
++ event risk
+x exogenous risk
+x thematic risk
+! The date is known, even though the result is not.
+? Freezing the foreign reserves of another country is an example of a:
++ financial tool
+x national security tool
+x cooperative economic tool
+! Sanctions and limits on currency and capital are financial tools.
+? A country is inward-looking but makes separate deals with chosen partners, one at a time. This is closest to:
++ bilateralism
+x autarky
+x hegemony
+! It cooperates, but not inside a wide system of shared rules.
+# trade | International trade
+> Trade gains come from comparative advantage, not from being best at everything.
+- comparative advantage = lower opportunity cost of making a good than another country
+- absolute advantage = needs fewer resources to make a good than another country
+- tariff = tax on imported goods
+- quota = limit on the amount that may be imported
+- voluntary export restraint = exporting country limits its own sales abroad
+- export subsidy = government payment to firms that sell abroad
+- free trade area = no tariffs between members, each keeps its own rules for outsiders
+- customs union = free trade area plus a common external trade policy
+- common market = customs union plus free movement of labour and capital
+- economic union = common market plus shared economic institutions and policies
+- deadweight loss = total benefit lost and gained by nobody
+? Under which trade barrier does the importing government collect revenue for certain?
++ A tariff
+x An export subsidy
+x A voluntary export restraint
+! With a voluntary export restraint, the foreign exporter keeps the extra profit.
+? Members of a group have no tariffs among themselves, share one external tariff, and limit labour movement. This is a:
++ customs union
+x common market
+x free trade area
+! A common market would also let labour and capital move freely.
+? A small country places a tariff on imports. Its overall welfare most likely:
++ falls
+x rises
+x does not change
+! Producers and government gain less than consumers lose.
+~ A small country adds a tariff on an imported good | Domestic price of the good: up | Domestic production: up | Quantity imported: down | Consumer surplus: down | ! The price at home rises by the tariff.
+# fx | Currencies and exchange rates
+> Read USD/EUR 1.10 as 1.10 dollars per one euro. The currency on the bottom is the one being priced.
+> The currency with the higher interest rate trades at a forward discount.
+- spot exchange rate = price of one currency in another for delivery now
+- forward exchange rate = currency price agreed now for delivery later
+- real exchange rate = nominal rate adjusted for prices in both countries
+- cross rate = rate between two currencies worked out from a third
+- forward premium = currency costs more for later delivery than for now
+- fixed peg = currency held within a narrow band against another
+- independently floating = rate set by the market with little interference
+- currency board = money issued only when backed by foreign currency at a fixed rate
+- dollarization = a country uses the currency of another country
+- crawling peg = rate adjusted in small steps, often for inflation
+- Marshall-Lerner condition = demand must be elastic enough for a weaker currency to improve trade
+- J-curve = trade balance gets worse first, then improves after a fall in the currency
+? USD/EUR moves from 1.10 to 1.21. The euro has:
++ appreciated by 10%
+x depreciated by 10%
+x appreciated by 9.1%
+! One euro buys 1.21 ÷ 1.10 − 1 = 10% more dollars. The dollar fell by 9.1%.
+? Interest is 5% in country A and 2% in country B. With no arbitrage, the currency of A should trade:
++ at a forward discount
+x at a forward premium
+x at the spot rate
+! The expected loss in the currency offsets the higher interest.
+? A country cannot have all three of these at once: a fixed exchange rate, free capital flows, and:
++ independent monetary policy
+x a trade surplus
+x a government deficit
+! With a peg and open capital, interest rates must follow the other country.
+? Right after a currency falls, the trade deficit often gets larger because:
++ trade volumes were set before in contracts
+x foreign buyers stop paying their bills
+x domestic output falls at the same time
+! Import prices rise at once, but amounts adjust only later. That is the J-curve.

@@ -1,0 +1,527 @@
+@ equity | Equities | 11-14 | chart
+# markets | Markets and trading
+> Primary market: the firm gets the money. Secondary market: investors trade with each other.
+- primary market = securities are sold for the first time and the issuer gets the cash
+- secondary market = investors trade existing securities with each other
+- private placement = securities sold straight to a few qualified investors
+- underwritten offering = bank guarantees the sale at an agreed price
+- best efforts offering = bank sells what it can without any guarantee
+- market order = trade now at the best available price
+- limit order = trade only at a set price or better
+- stop order = becomes active once the price hits a trigger
+- short selling = selling borrowed shares and hoping to buy them back cheaper
+- margin loan = money borrowed from a broker to buy securities
+- maintenance margin = smallest share of own money the account must keep
+- dealer = trades from its own stock and earns the bid-ask spread
+- broker = finds the other side of a trade for a commission
+- quote-driven market = investors trade with dealers at their prices
+- order-driven market = rules match buy and sell orders from traders
+- brokered market = brokers arrange trades in unique assets, such as property
+? An investor owns a stock at 50 and wants to limit losses if it falls below 45. The best order is:
++ a stop-sell order at 45
+x a limit-sell order at 45
+x a limit-buy order at 45
+! A limit sell at 45 would fill at once at today's higher price.
+? The largest possible loss on a short position in a stock is:
++ unlimited
+x the price at which it was sold
+x the margin that was deposited
+! The price can rise without limit.
+? Which order gives the trader certainty of trading but not of price?
++ Market order
+x Limit order
+x Stop-limit order
+! It fills right away at whatever price is there.
+# equity-types | Types of equity
+> Cost of equity is what investors require. Book value is history. Market value is expectations.
+- common shares = ownership with votes and a claim on what is left
+- preference shares = fixed dividends paid before common, usually with no votes
+- cumulative preference shares = missed dividends must be paid before common holders get any
+- participating preference shares = can get extra dividends when profits are high
+- callable shares = issuer may buy them back at a set price
+- putable shares = holder may sell them back at a set price
+- convertible preference shares = holder may swap them for common shares
+- depository receipt = certificate that trades like a share and stands for foreign stock
+- sponsored depository receipt = foreign firm takes part and holders keep voting rights
+- global registered share = same share trades in several currencies around the world
+- book value of equity = total assets minus total liabilities
+- market value of equity = share price times shares outstanding
+? Which shares most likely have the lowest risk for an investor?
++ Cumulative putable preference shares
+x Callable common shares
+x Non-cumulative callable preference shares
+! Missed dividends add up and the holder can sell back at a set price.
+? A call feature on a share is a benefit for the:
++ issuer
+x investor
+x dealer
+! The issuer can retire the share when its price is above the call price.
+? A firm's market value of equity is well above its book value. This most likely means investors expect:
++ strong future growth
+x falling future profit
+x a cut in the share count
+! Price looks ahead. Book value looks back.
+# equity-returns | Where equity returns come from
+> On the ex-dividend date the price falls by about the dividend. Buy before it to get the payment.
+> A buyback with cash has the same effect on wealth as a cash dividend of the same size, before taxes.
+- declaration date = board announces the dividend
+- ex-dividend date = first day a buyer does not get the dividend
+- record date = owners on the list that day get paid
+- payment date = the dividend is sent out
+- stock dividend = extra shares instead of cash
+- stock split = more shares at a lower price, with no change in total value
+- reverse stock split = fewer shares at a higher price, with no change in total value
+- share repurchase = firm buys back its own shares with cash
+- dividend payout ratio = share of net income paid to owners
+- special dividend = one-time payment outside the usual pattern
+? A shareholder holds 100 shares at $60 before a 3-for-1 split. After it, the total value is about:
++ $6,000
+x $2,000
+x $18,000
+! 300 shares at $20 each.
+? An investor buys a stock on its ex-dividend date. The coming dividend goes to:
++ the seller
+x the buyer
+x both, in equal parts
+! The buyer had to own it before that date.
+~ A firm pays a cash dividend | Share price on the ex-dividend date: down | Total assets: down | Debt-to-equity ratio: up | ! Cash leaves the firm and equity shrinks.
+~ A firm does a 2-for-1 stock split | Shares outstanding: up | Earnings per share: down | P/E ratio: same | Total equity: same | ! Price and earnings per share both halve.
+~ A firm borrows to buy back shares, and its earnings yield is above the after-tax cost of debt | Earnings per share: up | Financial leverage: up | ! Profit falls by less than the share count.
+# research | Company analysis and research reports
+> A good report says what the firm does, what drives it, what it is worth, and what could go wrong.
+- initiating coverage report = first full report by an analyst on a firm
+- sell-side analyst = works for a broker or bank and shares research with clients
+- buy-side analyst = works for a fund and gives research to its own managers
+- activist short seller = bets against a stock and publishes reasons why it should fall
+- target price = analyst's estimate of the fair price in the future
+- investment thesis = main reason to buy or sell
+- catalyst = event that could make the price move toward fair value
+- pricing power = ability to raise prices without losing many customers
+- contribution margin = selling price minus variable cost per unit
+- degree of operating leverage = percentage change in operating profit per one percent change in sales
+- degree of financial leverage = percentage change in net income per one percent change in operating profit
+- proxy advisor = firm that tells shareholders how to vote
+? Compared with sell-side research, buy-side research is most likely:
++ kept private for the firm's own portfolios
+x sent to all clients of the brokerage firm
+x paid for by the companies it covers
+! Buy-side analysts serve their own fund managers.
+? Two firms have equal sales. Firm X has mostly fixed costs, firm Y mostly variable costs. If sales rise 10%:
++ X's operating profit rises by more
+x Y's operating profit rises by more
+x both profits rise by the same share
+! High fixed costs mean high operating leverage.
+? A report by an activist short seller should be read knowing that the author:
++ gains if the share price falls
+x has no position in the stock
+x works for the company's board
+! The facts may be right, but there is a clear interest.
+# industry | Industry and competition
+> Five Forces: rivals, new entrants, substitutes, buyers, suppliers. Stronger forces mean lower profit.
+- Porter's Five Forces = framework that links industry structure to profit
+- PESTLE analysis = political, economic, social, technological, legal and environmental factors
+- barriers to entry = things that make it hard for new firms to join
+- threat of substitutes = customers can meet the same need with a different product
+- bargaining power of buyers = customers can push prices down
+- bargaining power of suppliers = input sellers can push costs up
+- cost leadership strategy = wins by being the cheapest producer
+- differentiation strategy = wins by offering something customers see as special
+- focus strategy = serves one narrow group of customers
+- cyclical industry = profits move strongly with the economy
+- defensive industry = profits hold up well in a recession
+- industry life cycle = embryonic, growth, shakeout, mature, decline
+? In which stage of the industry life cycle does growth slow, competition get intense and weak firms fail?
++ Shakeout
+x Embryonic
+x Mature
+! Capacity grew for fast demand that is now slowing.
+? An industry has few suppliers of a key input and many small producers. Producers' profit margins will most likely be:
++ squeezed by supplier power
+x helped by supplier power
+x not affected by suppliers
+! Strong suppliers keep more of the value.
+? Which industry is most likely cyclical?
++ Car makers
+x Food producers
+x Water utilities
+! People can delay buying a car, but not food or water.
+? High barriers to entry are most likely to come with:
++ strong pricing power, if rivals do not overbuild
+x weak pricing power, since firms are protected
+x falling market shares for existing firms
+! Few new firms can come in, but existing ones can still ruin prices.
+# forecast | Forecasting and discounted cash flow
+> DCF: forecast cash, find a terminal value, discount at the right rate. FCFF uses WACC. FCFE uses the cost of equity.
+> Higher growth or a lower required return raises value. The gap r − g matters most.
+- intrinsic value = what an investor with full understanding would pay
+- Gordon growth model = values a stock whose dividends grow at one constant rate
+- multistage dividend model = fast growth first, then a steady rate
+- terminal value = worth of all cash flows after the forecast period
+- required return on equity = smallest return shareholders accept for the risk
+- residual income = net income minus a charge for the cost of equity
+- FCFF valuation = discounts cash for all investors at the WACC
+- FCFE valuation = discounts cash for shareholders at the cost of equity
+- retention rate = share of profit the firm keeps
+- probability-weighted scenarios = mix of several forecasts, each with a chance
+? The Gordon growth model is least suitable for a firm that:
++ pays no dividend and grows fast
+x is mature with a steady payout
+x grows in line with the economy
+! It needs a constant growth rate below the required return.
+? To value the whole firm using FCFF, the right discount rate is the:
++ weighted average cost of capital
+x required return on equity
+x after-tax cost of debt
+! FCFF belongs to lenders and owners together.
+? A firm earns exactly its cost of equity on its book value. Its residual income is:
++ zero
+x positive
+x negative
+! Net income just covers the charge for equity.
+? Value estimates from a Gordon model are most sensitive when:
++ the growth rate is close to the required return
+x the growth rate is far below the required return
+x the dividend payout is kept constant
+! The bottom of the fraction, r − g, is then tiny.
+~ Expected dividend growth rises, all else equal | Value in the Gordon model: up | Justified P/E: up | ! r − g gets smaller.
+~ The stock's required return rises | Value in the Gordon model: down | Justified P/E: down | ! Future dividends are discounted more.
+# cost-equity | Required return and factor models
+> CAPM: E(R) = risk-free + β × (market return − risk-free). Multifactor models add more sources of risk.
+- capital asset pricing model = return depends on the risk-free rate and market risk only
+- beta = how strongly a stock moves with the market
+- equity risk premium = extra return on stocks over the risk-free rate
+- market model = regression of a stock's return on the market's return
+- arbitrage pricing theory = return depends on several factors, held by no arbitrage
+- multifactor model = explains returns with more than one source of risk
+- Fama-French three-factor model = market, size and value factors
+- size factor = return of small firms minus large firms
+- value factor = return of high book-to-market firms minus low ones
+- momentum factor = return of past winners minus past losers
+- size premium = extra return asked for holding small firms
+? A stock has a beta of 0.6. If the market rises 10%, with no other news, the stock is expected to rise by about:
++ 6%
+x 10%
+x 16%
+! Excess returns scale with beta.
+? A stock loads positively on the size factor and negatively on the value factor. It behaves like a:
++ small growth stock
+x large value stock
+x small value stock
+! Size is small minus big. Value is high book-to-market minus low.
+? Compared with the CAPM, arbitrage pricing theory:
++ allows several risk factors without naming them
+x needs every investor to hold the market portfolio
+x uses the stock's total risk in place of beta
+! The theory does not say which factors to use.
+# multiples | Relative valuation
+> Compare like with like: similar business, growth and risk. Equity multiples use price. Enterprise multiples use EV.
+- price-to-earnings ratio = share price divided by earnings per share
+- price-to-book ratio = share price divided by book value per share
+- price-to-sales ratio = share price divided by revenue per share
+- price-to-cash-flow ratio = share price divided by cash flow per share
+- enterprise value = market value of equity and debt minus cash
+- EV/EBITDA = enterprise multiple that does not depend on the funding mix
+- leading P/E = uses expected earnings for the next period
+- trailing P/E = uses earnings from the last twelve months
+- justified P/E = multiple that comes from a dividend model and fundamentals
+- peer group = similar firms used for comparison
+- method of comparables = values a stock against the multiples of similar ones
+- asset-based valuation = market value of assets minus liabilities
+? Which multiple is most useful for comparing firms with very different debt levels?
++ EV/EBITDA
+x Price-to-earnings
+x Price-to-book
+! EBITDA is before interest and EV includes debt.
+? A firm has negative earnings but real revenue. The most usable multiple is:
++ price-to-sales
+x trailing price-to-earnings
+x leading price-to-earnings
+! Sales cannot be negative. A negative P/E has no meaning.
+? Asset-based valuation fits best for a firm with:
++ mostly tangible assets with clear market prices
+x large internally created intangible assets
+x very fast expected growth in profit
+! Natural resource and property firms are typical examples.
+? Two firms have the same P/E. The one that looks cheaper is the firm with:
++ higher expected growth and equal risk
+x lower expected growth and equal risk
+x equal growth and higher risk
+! You get more growth for the same price.
+@ fi | Fixed Income | 11-14 | link
+# bond-features | Bond features
+> A bond is a loan: principal, coupon, maturity, currency and rules. The rules are in the indenture.
+- par value = amount repaid at maturity, also called face value
+- coupon rate = yearly interest as a percentage of face value
+- tenor = time left until the bond matures
+- indenture = legal contract with all the terms of the bond
+- affirmative covenant = something the issuer promises to do
+- negative covenant = something the issuer promises not to do
+- zero-coupon bond = pays no interest and sells below face value
+- floating-rate note = coupon resets to a reference rate plus a margin
+- credit enhancement = extra protection such as collateral or a guarantee
+- secured bond = backed by specific assets
+- pari passu = ranks equally with other debt of the same class
+- cross-default clause = default on one debt counts as default on others
+? A covenant limits how much extra debt the issuer may take on. This is:
++ a negative covenant
+x an affirmative covenant
+x a credit enhancement
+! It restricts what the issuer can do.
+? A bond has a 5% coupon and its yield is 6%. It trades:
++ at a discount
+x at a premium
+x at par
+! The coupon is below what the market wants, so the price must be lower.
+# bond-types | Cash flows and embedded options
+> Callable helps the issuer, so it yields more. Putable and convertible help the holder, so they yield less.
+- bullet bond = whole principal is paid at maturity
+- fully amortizing bond = each payment includes interest and principal, reaching zero at the end
+- balloon payment = large final payment of the principal that is left
+- sinking fund = issuer must retire part of the issue on a schedule
+- callable bond = issuer may repay early at set prices
+- putable bond = holder may sell it back early at a set price
+- convertible bond = holder may swap it for a set number of shares
+- conversion value = share price times the number of shares per bond
+- warrant = right to buy new shares at a set price, often attached to a bond
+- payment-in-kind coupon = issuer may pay interest with more debt
+- step-up coupon = interest rate rises on set dates
+- inflation-linked bond = payments rise with a price index
+- eurobond = issued outside the home market, in a currency foreign to where it is sold
+- contingent convertible = turns into shares if a set trigger is hit, often for banks
+? Compared with an identical bond without options, a callable bond has:
++ a higher yield and lower price
+x a lower yield and higher price
+x a higher yield and higher price
+! The investor has sold an option to the issuer and wants to be paid for it.
+? A putable bond gives most protection to the holder when:
++ interest rates rise
+x interest rates fall
+x the share price rises
+! The holder can sell back at the set price and reinvest at higher rates.
+? For an inflation-linked bond with indexed principal, when prices rise, the coupon payment:
++ rises, because principal rises
+x stays fixed in money terms
+x falls, because real rates fall
+! The fixed coupon rate applies to a larger principal.
+# bond-markets | Issuing and funding
+> Investment grade is BBB−/Baa3 and above. Below that is high yield.
+- investment grade = rated BBB− or Baa3 and higher
+- high yield = rated below BBB− or Baa3
+- on-the-run bond = most recent government issue, with the best liquidity
+- commercial paper = short unsecured notes from strong companies
+- rollover risk = danger that maturing debt cannot be replaced
+- repurchase agreement = sale of a bond with a promise to buy it back at a higher price
+- repo rate = interest rate built into the buyback price
+- haircut = gap between a bond's market value and the cash lent against it
+- reverse repo = buying a bond and agreeing to sell it back, so lending cash
+- reopening = selling more of a bond that already exists
+- single-price auction = all winning bidders pay the same price
+- sovereign bond = issued by a national government
+- supranational bond = issued by bodies such as the World Bank
+- revenue bond = repaid from the income of one project
+- general obligation bond = backed by the taxes of a local government
+? A repo will have a lower rate when the collateral is:
++ of high quality and in high demand
+x of low quality and hard to sell
+x a long-dated corporate bond
+! Lenders accept less interest for better collateral.
+? A company funds long-term projects by rolling commercial paper. Its main extra risk is:
++ rollover risk
+x reinvestment risk
+x inflation risk
+! If the market freezes, it cannot replace the paper.
+? Which issue would a bond investor normally see as the benchmark for a given maturity?
++ The on-the-run government bond
+x The most recent high-yield bond
+x The oldest government bond
+! It trades most and shows the current yield best.
+# bond-price | Bond prices and yields
+> Price and yield move in opposite directions. Full price = flat price + accrued interest.
+- yield to maturity = single rate that makes the bond's cash flows equal its price
+- flat price = quoted price without accrued interest
+- full price = what the buyer really pays, with accrued interest
+- accrued interest = part of the next coupon earned since the last one
+- matrix pricing = estimates a yield from similar bonds that do trade
+- pull to par = price moves toward face value as maturity gets closer
+- current yield = yearly coupon divided by the flat price
+- yield to call = return if the issuer repays on a call date
+- yield to worst = lowest of the yields to maturity and to each call
+- G-spread = yield above a government bond of the same maturity
+- I-spread = yield above the swap rate of the same maturity
+- Z-spread = constant amount added to every spot rate to match the price
+- option-adjusted spread = Z-spread minus the value of the embedded option
+- quoted margin = fixed amount added to the reference rate of a floater
+- discount margin = margin investors ask for now, also called required margin
+? A premium bond's yield stays constant. Over time its price will:
++ fall toward par
+x rise toward par
+x stay constant
+! Pull to par: the premium disappears by maturity.
+? A floater has a quoted margin below its required margin. On a reset date it trades:
++ below par
+x above par
+x at par
+! It pays less extra than the market now asks for.
+? For a callable bond, the option-adjusted spread compared with the Z-spread is:
++ lower
+x higher
+x equal
+! OAS takes out the part of the spread that pays for the call option.
+? Earning exactly the yield to maturity needs all of these except one. Which one is NOT needed?
++ Interest rates fall over time
+x All coupons are paid in full
+x Coupons are reinvested at that yield
+! You must also hold to maturity. Rates need to stay at the yield, not fall.
+~ Market yields rise | Price of a fixed-rate bond: down | Price of a floater on a reset date, with the same credit risk: same | Reinvestment income on coupons: up | ! Fixed payments are worth less. A floater resets to the market.
+# term-structure | Spot, par and forward rates
+> Spot rates price single payments. Forward rates are implied by spot rates. Par rates are coupons that price a bond at 100.
+- spot rate = yield on a single payment at one maturity, like a zero
+- par rate = coupon that makes a bond worth exactly face value
+- forward rate = rate for a loan that starts in the future
+- spot curve = yields of zeros across maturities
+- upward-sloping yield curve = longer maturities yield more
+- inverted yield curve = shorter maturities yield more
+- bootstrapping = finding spot rates one by one from par bonds
+- money market yield = return on short debt, quoted as discount or add-on
+? The spot curve slopes upward. Forward rates for later periods will be:
++ above the spot rates
+x below the spot rates
+x equal to the spot rates
+! The average only rises if the next piece is higher than the average.
+? In the notation "2y1y", the rate applies to a:
++ 1-year loan starting in 2 years
+x 2-year loan starting in 1 year
+x 3-year loan starting today
+! The first number is when it starts. The second is how long it lasts.
+? ^inverted Which economic outlook does this yield curve most likely suggest?
++ Investors expect lower short rates
+x Investors expect higher short rates
+x Investors expect no change in rates
+! Short maturities yield more than long ones. Markets often see this before a slowdown.
+? ^upward With this yield curve, the 5-year forward rates will be:
++ above the 5-year spot rate
+x equal to the 5-year spot rate
+x below the 5-year spot rate
+! Each further year must add a higher rate to pull the average up.
+# duration | Duration and convexity
+> %ΔPrice ≈ −ModDur × Δy + ½ × convexity × (Δy)².
+> Longer maturity, lower coupon and lower yield all raise duration.
+- Macaulay duration = weighted average time until the cash flows arrive
+- modified duration = percentage price change for a one point change in yield
+- money duration = price change in currency units
+- price value of a basis point = money change in price when yield moves by 0.01%
+- effective duration = sensitivity to the benchmark curve, for bonds with options
+- key rate duration = sensitivity to one point on the curve
+- convexity = measure of how the price and yield curve bends
+- negative convexity = price gains get smaller as yields fall, as with callable bonds
+- duration gap = bond's average payment time minus the investment horizon
+- reinvestment risk = coupons may have to be invested at lower rates
+- price risk = the bond may be sold for less because rates rose
+- empirical duration = sensitivity estimated from past market data
+- shaping risk = risk that the yield curve changes form, not only level
+? An investor's horizon is shorter than the bond's Macaulay duration. The main danger is:
++ rising rates
+x falling rates
+x flat rates
+! Price risk is larger than reinvestment risk. The duration gap is positive.
+? Which duration fits best for a callable bond?
++ Effective
+x Modified
+x Macaulay
+! Its cash flows can change with rates, so yield-based measures do not fit.
+? Two bonds have the same duration. If yields move a lot in either direction, the one with higher convexity will:
++ perform better both ways
+x perform worse both ways
+x do better only if yields rise
+! It gains more when yields fall and loses less when they rise.
+? Which bond has the highest duration?
++ 20-year zero-coupon bond
+x 20-year 8% coupon bond
+x 5-year zero-coupon bond
+! Long maturity and no coupons means all the cash comes late.
+? In a crisis, government yields fall while credit spreads widen. A corporate bond's empirical duration is then:
++ lower than its analytical duration
+x higher than its analytical duration
+x equal to its analytical duration
+! The wider spread offsets part of the gain from falling benchmark yields.
+~ A bond's coupon is higher, all else equal | Modified duration: down | Reinvestment risk: up | ! More cash arrives early.
+~ Yield to maturity rises | Modified duration of a fixed-rate bond: down | Bond price: down | ! Later cash flows lose the most weight.
+~ Rates fall a lot, for a callable bond | Effective duration: down | Chance that it is called: up | ! The price cannot rise far above the call price.
+# credit | Credit analysis
+> Expected loss = probability of default × loss given default. Loss given default = 1 − recovery rate.
+> Corporate credit: capacity, capital, collateral, covenants, character.
+- credit risk = chance of loss because the borrower does not pay
+- probability of default = chance that the issuer fails to pay
+- loss given default = share of the money lost if the issuer fails
+- recovery rate = share of the money creditors get back after default
+- expected loss = probability of default times the loss if it happens
+- credit migration risk = chance that the rating is cut
+- credit spread = extra yield over a safe bond
+- notching = rating single issues above or below the issuer's own rating
+- structural subordination = parent's lenders rank behind the lenders of its subsidiary
+- seniority ranking = order in which lenders are paid in a default
+- sovereign credit analysis = judges a government's ability and will to pay
+- fallen angel = bond that dropped from investment grade to high yield
+- split rating = agencies give different grades to the same bond
+? In a default, who is paid first?
++ First lien loan holders
+x Senior unsecured bondholders
+x Subordinated bondholders
+! Secured claims come first, then senior unsecured, then subordinated.
+? Credit spreads are usually widest when the economy is:
++ weakening and investors fear defaults
+x growing strongly with low default rates
+x stable with high demand for bonds
+! Investors want more pay for higher default risk.
+? Which firm has the strongest credit quality, all else equal?
++ High coverage and low leverage
+x Low coverage and low leverage
+x High coverage and high leverage
+! It earns a lot compared with what it owes.
+? A government borrows only in its own currency and has an independent central bank. Compared with one that borrows in foreign currency, its default risk is most likely:
++ lower
+x higher
+x the same
+! It can tax and print its own currency.
+~ A firm's debt-to-EBITDA ratio rises | Credit quality: down | Yield spread: up | ! It carries more debt for each unit of cash earnings.
+~ The expected recovery rate falls | Loss given default: up | Expected loss: up | Probability of default: same | ! Less is recovered, but default is no more likely.
+# abs | Securitization
+> Loans go into a special purpose entity, which sells slices to investors. The slices share risk by priority or by time.
+- securitization = turning a pool of loans into securities
+- special purpose entity = separate legal body that holds the loans
+- bankruptcy remote = loans are safe if the seller fails
+- tranche = slice of a deal with its own risk and return
+- credit tranching = losses hit the lowest slices first
+- time tranching = principal goes to some slices sooner than others
+- overcollateralization = loans worth more than the securities issued
+- covered bond = secured by a pool that stays on the bank's balance sheet
+- collateralized debt obligation = security backed by a managed pool of debt
+- prepayment risk = borrowers repay sooner or later than expected
+- contraction risk = cash comes back early when rates fall
+- extension risk = cash comes back late when rates rise
+- loan-to-value ratio = loan amount divided by the property's value
+- mortgage pass-through security = each investor gets a share of all payments from the pool
+- collateralized mortgage obligation = splits mortgage cash flows into slices with different timing
+- non-recourse loan = lender can claim only the property
+- debt service coverage ratio = net operating income divided by debt payments
+- call protection = limits early repayment, common in commercial mortgages
+? Rates fall sharply. Holders of a mortgage pass-through face mostly:
++ contraction risk
+x extension risk
+x default risk
+! Borrowers refinance, and the money must be reinvested at lower rates.
+? What is the main difference between a covered bond and an asset-backed security?
++ The covered bond's loans stay on the issuer's books
+x The covered bond has no pool of loans behind it
+x The covered bond always has many credit tranches
+! Investors can claim on the bank and on the pool.
+? In a sequential-pay CMO, the tranche with the most contraction risk is:
++ the first to receive principal
+x the last to receive principal
+x the one with no principal at all
+! Early repayments go to it first. The last one has the most extension risk.
+? In a commercial mortgage-backed security, the lender looks most at:
++ the property's income and value
+x the borrower's personal income
+x the share price of the tenant
+! These loans are usually non-recourse.
