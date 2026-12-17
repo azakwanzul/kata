@@ -38,6 +38,7 @@ export function merge(B, L, R) {
   delete meta.froze; if (froze.size) meta.froze = [...froze].sort((a, b) => a - b).slice(-12);
   const late = (l, r) => !l ? r : !r ? l : l.at !== r.at ? (l.at > r.at ? l : r) : canon(l) >= canon(r) ? l : r;      // own words, memory tricks and reports: the newest version of each
   for (const [f, join] of [['own', late], ['tricks', late], ['rep', late], ['badges', (l, r) => Math.min(l || r, r || l)], ['read', (l, r) => Math.min(l || r, r || l)], ['games', (l, r) => Math.max(l || 0, r || 0)], ['mocks', (l, r) => l || r]]) { const o = {}; for (const k of keys(rm[f], lm[f])) o[k] = join(lm[f]?.[k], rm[f]?.[k]); if (Object.keys(o).length) meta[f] = o; }
+  const ps = B ? pick(lm.push, rm.push, bm.push) : undefined, pl = ps ?? ((lm.lastDay || 0) >= (rm.lastDay || 0) ? lm.push || rm.push : rm.push || lm.push); if (pl) meta.push = pl; else delete meta.push;   // how hard it is now: whoever played last
   const place = (lm.place?.at || 0) >= (rm.place?.at || 0) ? lm.place : rm.place; if (place) meta.place = place;       // the newest level test counts
   const settings = {}; for (const k of keys(L.settings, R.settings, B?.settings)) { const l = L.settings[k], r = R.settings[k], v = B ? (same(l, B.settings[k]) ? r : l) : r ?? l; if (v !== undefined) settings[k] = v; }
   return clone({ cards, meta, settings });

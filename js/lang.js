@@ -34,7 +34,7 @@ export function distract(lang, item, env, by, n = 3, sameSkill = 'meaning') {
   const conf = env.S.cards[keyOf(item.id, sameSkill)]?.conf || {}, R = env.rng, at = item._i, cand = [];
   for (const o of env.words) {
     if (Math.abs(o._i - at) > 700 && !conf[o.id]) continue; if (by === 'pic' && !o.pic) continue; if (clash(item, o) || sameSound(lang, item, o)) continue;
-    let s = R() * 1.6 + (conf[o.id] ? 3 + conf[o.id] : 0);
+    let s = R() * (env.soft ? 7 : 1.6) + (conf[o.id] ? 3 + conf[o.id] : 0);
     s += o.pos === item.pos ? 3 : -2; if (item.top && o.top === item.top) s += 3; if (Math.abs(o._i - at) < 150) s += 0.8; if (env.S.cards[keyOf(o.id, 'meaning')]) s += 0.7;
     if (by === 'mean') s -= Math.abs(o.g.length - item.g.length) / 5 + (o.g.includes(',') !== item.g.includes(',') ? 1 : 0); else if (by === 'word') s += near(lang, item, o) - Math.abs(o.w.length - item.w.length) / 4;
     cand.push([s, o]);

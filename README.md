@@ -1,11 +1,12 @@
 # Kata
 
-Six small learning games in one site: Spanish, Mandarin, Japanese, Arabic, Geography and CFA Level 1. A round takes about three minutes. What you miss comes back sooner, what you know comes back later.
+Six small learning games in one site: Spanish, Mandarin, Japanese, Arabic, Geography and CFA Level 1. A round takes about three minutes. It aims for half of your answers to be right: above that it gets harder, below that it gets easier.
 
 **Play: https://azakwanzul.github.io/kata/**
 
 <p><img src="docs/home.jpg" width="230" alt="Home screen with the games"> <img src="docs/mandarin.jpg" width="230" alt="Mandarin question with pinyin and a sounds like spelling"> <img src="docs/geography.jpg" width="230" alt="Geography question with four flags"> <img src="docs/cfa.jpg" width="230" alt="CFA Level 1 overview"></p>
 
+- **Aims for 50% right**: each question is picked so your chance is near half. Doing well brings harder question types, longer waits before reviews and words from further ahead. It can be switched off in Settings.
 - **Over 11,000 words** with example sentences, and 197 countries plus landmarks, cities, rivers, mountains and seas.
 - **Typed answers** once you know a word. Small slips still count, and Arabic has its own on-screen keys.
 - **Overview** for every game: today, the week, and sections by topic or continent that you can practise on their own.
@@ -61,6 +62,7 @@ After changing the script, use **Deploy > Manage deployments > Edit > New versio
 | `index.html`, `css/`, `js/` | The app |
 | `js/memory.js` | Review timing, daily limits, streaks |
 | `js/engine.js` | Builds a round and scores it |
+| `js/push.js` | Keeps you near 50% right |
 | `js/place.js` | The level test |
 | `js/type.js` | Checks typed answers |
 | `js/sound.js`, `js/sound-es.js` | "Sounds like" spelling |
@@ -89,7 +91,7 @@ npm run simulate
 node tools/spot.mjs 123
 ```
 
-`npm test` builds about 54,000 questions and looks for unfair ones. `npm run simulate` plays 30 days as a good, average and poor learner. `tools/spot.mjs` writes a new random sample (change the number).
+`npm test` builds about 54,000 questions and looks for unfair ones. `npm run simulate` plays 30 days as a good, average and poor learner, with the 50% aim off and on. `tools/spot.mjs` writes a new random sample (change the number).
 
 ## Change the data
 

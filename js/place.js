@@ -31,7 +31,7 @@ export function finishTest(S, g, env, ls, d) {
     n.shape = Math.round(Math.min(n.flag, n.location) * .4); const share = n.city / env.data.packs.city.length; for (const k of ['river', 'mountain', 'sea']) n[k] = Math.round(env.data.packs[k].length * share * .3);
     if (n.location >= 40) { const on = new Set(env.settings.packs); for (const k of ['city', 'river', 'mountain', 'sea']) if (!on.has(k)) { on.add(k); added.push(k); } S.settings.packs = [...on]; }
   }
-  S.meta.place = { at: Date.now(), n, miss }; S.meta.first = []; S.meta.started ||= d; S.meta.starterSeen = 1;
+  S.meta.place = { at: Date.now(), n, miss }; S.meta.first = []; if (S.meta.push) { S.meta.push.j = {}; S.meta.push.n = {}; } S.meta.started ||= d; S.meta.starterSeen = 1;
   // easy cards you never missed can wait, so today is not full of them
   for (const k in S.cards) { const i = k.lastIndexOf('|'), x = env.byId.get(k.slice(0, i)), s = k.slice(i + 1), c = S.cards[k]; if (!x || c.miss) continue; const lane = x.gram ? 'grammar' : g.geo ? (x.pack === 'country' ? s : x.pack) : 'words'; if (x._i < (n[lane] || 0)) c.due = Math.max(c.due, d + 14 + hash(k) % 21); }
   return { n, added };

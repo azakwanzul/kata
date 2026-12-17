@@ -32,7 +32,7 @@ export function geoGame() {
   // wrong options: rank by how believable they are for this question, with things you mixed up before on top
   function pick(item, env, skill, score, ok = () => true, n = 3) {
     const conf = env.S.cards[keyOf(item.id, skill)]?.conf || {};
-    const c = peers(item, env).filter(o => o.n !== item.n && ok(o)).map(o => [score(o) + env.rng() * 2 + (conf[o.id] ? 4 : 0), o]).sort((a, b) => b[0] - a[0]), out = [];
+    const c = peers(item, env).filter(o => o.n !== item.n && ok(o)).map(o => [score(o) + env.rng() * (env.soft ? 7 : 2) + (conf[o.id] ? 4 : 0), o]).sort((a, b) => b[0] - a[0]), out = [];
     for (const [, o] of c) { if (out.some(x => x.n === o.n || clashes(skill, x, o))) continue; out.push(o); if (out.length === n) break; } return out;
   }
   const clashes = (skill, a, b) => skill === 'flag' && (a.twin?.includes(b.id) || b.twin?.includes(a.id));
