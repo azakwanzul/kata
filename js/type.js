@@ -35,6 +35,11 @@ export function judge(g, x, q, text, env) {
     if (near <= room(len) && near < best) return { ok: true, slip: true };
     return { ok: false, other: best === 0 || best < near && best <= 1 ? who.id : null };
   }
+  if (x.verb) { // one letter changes the person, so only a missing accent or a slip away from the ending is forgiven
+    const es = g.lang === 'es', t = (es ? raw : bare(raw)).replace(/[.!?¡¿]/g, '').replace(es ? /^(yo|tú|tu|él|el|ella|usted|nosotros|nosotras|ellos|ellas|ustedes) (?=.)/ : /^(أنا|انا|هو|هي|نحن|هم) (?=.)/, '').trim(), f = es ? FOLD.es : FOLD.ar, w = q.want, clear = s => es ? s : bare(s); if (!f(t)) return null;
+    if (clear(t) === clear(w)) return { ok: true, exact: true }; const o = x.all.find(a => clear(a[2]) === clear(t)); if (o) return { ok: false, say: `That is the form for ${o[1]}, ${o[0]}.` };
+    if (f(t) === f(w) || (es && w.length > 6 && slips(f(t), f(w)) === 1 && f(t).slice(-3) === f(w).slice(-3))) return { ok: true, slip: true }; return { ok: false };
+  }
   const L = g.lang, f = FOLD[L], ways = o => L === 'zh' ? [o.r] : L === 'ja' ? [o.t] : [o.w], script = /[぀-ヿ一-鿿]/.test(raw), key = o => o._f ??= f(ways(o)[0].toLowerCase()), noArt = s => L === 'es' ? s.replace(/^(el|la|los|las|un|una) (?=.)/, '') : s;
   const t = noArt(f(raw)), same = o => script ? raw === o.w || raw === o.r : key(o) === t || (L === 'ar' && !/^ال/.test(bare(o.w)) && t.startsWith('ال') && t.slice(2) === key(o) && !env.words.some(y => key(y) === t)); if (!t && !script) return null;
   const wrongArt = L === 'es' && x.a && /^(el|la) /.test(raw) && !x.a.split('/').includes(raw.split(' ')[0]);
@@ -50,4 +55,10 @@ export function judge(g, x, q, text, env) {
     return { ok: true, slip: true };
   }
   return { ok: false };
+}
+
+/** The country someone typed, or null */
+export function findCountry(env, text) {
+  const t = FOLD.geo(text.normalize('NFC').trim().toLowerCase()), L = env.data.packs.country; if (!t) return null; const hit = L.find(x => geoForms(x.n, 'country').includes(t)); if (hit) return hit;
+  let best = 9, who = null, tie = false; for (const x of L) for (const w of geoForms(x.n, 'country')) { const s = slips(t, w); if (s > room(w.length)) continue; if (s < best) { best = s; who = x; tie = false; } else if (s === best && who !== x) tie = true; } return tie ? null : who;
 }

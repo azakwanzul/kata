@@ -1,10 +1,11 @@
 // Questions for the four language games. Pure logic: returns plain objects, the screen code draws them.
 import { level } from './memory.js';
 import { keyOf } from './memory.js';
+import * as X from './extra.js';
 const TYPE_ASK = { es: 'Type it in Spanish', zh: 'Type the pinyin. Tones are not needed', ja: 'Type it in romaji', ar: 'Type it in Arabic' };
 
 const shuffle = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+export const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
 export const bare = s => s.replace(/[ً-ْٰ]/g, '');
 const DOTS = { ب: 'ٮ', ت: 'ٮ', ث: 'ٮ', ن: 'ٮ', ي: 'ٮ', ج: 'ح', خ: 'ح', ذ: 'د', ز: 'ر', ش: 'س', ض: 'ص', ظ: 'ط', غ: 'ع', ف: 'ٯ', ق: 'ٯ', ة: 'ه', أ: 'ا', إ: 'ا', آ: 'ا', ى: 'ٮ' };
 const skeleton = s => [...bare(s)].map(c => DOTS[c] || c).join('');
@@ -44,7 +45,7 @@ const sameSound = (lang, a, b) => lang === 'ja' ? a.t === b.t : lang === 'zh' &&
 
 // ---- wrong readings
 const TM = ['āáǎà', 'ēéěè', 'īíǐì', 'ōóǒò', 'ūúǔù', 'ǖǘǚǜ'];
-function tones(r) { const out = []; for (let i = 0; i < r.length; i++) for (const set of TM) { const k = set.indexOf(r[i]); if (k >= 0) for (let t = 0; t < 4; t++) if (t !== k) out.push(r.slice(0, i) + set[t] + r.slice(i + 1)); } return out; }
+export function tones(r) { const out = []; for (let i = 0; i < r.length; i++) for (const set of TM) { const k = set.indexOf(r[i]); if (k >= 0) for (let t = 0; t < 4; t++) if (t !== k) out.push(r.slice(0, i) + set[t] + r.slice(i + 1)); } return out; }
 const SWAP = [['zh', 'z'], ['ch', 'c'], ['sh', 's'], ['n', 'l'], ['x', 's'], ['q', 'c'], ['j', 'z']], isV = c => /[aeiouü]/.test(strip(c || ''));
 function pinyinSlips(r) { const out = []; for (const [a, b] of SWAP) { if (r.startsWith(a) && isV(r[a.length])) out.push(b + r.slice(a.length)); else if (r.startsWith(b) && isV(r[b.length])) out.push(a + r.slice(b.length)); } return out.flatMap(x => [x, ...tones(x).slice(0, 2)]).filter(x => { const b = strip(x); return b && !/^([zcs]h?i[aeioungü]|[jqx][aeo]|[zcs]h?ü)/.test(b); }); }
 const KANA = 'かがきぎくぐけげこごさざしじすずせぜそぞただちぢつづてでとどはばひびふぶへべほぼ';
@@ -76,22 +77,25 @@ const TYPES = [
   { id: 'pic-word', skill: 'meaning', min: 0 }, { id: 'word-pic', skill: 'meaning', min: 0 }, { id: 'word-mean', skill: 'meaning', min: 0 }, { id: 'mean-word', skill: 'meaning', min: 1 }, { id: 'gap', skill: 'meaning', min: 1, w: 1.3 }, { id: 'type', skill: 'meaning', min: 2, w: 1.5, typed: 1 },
   { id: 'read', skill: 'reading', min: 0 }, { id: 'read-word', skill: 'reading', min: 1 },
   { id: 'let-sound', skill: 'letter', min: 0 }, { id: 'sound-let', skill: 'letter', min: 0 }, { id: 'gram', skill: 'grammar', min: 0 }, { id: 'gram-full', skill: 'grammar', min: 1 }];
+const XT = new Set(['order', 'tone', 'verb-pick', 'verb-type', 'root-word', 'root-mean', 'phrase-mean', 'phrase-pick', 'phrase-order']);
 
 /** makes the rules object for one language */
 export function langGame(lang) {
   const hasReading = item => lang !== 'es' && (lang === 'ja' ? !!item.r && item.r.length > 1 : lang === 'ar' ? (item.rx || []).length >= 3 : !!item.r);
   const opt = (list, good, env) => { const o = shuffle([good, ...list], env.rng); return { opts: o, a: o.indexOf(good) }; };
   return {
-    lang, types: TYPES, adaptive: true,
-    skills: (item, env) => item.gram ? ['grammar'] : item.letter ? ['letter'] : hasReading(item) && env.settings.readings !== false ? ['meaning', 'reading'] : ['meaning'],
+    lang, types: [...TYPES, ...X.TYPES], adaptive: true,
+    skills: (item, env) => X.skillOf(item) ? [X.skillOf(item)] : item.gram ? ['grammar'] : item.letter ? ['letter'] : hasReading(item) && env.settings.readings !== false ? ['meaning', 'reading'] : ['meaning'],
     can(t, item, env) {
       if (item.gram || t.startsWith('gram')) return !!item.gram && t.startsWith('gram');
       if (item.letter) return t === 'let-sound' || t === 'sound-let';
+      if (XT.has(t) || X.skillOf(item)) return X.can(lang, t, item, env);
       if (t === 'type') return env.settings.typing !== 'off' && !!(lang === 'zh' ? item.r : lang === 'ja' ? item.t : item.w);
       switch (t) { case 'pic-word': case 'word-pic': return !!item.pic; case 'word-mean': case 'mean-word': return true; case 'gap': return !!env.sents?.[item.id]; case 'read': case 'read-word': return hasReading(item) && env.settings.readings !== false; } return false;
     },
     make(t, item, env) {
-      if (item.gram) { const q = item.q[(env.S.cards[keyOf(item.id, 'grammar')]?.seen || 0) % item.q.length], full = t === 'gram-full', at = q.t[q.b], all = [at, ...q.o].map((f, i) => full ? { kind: 'gsent', id: i ? 'x' + i : item.id, s: { ...q, t: q.t.map((x, j) => j === q.b ? f : x) } } : { kind: 'gform', id: i ? 'x' + i : item.id, f });
+      if (XT.has(t)) return X.make(lang, t, item, env);
+      if (item.gram) { const L0 = env.badN?.size ? item.q.filter(q => !env.badN.has(q.n)) : item.q, Q = L0.length ? L0 : item.q, q = Q[(env.S.cards[keyOf(item.id, 'grammar')]?.seen || 0) % Q.length], full = t === 'gram-full', at = q.t[q.b], all = [at, ...q.o].map((f, i) => full ? { kind: 'gsent', id: i ? 'x' + i : item.id, s: { ...q, t: q.t.map((x, j) => j === q.b ? f : x) } } : { kind: 'gform', id: i ? 'x' + i : item.id, f });
         return { ask: full ? 'Which sentence is right?' : 'Fill the gap', prompt: full ? { kind: 'text', text: q.en, big: 1 } : { kind: 'gap', s: q, item }, s: q, hints: false, grid: !full && all.every(x => x.f.at(-1).length < 14), ...opt(all.slice(1), all[0], env) }; }
       const c = env.S.cards[keyOf(item.id, item.letter ? 'letter' : t.includes('read') ? 'reading' : 'meaning')], lv = level(c), W = x => ({ kind: 'word', id: x.id, item: x }), M = x => ({ kind: 'text', id: x.id, text: x.g }), P = x => ({ kind: 'pic', id: x.id, pic: x.pic, label: x.g });
       const hints = !(lv >= 3);
@@ -103,7 +107,7 @@ export function langGame(lang) {
         case 'word-pic': return { ask: 'Pick the picture', prompt: W(item), hints, grid: 1, ...opt(distract(lang, item, env, 'pic').map(P), P(item), env) };
         case 'word-mean': return { ask: 'What does it mean?', prompt: W(item), hints, ...opt(distract(lang, item, env, 'mean').map(M), M(item), env) };
         case 'mean-word': return { ask: 'Pick the word', prompt: { kind: 'text', text: item.g, big: 1 }, hints, ...opt(distract(lang, item, env, 'word').map(W), W(item), env) };
-        case 'gap': { const ss = env.sents[item.id], s = ss[(c?.seen || 0) % ss.length]; const G = x => ({ kind: 'word', id: x.id, item: x, plain: 1 }); return { ask: 'Fill the gap', prompt: { kind: 'gap', s, item }, hints, ...opt(distract(lang, item, env, 'word').map(G), G(item), env) }; }
+        case 'gap': { const ss = env.sents[item.id], s = ss[(c?.seen || 0) % ss.length]; const G = x => ({ kind: 'word', id: x.id, item: x, plain: 1 }); return { ask: 'Fill the gap', s, prompt: { kind: 'gap', s, item }, hints, ...opt(distract(lang, item, env, 'word').map(G), G(item), env) }; }
         case 'read': { const o = readingOptions(lang, item, env).map((x, i) => ({ kind: 'reading', id: i ? 'x' + i : item.id, text: x[0], rom: x[1] })); return { ask: 'How is this read?', prompt: { kind: 'word', item, hide: 1 }, hints: false, grid: lang !== 'ar', ...opt(o.slice(1), o[0], env) }; }
         case 'read-word': { const bad = distract(lang, item, env, 'word', 3, 'reading').filter(x => lang === 'ar' || (x.r || x.w) !== (item.r || item.w)); const H = x => ({ kind: 'word', id: x.id, item: x, hide: 1 }); const list = bad.length >= 3 ? bad : distract(lang, item, env, 'word', 6).filter(x => (x.r || x.w) !== item.r).slice(0, 3); return { ask: 'Which word is read like this?', prompt: { kind: 'text', text: lang === 'ar' ? item.t : item.r, rom: lang === 'ja' ? 0 : 1, sub: lang === 'ja' ? item.t : '', py: lang === 'zh' ? item.r : '', script: lang === 'ja', big: 1 }, hints: false, ...opt(list.map(H), H(item), env) }; }
       }

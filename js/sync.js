@@ -1,5 +1,6 @@
 // Keeps two devices in step through a Google Sheet. Each device remembers the last copy both sides agreed on (the base),
 // so when both have played it can add up what each did since, instead of one replacing the other. No screen code.
+import { canFreeze } from './memory.js';
 const canon = v => Array.isArray(v) ? '[' + v.map(x => canon(x === undefined ? null : x)).join() + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join() + '}' : JSON.stringify(v);
 export const same = (a, b) => a === b || canon(a ?? null) === canon(b ?? null);
 const clone = x => JSON.parse(JSON.stringify(x)), keys = (...o) => [...new Set(o.flatMap(x => Object.keys(x || {})))];
@@ -29,10 +30,14 @@ export function merge(B, L, R) {
   const lastDay = Math.max(lm.lastDay || 0, rm.lastDay || 0), days = {};
   for (const d of keys(lm.days, rm.days)) if (+d >= lastDay - 120 || !lastDay) { const o = {}; for (const k of keys(lm.days?.[d], rm.days?.[d])) o[k] = num(lm.days?.[d]?.[k], rm.days?.[d]?.[k], bm.days?.[d]?.[k]); days[d] = o; }
   const times = {}; for (const t of keys(lm.times, rm.times)) { const l = lm.times?.[t] || [], r = rm.times?.[t] || []; times[t] = [...new Set([...r, ...l])].slice(-40); }
-  let run = 0; while (days[lastDay - run]?.rounds > 0) run++;
+  const froze = new Set([...(lm.froze || []), ...(rm.froze || [])].filter(x => !(days[x]?.rounds > 0))); let run = 0;
+  for (let k = lastDay; ; k--) { if (days[k]?.rounds > 0) run++; else if (run && days[k - 1]?.rounds > 0 && (froze.has(k) || canFreeze([...froze], k))) froze.add(k); else break; }      // one missed day a week is forgiven
   const ends = [lm, rm].filter(m => m.lastDay === lastDay).map(m => m.streak || 0), streak = lastDay ? Math.max(run, ...ends) : 0;
   const meta = { ...rm, ...lm, points: num(lm.points, rm.points, bm.points), lastDay, streak, best: Math.max(lm.best || 0, rm.best || 0, streak), days, times, first: pick(lm.first, rm.first, bm.first) || [...(kin ? [] : rm.first || []), ...(lm.first || [])].slice(-40), started: Math.min(...[lm.started, rm.started].filter(Boolean), Infinity) };
   if (!isFinite(meta.started)) meta.started = 0; const era = Math.max(lm.era || 0, rm.era || 0); if (era) meta.era = era;
+  delete meta.froze; if (froze.size) meta.froze = [...froze].sort((a, b) => a - b).slice(-12);
+  const late = (l, r) => !l ? r : !r ? l : l.at !== r.at ? (l.at > r.at ? l : r) : canon(l) >= canon(r) ? l : r;      // own words, memory tricks and reports: the newest version of each
+  for (const [f, join] of [['own', late], ['tricks', late], ['rep', late], ['badges', (l, r) => Math.min(l || r, r || l)], ['read', (l, r) => Math.min(l || r, r || l)], ['games', (l, r) => Math.max(l || 0, r || 0)]]) { const o = {}; for (const k of keys(rm[f], lm[f])) o[k] = join(lm[f]?.[k], rm[f]?.[k]); if (Object.keys(o).length) meta[f] = o; }
   const place = (lm.place?.at || 0) >= (rm.place?.at || 0) ? lm.place : rm.place; if (place) meta.place = place;       // the newest level test counts
   const settings = {}; for (const k of keys(L.settings, R.settings, B?.settings)) { const l = L.settings[k], r = R.settings[k], v = B ? (same(l, B.settings[k]) ? r : l) : r ?? l; if (v !== undefined) settings[k] = v; }
   return clone({ cards, meta, settings });

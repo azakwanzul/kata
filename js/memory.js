@@ -64,29 +64,40 @@ export function record(S, key, { type, correct, ms = 5000, d, repeat = false, ty
 
 // ---- what today looks like
 export const REVIEW_CAP = 45;
+/** Days that were missed but did not end the streak. One a week at most. */
+export const canFreeze = (froze, day) => !(froze || []).some(x => Math.abs(x - day) < 7);
+/** every word or place met, without grammar, verbs, roots and phrases */
+export const isExtra = k => /^[gvrp]:/.test(k);
+export const metCount = S => { const o = new Set(); for (const k in S.cards) if (!isExtra(k)) o.add(k.slice(0, k.lastIndexOf('|'))); return o.size; };
+/** A goal: n more words by a date. Gives how many new ones that means today. The last days are for reviews only. */
+export function goalNow(S, d) {
+  const g = S.settings.goal; if (!g) return null; const met = metCount(S), got = Math.max(0, met - g.from), left = Math.max(0, g.n - got), neu = S.meta.days[d]?.neu || 0, rest = g.by - g.at > 21 ? 5 : 0, days = g.by - rest - d + 1;
+  if (d > g.by) return { over: true, got, left, n: g.n, by: g.by }; const need = left ? Math.ceil((left + neu) / Math.max(1, days)) : 0; return { got, left, n: g.n, by: g.by, perDay: Math.min(40, need), tight: need > 40, done: !left };
+}
+export const hiddenKeys = S => { const o = new Set(), r = S.meta.rep || {}; for (const k in r) if (r[k].all && !r[k].off) o.add(r[k].key); return o; };
 export function plan(S, d, cfg = {}) {
   const T = S.meta.days[d] || { rev: 0, neu: 0, skl: 0, plus: 0 }, due = [];
-  const noRead = (S.settings.readings ?? cfg.defaults?.readings) === false; for (const k in S.cards) if (S.cards[k].due <= d && !(noRead && k.endsWith('|reading'))) due.push(k);
+  const noRead = (S.settings.readings ?? cfg.defaults?.readings) === false, no = hiddenKeys(S); for (const k in S.cards) if (S.cards[k].due <= d && !(noRead && k.endsWith('|reading')) && !no.has(k)) due.push(k);
   due.sort((a, b) => retr(S.cards[a], d) - retr(S.cards[b], d));                   // weakest first
   const cap = S.settings.cap || REVIEW_CAP, left = Math.max(0, Math.min(due.length, cap - T.rev));  // after a break the rest waits for tomorrow
-  let limit = S.settings.newPerDay ?? 8; const ft = S.meta.first.slice(-20);
-  if (cfg.adaptive && ft.length >= 12 && ft.reduce((a, b) => a + b, 0) / ft.length >= 0.8) limit *= 2;   // you already know these, move faster
+  const goal = goalNow(S, d), aim = goal && !goal.over && !goal.done; let limit = aim ? goal.perDay : S.settings.newPerDay ?? 8; const ft = S.meta.first.slice(-20);
+  if (cfg.adaptive && !aim && ft.length >= 12 && ft.reduce((a, b) => a + b, 0) / ft.length >= 0.8) limit *= 2;   // you already know these, move faster
   const load = Math.min(1, Math.max(due.length, T.rev + left) / cap), room = Math.round(limit * Math.min(1, Math.max(0, 1.35 - 1.35 * load)));
   return { due: due.slice(0, left), waiting: due.length - left, newLeft: Math.max(0, room - T.neu) + (T.plus || 0), skillLeft: Math.max(0, room - T.skl) };
 }
 
 export function finishRound(S, d, points) {
   const m = S.meta, T = today(S, d); T.rounds++; m.points += points;
-  if (m.lastDay !== d) { m.streak = m.lastDay === d - 1 ? m.streak + 1 : 1; m.lastDay = d; m.best = Math.max(m.best, m.streak); }
+  if (m.lastDay !== d) { const saved = m.lastDay === d - 2 && m.streak > 0 && canFreeze(m.froze, d - 1); if (saved) m.froze = [...(m.froze || []), d - 1].slice(-12); m.streak = m.lastDay === d - 1 || saved ? m.streak + 1 : 1; m.lastDay = d; m.best = Math.max(m.best, m.streak); }
   const old = Object.keys(m.days).filter(x => x < d - 120); for (const x of old) delete m.days[x];
 }
-export const streakNow = (S, d) => S.meta.lastDay >= d - 1 ? S.meta.streak : 0;
+export const streakNow = (S, d) => S.meta.lastDay >= d - 1 || (S.meta.lastDay === d - 2 && canFreeze(S.meta.froze, d - 1)) ? S.meta.streak : 0;
 export const pointLevel = p => Math.floor(Math.sqrt(p / 120)) + 1;
 /** learned = right in two question types and expected to last a week */
 export const isLearned = c => c && typesOk(c) >= 2 && stability(c) >= 7;
 export function summary(S, d, cfg) {
   const p = plan(S, d, cfg), ids = new Map();
-  for (const k in S.cards) { if (k.startsWith('g:')) continue; const id = k.slice(0, k.lastIndexOf('|')), c = S.cards[k], o = ids.get(id) || { l: false, g: false }; if (isLearned(c)) o.l = true; else o.g = true; ids.set(id, o); }
+  for (const k in S.cards) { if (isExtra(k)) continue; const id = k.slice(0, k.lastIndexOf('|')), c = S.cards[k], o = ids.get(id) || { l: false, g: false }; if (isLearned(c)) o.l = true; else o.g = true; ids.set(id, o); }
   let learned = 0, growing = 0; for (const o of ids.values()) o.l ? learned++ : growing++;
   return { due: p.due.length, fresh: p.newLeft, learned, growing, streak: streakNow(S, d), started: !!S.meta.started, level: pointLevel(S.meta.points), points: S.meta.points };
 }
