@@ -8,6 +8,7 @@ Six small learning games in one site: Spanish, Mandarin, Japanese, Arabic, Geogr
 
 - **Aims for 50% right**: each question is picked so your chance is near half. Doing well brings harder question types, longer waits before reviews and words from further ahead. It can be switched off in Settings.
 - **Words, then grammar, then sentences**: a language starts with word questions only. Grammar opens at 150 known words, sentence questions at 300. A sentence is only used when every other word in it is known and its grammar was met, so the word being practised is the one new thing.
+- **Right on first try chart**: each subject's rating page also shows your share right on first tries over time, next to what Kata guessed and the 50% aim.
 - **A rating for each subject**, worked out like a chess rating, with a chart of how it goes up and down.
 - **Over 11,000 words** with example sentences, and 197 countries plus landmarks, cities, rivers, mountains and seas.
 - **Typed answers** once you know a word. Small slips still count, and Arabic has its own on-screen keys.

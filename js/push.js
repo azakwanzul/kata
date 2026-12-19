@@ -1,6 +1,6 @@
 // Aim for 50%. Every question gets a guess of how likely you are to get it right. The next one is picked so that chance sits near half:
 // right more than half the time means harder questions, newer and rarer items; right less often means easier ones. Pure logic, no screen code.
-import { retr, keyOf, level } from './memory.js';
+import { retr, keyOf, level, today } from './memory.js';
 export const AIM = .5, KEEP = 40;
 const sig = x => 1 / (1 + Math.exp(-x)), logit = p => Math.log(p / (1 - p)), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), SOFT = .075;
 export const pushOn = (S, g) => (S.settings.push ?? g?.defaults?.push) === true;
@@ -63,7 +63,7 @@ export function tune(R, g, S, env, d, typesOf) {
 /** After an answer: was the guess too high or too low? Shown says what it thought. */
 export function learnFrom(g, S, env, d, s, t, right, shown) {
   const m = mem(S), e = (right ? 1 : 0) - shown.p; m.t[t] = clamp((m.t[t] || 0) + .18 * e, -3, 3); m.k[shown.who] = clamp((m.k[shown.who] || 0) + .22 * e, -2.5, 2.5);
-  if (!s.force && s.kind !== 'again') { m.r.push(right ? 1 : 0); if (m.r.length > KEEP) m.r.shift(); } if (shown.who === 'old' && !s.force) m.x = clamp((m.x || 1) * (right ? 1.05 : .95), 1, 4);   // reviews still easy: wait a little longer each time
+  if (!s.force && s.kind !== 'again') { m.r.push(right ? 1 : 0); if (m.r.length > KEEP) m.r.shift(); const T = today(S, d); T.f1 = (T.f1 || 0) + 1; T.r1 = (T.r1 || 0) + (right ? 1 : 0); T.p1 = (T.p1 || 0) + Math.round(shown.p * 100); (m.h ??= []).push(Math.round(shown.p * 100) * 2 + (right ? 1 : 0)); if (m.h.length > 100) m.h.shift(); }   // kept for the chart of first tries right: each day, and the last 100 (guess*2 + right) if (shown.who === 'old' && !s.force) m.x = clamp((m.x || 1) * (right ? 1.05 : .95), 1, 4);   // reviews still easy: wait a little longer each time
   if (shown.who === 'new') step(S, g, env, s.item, s.skill, right);
 }
 export const before = (g, S, env, d, s, t) => ({ p: chance(g, S, env, d, s, t), who: who(S.cards[s.key], s.kind, d) });
@@ -76,4 +76,10 @@ export const newLimit = S => Math.round(20 * clamp(1 + (rate(S, KEEP) - AIM) * 4
 export function freshPool(g, S, env, ok, n = 14) {
   const near = [], far = [], known = []; const seen = env.items.filter(ok); for (const x of seen) (env.check.has(x.id) ? known : near).push(x);
   for (let i = n, gapN = 2; i < near.length && far.length < 12; i += gapN, gapN = Math.ceil(gapN * 1.45)) far.push(near[i]); return [...near.slice(0, n), ...far, ...known.slice(0, 6)];
+}
+/** Share of first tries right over time, next to what Kata guessed. range: 'last' (last 100, ten at a time), or days back ('30', 'all'). */
+export function rightSeries(S, d, range) {
+  if (range === 'last') { const h = peek(S).h || [], out = []; for (let i = 9; i < h.length; i++) { const w = h.slice(i - 9, i + 1); out.push({ x: i, v: w.reduce((a, b) => a + b % 2, 0) * 10, g: w.reduce((a, b) => a + (b >> 1), 0) / 10, n: 10 }); } return out; }
+  const ks = Object.keys(S.meta.days).map(Number).filter(k => S.meta.days[k].f1 > 0).sort((a, b) => a - b); if (!ks.length) return [];
+  const from = range === 'all' ? ks[0] : d - +range + 1; return ks.filter(k => k >= from && k <= d).map(k => { const T = S.meta.days[k]; return { x: k, v: 100 * T.r1 / T.f1, g: T.p1 / T.f1, n: T.f1 }; });
 }
