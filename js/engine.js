@@ -1,6 +1,7 @@
 // Builds and runs one round. Works for any game that offers: items, skills(item), types, can(type, item, env), make(type, item, env)
 import { dayOf, plan, record, level, retr, stability, keyOf, today } from './memory.js';
 import { rate as rated } from './rating.js';
+import { grammarReady, forget } from './stage.js';
 import { pushOn, choose, tune, before, learnFrom, freshPool, rate, busy } from './push.js';
 
 export const ROUND = 15;
@@ -24,7 +25,7 @@ export function buildRound(g, S, env, d) {
   if (pushOn(S, g)) return pushRound(g, S, env, d);
   const p = plan(S, d, g), slots = [], used = new Set(), add = (key, kind) => { if (used.has(key)) return false; const [id, skill] = split(key), item = env.byId.get(id); if (!item || !typesFor(g, item, skill, env).length) return false; used.add(key); slots.push({ key, item, skill, kind }); return true; };
   // one new grammar topic a day: its note first, then four questions spread over the round
-  const T0 = S.meta.days[d] || {}, topic = env.settings.grammar !== false && !(T0.grm > 0) && p.due.length < 30 && env.grammar?.find(x => !S.cards[keyOf(x.id, 'grammar')] && !env.skip?.(x, 'grammar')), N = topic ? ROUND - 4 : ROUND;
+  const T0 = S.meta.days[d] || {}, topic = env.settings.grammar !== false && !(T0.grm > 0) && p.due.length < 30 && env.grammar?.find(x => !S.cards[keyOf(x.id, 'grammar')] && !env.skip?.(x, 'grammar') && grammarReady(env, x)), N = topic ? ROUND - 4 : ROUND;
   const oncePerItem = new Set(), addSpread = (key, kind) => { const id = split(key)[0]; if (oncePerItem.has(id)) return false; if (add(key, kind)) { oncePerItem.add(id); return true; } return false; };
   for (const k of p.due) { if (slots.length >= N) break; addSpread(k, 'due'); }
   for (const k of p.due) { if (slots.length >= N) break; add(k, 'due'); }
@@ -54,7 +55,7 @@ export function buildRound(g, S, env, d) {
 function pushRound(g, S, env, d) {
   const p = plan(S, d, g), T = S.meta.days[d] || {}, r = rate(S), ids = new Set(), q = [], pool = [];
   const slot = (key, kind) => { const [id, skill] = split(key), item = env.byId.get(id); return item && typesFor(g, item, skill, env).length ? { key, item, skill, kind } : null; }, put = (s, l = q) => { if (!s || ids.has(s.item.id)) return false; ids.add(s.item.id); l.push(s); return true; };
-  const topic = env.settings.grammar !== false && (T.grm || 0) < (r > .6 ? 3 : 1) && p.due.length < 45 && env.grammar?.find(x => !S.cards[keyOf(x.id, 'grammar')] && !env.skip?.(x, 'grammar')), N = topic ? ROUND - 3 : ROUND;
+  const topic = env.settings.grammar !== false && (T.grm || 0) < (r > .6 ? 3 : 1) && p.due.length < 45 && env.grammar?.find(x => !S.cards[keyOf(x.id, 'grammar')] && !env.skip?.(x, 'grammar') && grammarReady(env, x)), N = topic ? ROUND - 3 : ROUND;
   // the further above half, the more of the round is new. But with many reviews open nothing new comes in, or it would pile up and nothing would stick
   const load = busy(S, d, p.due.length + p.waiting) * (1 - Math.max(0, r - .5) * 1.5), want = Math.round((load > 1 ? 0 : load > .75 ? 2 : load > .45 ? 4 : 6) * Math.max(.5, Math.min(2, 1 + (r - .5) * 5)));
   for (const k of p.due) if (q.length < N - want) put(slot(k, 'due')); else put(slot(k, 'due'), pool);
@@ -119,5 +120,5 @@ export function answer(R, g, S, env, d, { correct, ms, confused }) {
       while (R.q.length > ROUND + 4) { const i = R.q.findLastIndex(x => x.kind === 'again' && !x.question); if (i <= R.pos) break; R.q.splice(i, 1); }
     }
   }
-  R.pos++; spread(R); return { ...res, gain, elo, done: R.pos >= R.q.length, key: s.key, first };
+  forget(env); R.pos++; spread(R); return { ...res, gain, elo, done: R.pos >= R.q.length, key: s.key, first };
 }

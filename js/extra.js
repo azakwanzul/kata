@@ -2,6 +2,7 @@
 import { level, retr, keyOf, stability } from './memory.js';
 import { bare, clash, strip, tones } from './lang.js';
 import { roundOf, typedType, split } from './engine.js';
+import { sentencesFor } from './stage.js';
 const shuffle = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const WHO = { yo: 'I', tú: 'you', él: 'he or she', nosotros: 'we', ellos: 'they', أَنَا: 'I', هُوَ: 'he', هِيَ: 'she', نَحْنُ: 'we', هُمْ: 'they' };
 export const TENSE = { present: 'present, it happens now', past: 'past, it happened', 'used to': 'past habit, used to do', future: 'future, it will happen' };
@@ -36,7 +37,7 @@ export const inOrder = (q, picked) => picked.length === q.order.length && picked
 
 export function can(lang, t, x, env) {
   if (x.verb) return t === 'verb-pick' || (t === 'verb-type' && env.settings.typing !== 'off'); if (x.fam) return t.startsWith('root'); if (x.phrase) return t.startsWith('phrase') && (t !== 'phrase-order' || orderable(lang, x));
-  if (t === 'order') return env.settings.order !== false && !!env.sents?.[x.id]?.some(s => orderable(lang, s));
+  if (t === 'order') return env.settings.order !== false && sentencesFor(env, x).some(s => orderable(lang, s));
   if (t === 'tone') return lang === 'zh' && toneOpts(x).length >= 3; return false;
 }
 const toneOpts = x => x._to ??= x.r ? [...new Set(tones(x.r))].filter(r => !x.nr?.includes(r)) : [];
@@ -64,7 +65,7 @@ export function make(lang, t, x, env) {
     if (t === 'phrase-order') return orderQ(lang, x, env); const bad = pickSome(env.data.extras.filter(p => p.phrase), p => p !== x && !akin(p, x), 3, env);
     return t === 'phrase-mean' ? { ask: 'What does it mean?', prompt: { kind: 'sent', s: x }, hints: false, s: x, ...opt({ kind: 'text', id: x.id, text: x.en }, bad.map((p, i) => ({ kind: 'text', id: 'x' + i, text: p.en })), env) } : { ask: 'How do you say it?', prompt: { kind: 'text', text: x.en }, hints: false, s: x, ...opt({ kind: 'gsent', id: x.id, s: x }, bad.map((p, i) => ({ kind: 'gsent', id: 'x' + i, s: p })), env) };
   }
-  if (t === 'order') { const l = env.sents[x.id].filter(s => orderable(lang, s)); return orderQ(lang, l[seenOf(env, x, 'meaning') % l.length], env); }
+  if (t === 'order') { const l = sentencesFor(env, x).filter(s => orderable(lang, s)); return orderQ(lang, l[seenOf(env, x, 'meaning') % l.length], env); }
   if (t === 'tone') { const bad = shuffle([...toneOpts(x)], env.rng).slice(0, 3); return { ask: 'Which tones are right?', note: 'ā high and flat, á rising, ǎ dipping, à falling', prompt: { kind: 'tone', item: x, flat: strip(x.r) }, hints: false, grid: 1, ...opt({ kind: 'reading', id: x.id, text: x.r }, bad.map((r, i) => ({ kind: 'reading', id: 'x' + i, text: r })), env) }; }
 }
 

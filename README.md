@@ -7,6 +7,7 @@ Six small learning games in one site: Spanish, Mandarin, Japanese, Arabic, Geogr
 <p><img src="docs/home.jpg" width="230" alt="Home screen with the games"> <img src="docs/mandarin.jpg" width="230" alt="Mandarin question with pinyin and a sounds like spelling"> <img src="docs/geography.jpg" width="230" alt="Geography question with four flags"> <img src="docs/cfa.jpg" width="230" alt="CFA Level 1 overview"></p>
 
 - **Aims for 50% right**: each question is picked so your chance is near half. Doing well brings harder question types, longer waits before reviews and words from further ahead. It can be switched off in Settings.
+- **Words, then grammar, then sentences**: a language starts with word questions only. Grammar opens at 150 known words, sentence questions at 300. A sentence is only used when every other word in it is known and its grammar was met, so the word being practised is the one new thing.
 - **A rating for each subject**, worked out like a chess rating, with a chart of how it goes up and down.
 - **Over 11,000 words** with example sentences, and 197 countries plus landmarks, cities, rivers, mountains and seas.
 - **Typed answers** once you know a word. Small slips still count, and Arabic has its own on-screen keys.
@@ -64,6 +65,7 @@ After changing the script, use **Deploy > Manage deployments > Edit > New versio
 | `js/memory.js` | Review timing, daily limits, streaks |
 | `js/engine.js` | Builds a round and scores it |
 | `js/push.js` | Keeps you near 50% right |
+| `js/stage.js` | Words, grammar, sentences order, and which sentences you can read |
 | `js/rating.js`, `js/rating-ui.js` | Ratings and their charts |
 | `js/place.js` | The level test |
 | `js/type.js` | Checks typed answers |

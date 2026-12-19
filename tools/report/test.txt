@@ -1,7 +1,7 @@
-spanish: 18292 questions over 12 types, right answer clearly the longest in 0.1%, no unfair ones
-mandarin: 17319 questions over 11 types, right answer clearly the longest in 0.2%, no unfair ones
-japanese: 17813 questions over 12 types, right answer clearly the longest in 0.3%, no unfair ones
-arabic: 12427 questions over 18 types, right answer clearly the longest in 0.3%, no unfair ones
-geography: 4734 questions over 24 types, right answer clearly the longest in 4.9%, no unfair ones
-cfa: 2869 questions over 7 types, right answer clearly the longest in 15.1%, no unfair ones
+spanish: 11905 questions over 10 types, right answer clearly the longest in 0.2%, no unfair ones
+mandarin: 11873 questions over 9 types, right answer clearly the longest in 0.2%, no unfair ones
+japanese: 11535 questions over 10 types, right answer clearly the longest in 0.2%, no unfair ones
+arabic: 8929 questions over 16 types, right answer clearly the longest in 0.6%, no unfair ones
+geography: 4734 questions over 24 types, right answer clearly the longest in 4.4%, no unfair ones
+cfa: 2869 questions over 7 types, right answer clearly the longest in 14.7%, no unfair ones
 memory, round, streak, backup and romaji rules: all passed

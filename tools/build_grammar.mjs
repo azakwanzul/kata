@@ -2,8 +2,9 @@
 // one part blanked out, kept only where the rule or the English leaves one right answer. node tools/build_grammar.mjs [--show]
 import fs from 'fs'; import readline from 'readline'; import { romaji } from '../js/lang.js';
 const get = p => JSON.parse(fs.readFileSync(new URL('../' + p, import.meta.url))), DROP = fs.existsSync(new URL('./grammar_drop.json', import.meta.url)) ? get('tools/grammar_drop.json') : {};
-const MAX = 12, uniq = a => [...new Set(a)], esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), hash = s => [...String(s)].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
-const load = g => { const o = new Map(); for (const l of Object.values(get(`data/${g}/sent.json`))) for (const s of l) o.set(s.n, s); return [...o.values()]; };
+const MAX = 20, uniq = a => [...new Set(a)], esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), hash = s => [...String(s)].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+// each sentence once, with the word it was picked for added to the words it uses ('u' holds places in words.json)
+const load = (g, at) => { const o = new Map(); for (const [k, l] of Object.entries(get(`data/${g}/sent.json`))) for (const s of l) { const u = [...new Set([at.get(k), ...(o.get(s.n)?.u || s.u || [])])].filter(x => x !== undefined).sort((a, b) => a - b); o.set(s.n, { ...s, u }); } return [...o.values()]; };
 
 // ---------- Spanish verb forms from Wiktionary
 const V = new Map(), INV = new Map(), T = { 'present indicative': 'pres', 'preterite indicative': 'pret', 'imperfect indicative': 'impf', 'future indicative': 'fut', 'conditional': 'cond', 'present subjunctive': 'subj', 'imperfect subjunctive': 'isub', 'affirmative imperative': 'imp' };
@@ -112,13 +113,16 @@ const JA = () => [
 const show = process.argv.includes('--show'), only = process.argv.slice(2).filter(a => a[0] !== '-');
 await verbs(); console.log('Spanish verb forms', V.size);
 for (const [g, rules, longest] of [['spanish', ES, 60], ['mandarin', ZH, 14], ['japanese', JA, 12], ['arabic', AR, 48]]) {
-  if (only.length && !only.includes(g)) continue; const S = load(g), words = get(`data/${g}/words.json`), drop = new Set(DROP[g]?.flatMap?.(x => x) || []), out = []; let n = 0;
+  if (only.length && !only.includes(g)) continue; const words = get(`data/${g}/words.json`), S = load(g, new Map(words.map((w, i) => [w.id, i]))), shows = new Map(), drop = new Set(DROP[g]?.flatMap?.(x => x) || []), out = []; let n = 0;
   for (const [id, title, note, rule] of rules(words)) {
-    const all = []; for (const s of S) { if (drop.has(`${id}:${s.n}`)) continue; const len = /spa|ara/.test(g) ? s.t.reduce((a, t) => a + t[0].length, 0) : s.t.length; if (len > longest || len < 3) continue; let r; r = rule(s); if (!r) continue; let q;
-      if (r.x) { if (r.x.slice(r.at, r.at + r.gap.length) !== r.gap) throw new Error(id + ' ' + r.x + ' ' + r.gap); q = { t: [[r.x.slice(0, r.at)], [r.gap], [r.x.slice(r.at + r.gap.length)]], b: 1, en: s.en, n: s.n, o: r.bad.map(b => [b]) }; } else q = { t: s.t, b: r.i, en: s.en, n: s.n, o: r.bad };
-      const vis = [q.t[q.b], ...q.o].map(o => o[0]), rom = [q.t[q.b], ...q.o].map(o => o.at(-1)); if (q.o.length !== 3 || new Set(vis).size !== 4) continue; if (/mand|japa/.test(g) && new Set(rom).size !== 4) continue; all.push([len * .7 + hash(s.n) % 12, q]); }
+    const all = []; for (const s of S) { if (drop.has(`${id}:${s.n}`)) continue; const len = /spa|ara/.test(g) ? s.t.reduce((a, t) => a + t[0].length, 0) : s.t.length; if (len > longest || len < 3) continue; let r; r = rule(s); if (!r) continue; (shows.get(s.n) || shows.set(s.n, []).get(s.n)).push('g:' + id); let q;
+      if (r.x) { if (r.x.slice(r.at, r.at + r.gap.length) !== r.gap) throw new Error(id + ' ' + r.x + ' ' + r.gap); q = { t: [[r.x.slice(0, r.at)], [r.gap], [r.x.slice(r.at + r.gap.length)]], b: 1, en: s.en, n: s.n, o: r.bad.map(b => [b]) }; } else q = { t: s.t, b: r.i, en: s.en, n: s.n, o: r.bad }; q.u = s.u; if (s.x) q.x = s.x;
+      const vis = [q.t[q.b], ...q.o].map(o => o[0]), rom = [q.t[q.b], ...q.o].map(o => o.at(-1)); if (q.o.length !== 3 || new Set(vis).size !== 4) continue; if (/mand|japa/.test(g) && new Set(rom).size !== 4) continue; all.push([(s.x ? 400 : 0) + Math.max(0, ...s.u) / 25 + len * .7 + hash(s.n) % 12, q]); }   // sentences made of common words first, so they can be read early
     all.sort((a, b) => a[0] - b[0]); const key = q => { const w = q.t[q.b][0].toLowerCase(); return id === 'adj' ? /(os|as|o|a)$/.exec(w)[0] : id === 'agree' ? (/^ال/.test(w) ? 'the' : '') + (/ة$/.test(w) ? 'f' : 'm') : w; }, take = [], gaps = {}, near = {}; for (const [, q] of all) { const a = key(q), b = (q.t[q.b + 1]?.[0] || '').trim().split(' ')[0], pv = q.t[q.b - 1]?.[0].trim().split(' ').at(-1) || '', k = pv + '_' + a + '_' + b, p = pv && pv !== 'a' && /spa|ara/.test(g) ? '<' + pv.toLowerCase() : ''; if ((gaps[a] || 0) >= Math.max(3, Math.ceil(MAX / Math.max(1, new Set(all.map(x => key(x[1]))).size))) || (near[k] || 0) >= 2 || (p && (near[p] || 0) >= 3)) continue; gaps[a] = (gaps[a] || 0) + 1; near[k] = (near[k] || 0) + 1; near[p] = (near[p] || 0) + 1; take.push(q); if (take.length === MAX) break; }
     out.push({ id: 'g:' + id, n: title, x: note, q: take }); n += take.length; if (show) { console.log(`\n# ${g} ${id} (${take.length} of ${all.length})`); for (const q of take) console.log(`${q.n} ${q.t.map((t, i) => i === q.b ? `[${g === 'japanese' ? t[0] + '/' + (t[2] || '') : t[0]}]` : t[0]).join('')} = ${q.en} | ${q.o.map(o => o[0]).join(' ')}`); }
   }
+  // which grammar each question and each sentence shows, so a sentence can wait until its grammar was met
+  for (const p of out) for (const q of p.q) { const o = (shows.get(q.n) || []).filter(x => x !== p.id); if (o.length) q.g = [...new Set(o)]; }
+  const sf = get(`data/${g}/sent.json`); for (const l of Object.values(sf)) for (const s of l) { const o = shows.get(s.n); if (o) s.g = [...new Set(o)]; else delete s.g; } fs.writeFileSync(new URL(`../data/${g}/sent.json`, import.meta.url), JSON.stringify(sf));
   const few = out.filter(p => p.q.length < 5); fs.writeFileSync(new URL(`../data/${g}/grammar.json`, import.meta.url), JSON.stringify(out.filter(p => p.q.length >= 4))); console.log(`\n${g}: ${out.length} topics, ${n} questions. Few: ${few.map(p => p.id + ' ' + p.q.length).join(', ') || 'none'}`);
 }

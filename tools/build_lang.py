@@ -98,7 +98,13 @@ def write(lang, words, sents, dic, rep):
     FIX = json.loads((T/'fix.json').read_text(encoding='utf-8')).get(lang, {}); DR = set(DROP.get(lang, [])); words = [w for w in words if w['tier'] == 1 or w['w'] not in DR]
     for w in words:   # meanings corrected by hand after reading the lists
         if w['w'] in FIX: w['g'] = FIX[w['w']]; w['pos'] = ('noun' if w['w'] not in ('のんびり', '幾分', '欲しい', 'ذَاهِب') else 'adj') if w['pos'] == 'verb' and not w['g'].startswith('to ') else w['pos']; w['s'] = sorted(set(w['s']) | set(pieces([w['g']])))
-    keep = {w['id'] for w in words}; sents = {k: v for k, v in sents.items() if k in keep}
+    keep = {w['id'] for w in words}; sents = {k: v for k, v in sents.items() if k in keep}; at = {w['id']: i for i, w in enumerate(words)}
+    for l in sents.values():   # word ids become places in the final list; a word that was dropped counts as one in no list
+        for x in l:
+            x.pop('_k', None); x.pop('_l', None); u0 = x.pop('u', []); u = [at[i] for i in u0 if i in at]; miss = x.pop('x', 0) + len(u0) - len(u)
+            if u: x['u'] = sorted(u)
+            if miss: x['x'] = miss
+        if any(not x.get('x') for x in l): l[:] = [x for x in l if not x.get('x')]   # a sentence with a word in no list can never be shown, so only keep one if nothing else exists
     d = OUT/NAME[lang]; d.mkdir(parents=True, exist_ok=True); dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',',':'))
     (d/'words.json').write_text(dump([{k: v for k, v in w.items() if v not in (None, '', [], False)} for w in words]), encoding='utf-8')
     (d/'sent.json').write_text(dump(sents), encoding='utf-8'); (d/'dict.json').write_text(dump(dic), encoding='utf-8')
@@ -115,9 +121,23 @@ def dedupe(words, rep):
 def ext_pic(w, used):
     p = PICNAME.get(norm_piece(w['g'].split(',')[0])) if w['pos'] == 'noun' else None
     return p if p and norm_piece(w['g'].split(',')[0]) not in PICBLOCK else ''
-def pick_sents(cands, n=3):
+NAMES = {'Tom','Mary','John','Ken','Ziri','Sami','Layla','Yanni','Carlos','María','Juan','Pedro','汤姆','玛丽','约翰','トム','メアリー','ケン','توم','ماري','سامي','ليلى','زيري'}
+def labeler(words, lemma, free):
+    """Gives a sentence the ids of the other listed words it uses ('u') and how many of its words are in no list ('x').
+    lemma(token) -> word id or None. free(token) -> True for small grammar words, names and numbers, which need no learning."""
+    pos = {w['id']: i for i, w in enumerate(words)}
+    def lab(s, wid, toks):
+        u, x = [], 0
+        for t in toks:
+            if not t or re.fullmatch(r'[\d\W_]+', t) or t in NAMES: continue
+            i = lemma(t)
+            if i is None: x += 0 if free(t) else 1
+            elif i != wid and i not in u: u.append(i)
+        s['u'] = u; s['x'] = x; s['_k'] = (x > 0, max((pos.get(i, 99999) for i in u), default=0))
+    return lab
+def pick_sents(cands, n=16):
     more = [c for c in cands if any(re.search(r'\w', t[0]) for i, t in enumerate(c[1]['t']) if i != c[1]['b'])]; cands = more or cands   # a gap with nothing around it teaches nothing
-    cands.sort(key=lambda c: c[0]); out, seen = [], set()
+    cands.sort(key=lambda c: (c[1].get('_k', (0, 0)), c[0])); out, seen = [], set()   # sentences made of the most common words first, so a beginner can read them
     for _, s in cands:
         k = s['en']
         if k in seen: continue
@@ -228,6 +248,14 @@ def build_es():
         e['pic'] = ext_pic(e, None); ext.append(e)
     rep.append(f'extended words left out of the game, no sentence evidence for the meaning: {noev}'); words += ext
     idx = {w['w']: w for w in words}; cand = collections.defaultdict(list); rk = lambda t: F.get(t, (60000,))[0]
+    def lem(t):
+        t = t.lower(); w = idx.get(t)
+        if w: return w['id']
+        for d in D.get(t, []):
+            for x in d['s']:
+                for f in x['fo']:
+                    if f in idx: return idx[f]['id']
+    lab = labeler(words, lem, lambda t: rk(t.lower()) <= 150 or (t[0].isupper() and t.lower() not in F))
     for i, s, en in pairs('es'):
         toks = re.findall(r'\w+', s)
         if not 3 <= len(toks) <= 9: continue
@@ -238,7 +266,8 @@ def build_es():
             if w['tier'] == 1 and not confirms(w['g'], [en]) and w['pos'] in ('noun','verb','adj'): continue
             if w['tier'] == 2 and not any(p and stemset(p) and stemset(p) <= stemset(en) for p in w['s'][:4]): continue
             nounlike = w['pos'] != 'noun' or re.search(r'\b(el|la|los|las|un|una|mi|tu|su|este|esta|ese|esa|aquel|aquella|al|del|de|en|con|sin|por|para|nuestro|nuestra|mucho|mucha|poco|poca|hay|qué|tengo|tiene|otro|otra|gran|buen|buena|algún|alguna|ningún|ninguna|cada|más|como|es|son) $', s[:m.start()].lower())
-            cand[w['id']].append((hard + len(s)*40 + (3000 if 'Tom' in s else 0) + (0 if nounlike else 9000), {'t': [[s[:m.start()]], [m[0]], [s[m.end():]]], 'b': 1, 'en': en, 'n': int(i)}))
+            x = {'t': [[s[:m.start()]], [m[0]], [s[m.end():]]], 'b': 1, 'en': en, 'n': int(i)}; lab(x, w['id'], re.findall(r'\w+', s[:m.start()]) + re.findall(r'\w+', s[m.end():]))
+            cand[w['id']].append((hard + len(s)*40 + (3000 if 'Tom' in s else 0) + (0 if nounlike else 9000), x))
     sents = {k: pick_sents(v) for k, v in cand.items() if v}
     dic = []
     for w, ds in D.items():
@@ -321,9 +350,9 @@ def build_zh():
     tr = {}
     for r in tsv('cmn_t.bz2'):
         if r[2] == 'Latn': tr[r[0]] = re.sub(r'[^a-z]', '', r[4].lower().replace('u:', 'u').replace('ü','u').replace('v','u'))
-    rk = lambda t: F.get(t, (30000,))[0]; checked = 0
+    rk = lambda t: F.get(t, (30000,))[0]; checked = 0; lab = labeler(words, lambda t: idx[t]['id'] if t in idx else None, lambda t: rk(t) <= 150)
     for i, s, en in pairs('zh'):
-        if not 4 <= len(s) <= 16 or set(s) & trad or '於' in s or re.search(r'[A-Za-z0-9]', s): continue
+        if not 4 <= len(s) <= 16 or set(s) & trad or '於' in s or re.search(r'[A-Za-z0-9α-ωΑ-Ω]', s): continue
         toks = list(jieba.cut(s)); hard = max(rk(t) for t in toks if re.match(r'\w', t)) if any(re.match(r'\w', t) for t in toks) else 9e9
         hit = [k for k, t in enumerate(toks) if t in idx and toks.count(t) == 1]
         if not hit: continue
@@ -336,8 +365,8 @@ def build_zh():
             w = idx[toks[k]]
             if len(cand[w['id']]) > 400: continue
             if not (confirms(w['g'].split(',')[0], [en]) or any(stemset(q) and stemset(q) <= stemset(en) for q in w['s'][:6])) and w['pos'] in ('noun','verb','adj'): continue
-            o = [list(x) for x in out]; o[k] = [toks[k], w['r']]
-            cand[w['id']].append((hard + len(s)*300 - (3000 if ok else 0) + (3000 if '汤姆' in s else 0), {'t': o, 'b': k, 'en': en, 'n': int(i)}))
+            o = [list(x) for x in out]; o[k] = [toks[k], w['r']]; x = {'t': o, 'b': k, 'en': en, 'n': int(i)}; lab(x, w['id'], [t for j, t in enumerate(toks) if j != k and re.match(r'\w', t)])
+            cand[w['id']].append((hard + len(s)*300 - (3000 if ok else 0) + (3000 if '汤姆' in s else 0), x))
     sents = {k: pick_sents(v) for k, v in cand.items() if v}
     dic = [[w, pyjoin(p), '; '.join(x for x in g if 'CL:' not in x)[:80], rk(w) if rk(w) < 30000 else 0] for w, es in D.items() for p, g in es if not re.match(r'(old )?variant of', g[0])]
     write('zh', words, sents, dic, rep)
@@ -427,7 +456,9 @@ def build_ja():
     tr = {}
     for r in tsv('jpn_t.bz2'):
         if r[2] == 'Hrkt': tr[r[0]] = K2H(re.sub(r'\[[^|\]]*\|([^\]]*)\]', lambda m: m[1].replace('|', ''), r[4]))
-    bad = n = 0; clean = lambda s: re.sub(r'[^ぁ-んー]', '', s)
+    bad = n = 0; clean = lambda s: re.sub(r'[^ぁ-んー]', '', s); byk = {}
+    for w in words: byk.setdefault(w['w'], w['id']); byk.setdefault(K2H(w['w']), w['id'])
+    lab = labeler(words, lambda t: byk.get(t) or byk.get(K2H(t)), lambda t: F.get(t, (99999,))[0] <= 150)
     for i, s, en in pairs('ja'):
         if not 4 <= len(s) <= 18 or i not in tr or re.search(r'[A-Za-z0-9０-９]', s): continue
         ts = TOK.get(i) or list(tk.tokenize(s)); n += 1
@@ -439,18 +470,18 @@ def build_ja():
             w = idx[ts[k].surface]
             if len(cand[w['id']]) > 300 or sum(t.surface == w['w'] for t in ts) > 1: continue
             if not (confirms(w['g'].split(',')[0], [en]) or any(stemset(q) and stemset(q) <= stemset(en) for q in w['s'][:6])) and w['pos'] in ('noun','verb','adj'): continue
-            out, b, vb = [], None, False
+            out, b, vb, lm = [], None, False, []
             for j, t in enumerate(ts):
                 p = t.part_of_speech.split(','); glue = out and j not in (k, k+1) and vb and (p[0] == '助動詞' or p[1] in ('接続助詞','接尾') and t.surface in ('て','で','ば','た','れる','られる','せる','させる') or (p[0] == '動詞' and p[1] in ('非自立','接尾')))
                 if j == k+1 and w['pos'] in ('verb','adj') and p[0] == '助動詞' and t.surface not in ('です','だ','でしょ','でしょう','だろ','らしい'): b = None; break
                 if j == k: b = len(out)
                 if glue: out[-1][0] += t.surface; out[-1][1] += rd[j]; out[-1][2] += ph[j]
-                elif p[0] == '記号': out.append([t.surface]); vb = False
-                else: out.append([t.surface, rd[j], ph[j]]); vb = p[0] in ('動詞','形容詞') 
+                elif p[0] == '記号': out.append([t.surface]); lm.append(''); vb = False
+                else: out.append([t.surface, rd[j], ph[j]]); lm.append('' if p[0] in ('助詞','助動詞') or p[1] in ('固有名詞','数','非自立','接尾') else t.base_form if t.base_form != '*' else t.surface); vb = p[0] in ('動詞','形容詞') 
                 if p[0] == '助動詞' and glue: vb = True
             if b is None: continue
-            o = [x if len(x) == 1 else [x[0], x[1] if KANJI.search(x[0]) else '', romaji(x[2], True)] for x in out]; o[b][2] = w['t']
-            cand[w['id']].append((len(s)*10 + (200 if 'トム' in s else 0) + max(0, 12 - len(s)) * 2, {'t': o, 'b': b, 'en': en, 'n': int(i)}))
+            o = [x if len(x) == 1 else [x[0], x[1] if KANJI.search(x[0]) else '', romaji(x[2], True)] for x in out]; o[b][2] = w['t']; x = {'t': o, 'b': b, 'en': en, 'n': int(i)}; lab(x, w['id'], [l for j, l in enumerate(lm) if j != b])
+            cand[w['id']].append((len(s)*10 + (200 if 'トム' in s else 0) + max(0, 12 - len(s)) * 2, x))
     rep.append(f'sentences dropped because two furigana sources disagreed: {bad} of {n}')
     sents = {k: pick_sents(v) for k, v in cand.items() if v}; dic = []
     for x in S.values():
@@ -598,6 +629,17 @@ def build_ar():
     idx = {}
     for w in words: idx.setdefault(bare(w['w']), w)
     cand = collections.defaultdict(list); rk = lambda t: F.get(t, (60000,))[0]
+    def lem(t):
+        b = bare(t)
+        for p in ('', 'ال', 'و', 'ف', 'ب', 'ل', 'ك', 'وال', 'بال', 'فال', 'كال', 'لل', 'ول', 'وب', 'س'):
+            if not b.startswith(p) or len(b) - len(p) < 2: continue
+            c = b[len(p):]
+            for q in ('', 'ه', 'ها', 'هم', 'هن', 'ك', 'كم', 'نا', 'ني', 'ي', 'ات', 'ون', 'ين', 'ان', 'ة'):
+                if q and (not c.endswith(q) or len(c) - len(q) < 2): continue
+                d = c[:len(c) - len(q)] if q else c
+                for e in (d, d + 'ة', d[:-1] if d.endswith('ت') else None):
+                    if e and e in idx: return idx[e]['id']
+    lab = labeler(words, lem, lambda t: rk(bare(t)) <= 150)
     for i, s, en in pairs('ar'):
         if not 8 <= len(s) <= 48 or re.search(r'[A-Za-z]', s): continue
         ms = list(re.finditer(r'[ء-ْٰ]+', s))
@@ -608,7 +650,8 @@ def build_ar():
             if not w and b.startswith('ال'): w = idx.get(b[2:]); st += 2 if w and s[m.start():m.start()+2] == 'ال' else 0
             if not w or len(cand[w['id']]) > 300: continue
             if not (confirms(w['g'].split(',')[0], [en]) or any(stemset(q) and stemset(q) <= stemset(en) for q in w['s'][:6])): continue
-            cand[w['id']].append((hard + len(s)*40, {'t': [[s[:st]], [s[st:m.end()]], [s[m.end():]]], 'b': 1, 'en': en, 'n': int(i)}))
+            x = {'t': [[s[:st]], [s[st:m.end()]], [s[m.end():]]], 'b': 1, 'en': en, 'n': int(i)}; lab(x, w['id'], [y[0] for y in ms if y.start() != m.start()])
+            cand[w['id']].append((hard + len(s)*40, x))
     sents = {k: pick_sents(v) for k, v in cand.items() if v}; dic = []
     for d in D0:
         gl = [s['g'][-1] for s in d['s'] if not s['fo'] and 'vulgar' not in s['t']]
