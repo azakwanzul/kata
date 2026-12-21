@@ -2,7 +2,6 @@
 import { langGame } from '../js/lang.js';
 import { extraItems } from '../js/extra.js';
 import { geoGame } from '../js/geo.js';
-import { studyGame } from '../js/study.js';
 
 const common = { push: true, newPerDay: 8, typing: 'more' };
 export const GAMES = {
@@ -11,9 +10,8 @@ export const GAMES = {
   japanese: { id: 'japanese', name: 'Japanese', mark: 'あ', lang: 'ja', tag: 'ja', unit: 'words', font: 'japanese', starter: ['hiragana', 'katakana'], ...langGame('ja'), defaults: { ...common, romaji: 'first', furigana: 'fade', readings: false, starter: [] } },
   arabic: { id: 'arabic', name: 'Arabic', mark: 'ع', lang: 'ar', tag: 'ar', rtl: true, unit: 'words', font: 'arabic', starter: ['letters'], ...langGame('ar'), defaults: { ...common, harakat: 'always', translit: 'off', readings: true, starter: [] } },
   geography: { id: 'geography', name: 'Geography', mark: 'globe', geo: true, unit: 'places', ...geoGame(), defaults: { ...common, packs: ['country', 'landmark'], names: '', topics: ['money', 'food', 'history'] } },
-  cfa: { id: 'cfa', name: 'CFA Level 1', mark: 'coin', unit: 'cards', ...studyGame(), defaults: { ...common, newPerDay: 12, kinds: ['term', 'q', 'calc', 'fx'], focus: '', known: [] } }
 };
-export const ORDER = ['spanish', 'mandarin', 'japanese', 'arabic', 'geography', 'cfa'];
+export const ORDER = ['spanish', 'mandarin', 'japanese', 'arabic', 'geography'];
 export const PACKS = { country: 'Countries', landmark: 'Landmarks', my: 'Malaysian states', us: 'US states', city: 'Major cities', river: 'Rivers', mountain: 'Mountain ranges', sea: 'Seas and straits' };
 
 /** Loads the data pack of one game. getJson(path) lets the simulation use the same code. */

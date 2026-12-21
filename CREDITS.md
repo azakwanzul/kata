@@ -19,8 +19,6 @@ Kata is built from open data. Word lists, meanings and sentences were selected, 
 | [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) | Review timing | MIT |
 | [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk) and [Noto](https://fonts.google.com/noto) | Fonts, cut down to the characters used | SIL Open Font License 1.1 |
 
-CFA Level 1: all text was written by Claude, an AI. Exam weights are from [CFA Institute](https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam). CFA Institute does not endorse, promote or warrant the accuracy or quality of Kata. CFA® and Chartered Financial Analyst® are registered trademarks owned by CFA Institute.
-
 ## Landmark photos
 
 All from Wikimedia Commons, resized.
