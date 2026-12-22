@@ -1,15 +1,20 @@
 // Checks thousands of real questions for unfair ones, and tests the rules of the memory system. node tools/test.mjs
+// With no argument it runs every game and the rules at the same time, each in its own process; or name one: node tools/test.mjs spanish
 import fs from 'fs'; import assert from 'assert/strict'; import { GAMES, ORDER, loadPack, makeEnv } from '../games/index.js'; import { clash, romaji } from '../js/lang.js'; import { freshState, record, plan, stability, finishRound, streakNow, dayOf } from '../js/memory.js'; import { keyOf } from '../js/memory.js'; import { buildRound, current, answer, ROUND } from '../js/engine.js'; import { unpack, pack } from '../js/store.js';
 const get = async p => JSON.parse(fs.readFileSync(new URL('../' + p, import.meta.url))); let seed = 5; const rng = () => (seed = seed * 16807 % 2147483647) / 2147483647; const out = [];
-for (const id of ORDER) {
+const only = process.argv[2];
+if (!only) { const { spawn } = await import('child_process'), me = new URL(import.meta.url).pathname, all = await Promise.all([...ORDER, 'rules'].map(a => new Promise(ok => { let t = ''; const c = spawn(process.execPath, [me, a]); c.stdout.on('data', d => t += d); c.stderr.on('data', d => t += d); c.on('close', code => ok([t.trim(), code])); })));
+  const text = all.map(x => x[0]).join('\n'); console.log(text); if (all.every(x => x[1] === 0)) fs.writeFileSync(new URL('./report/test.txt', import.meta.url), text); process.exit(all.some(x => x[1]) ? 1 : 0); }
+for (const id of ORDER) { if (id !== only) continue;
   const g = GAMES[id], data = await loadPack(g, get), S = freshState(); S.settings = g.geo ? { packs: ['country', 'landmark', 'my', 'us', 'city', 'river', 'mountain', 'sea'], names: 'es' } : { starter: g.starter || [] }; const env = makeEnv(g, data, S, { rng }); let n = 0, longest = 0, same = 0; const bad = {}, flagBad = (k, m) => { (bad[k] ??= []).push(m); }, byType = {}, spot = [];
-  for (const it of [...env.items, ...(data.extras || [])]) for (const t of g.types) { if (!g.can(t.id, it, env)) continue; if (n > 40000) break; const q = g.make(t.id, it, env); n++; byType[t.id] = (byType[t.id] || 0) + 1; if (q.a < 0) continue; const o = q.opts, r = o[q.a];
+  for (const it of [...env.items, ...(data.extras || [])]) for (const t of g.types) { if (!g.can(t.id, it, env)) continue; const q = g.make(t.id, it, env); n++; byType[t.id] = (byType[t.id] || 0) + 1; if (q.a < 0) continue; const o = q.opts, r = o[q.a];
     if (o.length !== (g.study ? 3 : 4)) flagBad('not four options', `${t.id} ${it.id} ${o.length}`); const txt = o.map(x => x.text ?? (x.item?.w && !x.hide ? x.item.w : x.id)); if (new Set(txt).size !== o.length) flagBad('same option twice', `${t.id} ${it.id} ${txt}`); if (!r) { flagBad('no right answer', `${t.id} ${it.id}`); continue; }
     for (const x of o) if (x !== r) { const y = env.byId.get(x.id); if (!g.geo && !g.study && y && !it.letter && x.kind !== 'reading' && clash(it, y)) flagBad('second right answer', `${t.id} ${it.id} ${y.id}`); if (g.geo && y) { if (/flag/.test(t.id) && (it.twin?.includes(y.id) || y.twin?.includes(it.id))) flagBad('twin flags', it.n + ' ' + y.n); if (t.id === 'borders' && (it.nb.includes(y.id) || it.nx?.includes(y.id))) flagBad('second right answer', it.n + ' ' + y.n); if (t.id === 'of-cap' && y.cap?.some(c => it.cap.includes(c))) flagBad('second right answer', it.n); } if (t.id === 'cap-of' && [...it.cap, ...(it.capx || [])].includes(x.text)) flagBad('second right answer', it.n + ' ' + x.text); if (x.kind === 'reading' && it.nr?.includes(x.text)) flagBad('second right reading', it.w + ' ' + x.text); }
     if (o.every(x => x.kind === 'text')) { const L = o.map(x => x.text.length), me = r.text.length; if (me > Math.max(...L.filter((_, i) => i !== q.a)) + 4) longest++; same++; }
   }
   out.push(`${id}: ${n} questions over ${Object.keys(byType).length} types, right answer clearly the longest in ${(longest / same * 100).toFixed(1)}%${Object.keys(bad).length ? '' : ', no unfair ones'}`); for (const k in bad) out.push(`   ${k}: ${bad[k].length}  ${bad[k].slice(0, 4).join(' ; ')}`);
 }
+if (only !== 'rules') { console.log(out.join('\n')); process.exit(out.some(l => l.startsWith('   ')) ? 1 : 0); }
 // memory rules
 const S = freshState(), k = 'x|meaning'; let r = record(S, k, { type: 'a', correct: true, d: 100 }); assert.ok(r.card.due <= 102, 'one lucky right answer returns within two days'); r = record(S, k, { type: 'a', correct: true, d: 102 }); assert.ok(r.card.due <= 104, 'same type twice is still not proof'); r = record(S, k, { type: 'b', correct: true, d: 104 }); assert.ok(r.card.due > 106, 'two types: longer gap');
 const st = stability(r.card); r = record(S, k, { type: 'b', correct: false, d: r.card.due }); assert.equal(r.card.due, r.card.last + 1, 'a miss returns the next day'); assert.ok(stability(r.card) < st, 'a miss weakens the memory'); const due = r.card.due; record(S, k, { type: 'a', correct: true, d: r.card.last, repeat: true }); assert.equal(S.cards[k].due, due, 'a repeat in the same round does not hide the miss');
@@ -17,12 +22,12 @@ const g = GAMES.spanish, data = await loadPack(g, get), S2 = Object.assign(fresh
 finishRound(S2, 100, 50); assert.equal(streakNow(S2, 101), 1); assert.equal(streakNow(S2, 102), 1, 'one missed day is forgiven'); assert.equal(streakNow(S2, 103), 0); finishRound(S2, 101, 50); assert.equal(S2.meta.streak, 2);
 assert.deepEqual(unpack('spanish', pack('spanish', S2)).cards, S2.cards); assert.throws(() => unpack('arabic', pack('spanish', S2)), /Spanish/); assert.throws(() => unpack('spanish', '{}')); assert.throws(() => unpack('spanish', 'x'));
 for (const [k, r] of [['とうきょう', 'tōkyō'], ['がっこう', 'gakkō'], ['ざっし', 'zasshi'], ['まっちゃ', 'matcha'], ['おねえさん', 'onēsan'], ['しんよう', "shin'yō"]]) assert.equal(romaji(k), r);
-out.push('memory, round, streak, backup and romaji rules: all passed'); console.log(out.join('\n')); fs.writeFileSync(new URL('./report/test.txt', import.meta.url), out.join('\n'));
+out.push('memory, round, streak, backup and romaji rules: all passed'); console.log(out.join('\n'));
 
 { // every Mandarin word and every word in its sentences has a "sounds like" spelling with one part per character
   const { soundsLike, parts } = await import('../js/sound.js'), d = await loadPack(GAMES.mandarin, get); let n = 0; const no = [];
   const t = (w, r) => { n++; const er = /儿/.test(w) && /r$/.test(r) ? 1 : 0, l = parts(r).length; if (w !== '嗯' && (!soundsLike(r) || (l !== [...w].length && l !== [...w].length - er))) no.push(w + ' ' + r); };
   for (const x of d.words) t(x.w, x.r); for (const v of Object.values(d.sents)) for (const q of v) for (const k of q.t) if (k[1]) t(k[0], k[1]);
-  assert.deepEqual(no, []); for (const [a, b] of [['nǐhǎo', 'nee-haow'], ['xièxie', 'shyeh-shyeh'], ["nǚ'ér", 'nyoo-ar'], ['zhōngguó', 'joong-gwaw'], ['nánguò', 'nahn-gwaw'], ['yǒudiǎnr', 'yoh-dyar'], ['chūzūchē', 'choo-dzoo-chuh'], ['qù', 'chyoo']]) assert.equal(soundsLike(a), b);
+  assert.deepEqual(no, []); for (const [a, b] of [['nǐhǎo', 'nee-haow'], ['xièxie', 'shyeh-shyeh'], ["nǚ'ér", 'nyoo-ar'], ['zhōngguó', 'joong-gwaw'], ['nánguò', 'nahn-gwaw'], ['kòngr', 'koongr'], ['yǒudiǎnr', 'yoh-dyar'], ['chūzūchē', 'choo-dzoo-chuh'], ['qù', 'chyoo']]) assert.equal(soundsLike(a), b);
   console.log(`sounds like spelling: ${n} Mandarin readings, none missing`);
 }

@@ -105,3 +105,11 @@ export function summary(S, d, cfg) {
   return { push: pushOn(S, cfg), due: p.due.length, fresh: p.newLeft, learned, growing, streak: streakNow(S, d), started: !!S.meta.started, level: pointLevel(S.meta.points), points: S.meta.points };
 }
 export const trickiest = (S, n = 10) => Object.entries(S.cards).filter(([, c]) => c.miss > 0).sort((a, b) => b[1].miss - stability(b[1]) / 10 - (a[1].miss - stability(a[1]) / 10)).slice(0, n);
+
+/** The level test says "you know the first N words". Words added to the list later (nu) sit in between, so an older test is read against the words it knew:
+ * N moves to where its last word is now, and the words added before that point count as missed, so they get taught. Nothing is stored. */
+export function placed(S, words) {
+  const p = S.meta.place; if (!p || p.v || !p.n?.words || !words?.some(w => w.nu)) return p;
+  let left = p.n.words, i = 0; const miss = [...p.miss || []]; for (; i < words.length && left > 0; i++) if (words[i].nu) miss.push(keyOf(words[i].id, 'meaning')); else left--;
+  return { ...p, n: { ...p.n, words: i }, miss };
+}

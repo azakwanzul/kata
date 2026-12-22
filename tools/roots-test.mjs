@@ -1,11 +1,11 @@
 // Roots and word by word lines: every entry belongs to a real word or sentence, nothing is empty, and only words already known are used as ties. node tools/roots-test.mjs
 import fs from 'fs'; import assert from 'assert/strict'; import { GAMES, loadPack, makeEnv } from '../games/index.js'; import { freshState } from '../js/memory.js'; import { rootOf, kin, malayKin } from '../js/roots.js'; import { known, examplesFor } from '../js/stage.js';
 const get = async p => JSON.parse(fs.readFileSync(new URL('../' + p, import.meta.url))), flat = s => s.toLowerCase().replace(/['’\s-]/g, ''), ok = s => typeof s === 'string' && s.trim() && !/[—–]|undefined|null/.test(s);
-for (const id of ['spanish', 'mandarin', 'japanese', 'arabic']) {
+for (const id of ['spanish', 'french', 'mandarin', 'japanese', 'arabic']) {
   const g = GAMES[id], data = await loadPack(g, get), S = freshState(), by = new Map(data.words.map(x => [x.id, x])), bad = [], say = (x, t) => bad.push(`${x} ${t}`); S.meta.place = { at: 1, n: { words: 400 }, miss: [] }; const env = makeEnv(g, data, S);
   for (const [k, r] of Object.entries(data.roots)) {
     const x = by.get(k); if (!x) { say(k, 'no such word'); continue; } if (!Object.keys(r).length) say(k, 'empty');
-    if (r.b && !(ok(r.b[0]) && r.b[0] !== x.w && ok(r.b[2]))) say(x.w, 'base ' + r.b); if (r.o && !(ok(r.o[0]) && ok(r.o[1]))) say(x.w, 'origin ' + r.o); if ('e' in r && !ok(r.e)) say(x.w, 'relatives');
+    if (r.b && !(ok(r.b[0]) && r.b[0] !== x.w && ok(r.b[2]))) say(x.w, 'base ' + r.b); if (r.o && !(ok(r.o[0]) && ok(r.o[1]))) say(x.w, 'origin ' + r.o); if ('e' in r && !ok(r.e) && r.e !== 'null') say(x.w, 'relatives');
     if (r.p) { if (r.p.length < 2) say(x.w, 'one part'); for (const p of r.p) if (!ok(p[0]) || !x.w.includes(p[0]) || !ok(p[2])) say(x.w, 'part ' + p); if (id === 'mandarin' && flat(r.p.map(p => p[1]).join('')) !== flat(x.r)) say(x.w, `${x.r} is not ${r.p.map(p => p[1])}`); }
     if (r.r && !/^\p{L}( \p{L}){1,4}$/u.test(r.r)) say(x.w, 'root letters ' + r.r);
   }

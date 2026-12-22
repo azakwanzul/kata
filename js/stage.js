@@ -4,7 +4,7 @@ import { keyOf } from './memory.js';
 export const GRAMMAR = 150, SENTENCES = 300;
 const okCount = c => c ? Object.values(c.ok).reduce((a, b) => a + b, 0) : 0;
 /** Skipped by the level test. Words the 50% aim only jumped over do not count: nobody has seen you answer them. */
-const tested = (env, x, skill) => { const p = env.S.meta.place, k = keyOf(x.id, skill); return !!p && !env.S.cards[k] && x._i < (p.n?.[skill === 'grammar' ? 'grammar' : 'words'] || 0) && !(p.miss || []).includes(k); };
+const tested = (env, x, skill) => { const p = env.place, k = keyOf(x.id, skill); return !!p && !env.S.cards[k] && x._i < (p.n?.[skill === 'grammar' ? 'grammar' : 'words'] || 0) && !env.missed.has(k); };
 /** What you know now: words (their places in the list) and grammar topics. Kept until the next answer. */
 export function known(env) {
   if (env._known) return env._known; const S = env.S, K = new Set(), M = new Set();

@@ -20,7 +20,7 @@ export function clash(a, b) {
   if (a.alt?.includes(b.w) || b.alt?.includes(a.w) || a.alt?.some(x => b.alt?.includes(x))) return true;
   const A = a._s ??= new Set([...(a.s || []), ...a.g.toLowerCase().split(/, /).map(x => x.replace(/^to /, '').replace(/ \(.*/, ''))]), B = b._s ??= new Set([...(b.s || []), ...b.g.toLowerCase().split(/, /).map(x => x.replace(/^to /, '').replace(/ \(.*/, ''))]);
   for (const x of A) if (B.has(x)) return true;
-  const ga = words(a.g), gb = words(b.g); for (const x of ga) if (gb.has(x)) return true;
+  const ga = a._m ??= words(a.g), gb = b._m ??= words(b.g); for (const x of ga) if (gb.has(x)) return true;
   return false;
 }
 function near(lang, a, b) { // how easily are these two written words confused

@@ -63,7 +63,7 @@ function pushRound(g, S, env, d) {
   const more = pool.filter(s => s.kind === 'skill').slice(0, Math.floor(want / 3)); for (const s of more) { q.push(s); pool.splice(pool.indexOf(s), 1); }
   const fresh = !want && q.length >= N ? [] : freshPool(g, S, env, x => { if (ids.has(x.id)) return false; const sk = g.skills(x, env); return sk.length && !sk.some(s => S.cards[keyOf(x.id, s)]) && typesFor(g, x, sk[0], env).length; });
   // a language round keeps up to three places for the common words the aim jumped over, even when they are easy
-  const back = g.lang && want ? fresh.filter(x => env.check.has(x.id) && x._i >= (S.meta.place?.n?.words || 0)).slice(0, 3) : []; for (const x of back) if (q.length < N) { const s = slot(keyOf(x.id, 'meaning'), 'new'); if (put(s)) s.core = 1; }
+  const back = g.lang && want ? fresh.filter(x => env.check.has(x.id) && x._i >= (env.place?.n?.words || 0)).slice(0, 3) : []; for (const x of back) if (q.length < N) { const s = slot(keyOf(x.id, 'meaning'), 'new'); if (put(s)) s.core = 1; }
   for (const x of fresh) put(slot(keyOf(x.id, g.skills(x, env)[0]), 'new'), q.length < N ? q : pool);
   const rest = Object.keys(S.cards).filter(k => S.cards[k].due > d).map(k => [k, retr(S.cards[k], d) + (S.cards[k].day === d ? .3 : 0) + env.rng() * .1]).sort((a, b) => a[1] - b[1]).slice(0, 40); for (const [k] of rest) put(slot(k, S.cards[k].miss > 1 && S.cards[k].day !== d ? 'weak' : 'extra'), q.length < N ? q : pool);
   const l = shuffle(q, env.rng); if (topic) { const key = keyOf(topic.id, 'grammar'); [1, 5, 10].forEach((at, i) => l.splice(Math.min(at, l.length), 0, { key, item: topic, skill: 'grammar', kind: i ? 'gmore' : 'gnew' })); }

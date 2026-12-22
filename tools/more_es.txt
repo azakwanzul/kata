@@ -1,0 +1,465 @@
+# Common Spanish words the script leaves out, because it found no clear sentence evidence for one meaning. word|part of speech|meaning
+# Picked and written by Claude, an AI, against Wiktionary. build_lang.py takes the gender from Wiktionary and reports each meaning it does not back.
+que|conj|that
+por|prep|by, for
+ustedes|pron|you (several)
+ellas|pron|they (women)
+ello|pron|it, that
+cual|pron|which
+unir|verb|to unite, join
+parar|verb|to stop
+crear|verb|to create
+favor|noun|favour
+casar|verb|to marry
+sentar|verb|to seat, sit
+gracia|noun|grace, charm
+matar|verb|to kill
+coser|verb|to sew
+pedir|verb|to ask for, order
+acuerdo|noun|agreement
+partir|verb|to leave, split
+podar|verb|to prune
+bajar|verb|to go down, lower
+callar|verb|to be quiet
+echar|verb|to throw, pour
+encantar|verb|to delight, enchant
+muchacho|noun|boy
+vengar|verb|to avenge
+acercar|verb|to bring closer
+librar|verb|to save, free
+idiota|adj|idiotic
+esposar|verb|to handcuff
+cenar|verb|to have dinner
+llama|noun|flame
+asesinar|verb|to murder
+sangrar|verb|to bleed
+ocupar|verb|to occupy
+adelante|adv|forward, ahead
+equipar|verb|to equip
+obtener|verb|to get, obtain
+equivocar|verb|to mistake, get wrong
+llenar|verb|to fill
+bromear|verb|to joke
+hambre|noun|hunger
+asesino|noun|murderer
+amo|noun|master
+alejar|verb|to move away
+mayor|adj|older, bigger
+músico|noun|musician
+teniente|noun|lieutenant
+juntar|verb|to join, put together
+cumplir|verb|to fulfil, carry out
+acerca|adv|about (acerca de)
+tender|verb|to spread out, tend to
+poblar|verb|to populate
+enseguida|adv|right away
+citar|verb|to quote, cite
+negociar|verb|to negotiate
+vigilar|verb|to watch over
+enfermar|verb|to fall ill
+restar|verb|to subtract
+estrellar|verb|to smash, crash
+hallar|verb|to find
+interior|adj|inner, interior
+sexo|noun|sex
+freír|verb|to fry
+calentar|verb|to heat
+sexual|adj|sexual
+acaso|adv|perhaps
+basar|verb|to base
+pelar|verb|to peel
+apartar|verb|to separate, set aside
+reinar|verb|to reign
+gobernar|verb|to govern
+gana|noun|desire, wish
+pisar|verb|to step on
+animar|verb|to encourage, cheer up
+cabo|noun|end, cape
+inspector|noun|inspector
+orar|verb|to pray
+cadáver|noun|corpse
+inmediato|adj|immediate
+navidad|noun|Christmas
+dato|noun|fact, piece of data
+suficientemente|adv|sufficiently, enough
+regar|verb|to water
+judío|adj|Jewish
+embargo|noun|embargo (sin embargo: however)
+cansar|verb|to tire
+fiscal|noun|prosecutor
+helar|verb|to freeze
+diferenciar|verb|to differentiate
+encerrar|verb|to lock up
+rodar|verb|to roll, film
+trago|noun|gulp, drink
+anciano|adj|elderly
+provocar|verb|to provoke, cause
+mundial|adj|worldwide
+barrio|noun|neighbourhood
+milla|noun|mile
+soldar|verb|to weld
+camioneta|noun|van, pick-up truck
+respecto|noun|respect, regard
+esforzar|verb|to strain, make an effort
+bravo|adj|fierce, brave
+secuestrar|verb|to kidnap
+terrorista|noun|terrorist
+marcha|noun|march
+baja|noun|casualty, drop
+agradar|verb|to please
+bordar|verb|to embroider
+criar|verb|to raise, bring up
+impedir|verb|to prevent
+rastrear|verb|to track
+suicidio|noun|suicide
+emplear|verb|to use, employ
+colar|verb|to strain, filter
+virgen|noun|virgin
+aéreo|adj|air, aerial
+vendar|verb|to bandage
+disponer|verb|to arrange, have available
+desnudar|verb|to undress
+forense|adj|forensic
+secundario|adj|secondary
+tumbar|verb|to knock over
+alteza|noun|highness
+destrozar|verb|to destroy
+muñeca|noun|doll, wrist
+telefónico|adj|telephone
+combatir|verb|to fight, combat
+espacial|adj|space, spatial
+cartel|noun|poster, sign
+tripulación|noun|crew
+tele|noun|TV
+privar|verb|to deprive
+presenciar|verb|to witness
+cuerdo|adj|sane
+batería|noun|battery, drums
+onda|noun|wave
+comprometer|verb|to compromise, commit
+tonelada|noun|ton
+cuesta|noun|slope
+torturar|verb|to torture
+milímetro|noun|millimetre
+incendiar|verb|to set fire to
+igualmente|adv|equally, likewise
+ánimo|noun|spirit, encouragement
+pendiente|adj|pending
+sanar|verb|to heal
+frecuencia|noun|frequency
+libra|noun|pound
+policial|adj|police
+anotar|verb|to note down
+confesión|noun|confession
+vecindario|noun|neighbourhood
+gota|noun|drop
+cheque|noun|cheque
+asentir|verb|to nod, agree
+expulsar|verb|to expel
+tira|noun|strip
+dominar|verb|to dominate, master
+verdaderamente|adv|truly
+gira|noun|tour
+tomo|noun|volume (book)
+joya|noun|jewel
+continuación|noun|continuation
+comisión|noun|commission, committee
+guardián|noun|guardian, guard
+extraterrestre|noun|alien
+apresurar|verb|to hurry
+cuartel|noun|barracks
+osar|verb|to dare
+coma|noun|comma
+deportar|verb|to deport
+sector|noun|sector
+encargo|noun|order, errand
+igualar|verb|to equal, make equal
+clínico|adj|clinical
+novedad|noun|novelty, news
+abrigar|verb|to wrap up warm
+despachar|verb|to dispatch, deal with
+ingresar|verb|to join, enter
+condicional|adj|conditional
+moto|noun|motorbike
+habitual|adj|usual
+emborrachar|verb|to make drunk
+satisfacer|verb|to satisfy
+interrogatorio|noun|interrogation
+acosar|verb|to harass
+desconocer|verb|to not know
+figurar|verb|to appear, figure
+luchador|noun|fighter, wrestler
+cocaína|noun|cocaine
+escuadrón|noun|squadron
+espiritual|adj|spiritual
+ministerio|noun|ministry
+alentar|verb|to encourage
+sindicato|noun|trade union
+autorización|noun|authorization
+almirante|noun|admiral
+ebrio|adj|drunk
+licor|noun|liquor
+matemático|noun|mathematician
+provenir|verb|to come from
+elevar|verb|to raise
+custodiar|verb|to guard
+volante|noun|steering wheel
+liso|adj|smooth
+cartero|noun|postman
+siesta|noun|nap
+concurso|noun|contest
+vagar|verb|to wander
+detestar|verb|to detest
+barón|noun|baron
+pilar|noun|pillar
+hemorragia|noun|haemorrhage
+fallecer|verb|to pass away
+matrícula|noun|registration, number plate
+adecuar|verb|to adapt
+protector|adj|protective
+combate|noun|combat
+expediente|noun|file, record
+rayar|verb|to scratch
+cojo|adj|lame
+judicial|adj|judicial
+agachar|verb|to lower, bend down
+aprecio|noun|appreciation, esteem
+recetar|verb|to prescribe
+triunfar|verb|to triumph
+rehabilitación|noun|rehabilitation
+neumático|noun|tyre
+portero|noun|doorman, goalkeeper
+brigada|noun|squad, brigade
+definitivo|adj|definitive, final
+bondad|noun|goodness, kindness
+velar|verb|to watch over
+cesar|verb|to cease
+certeza|noun|certainty
+ardiente|adj|burning
+bodega|noun|wine cellar
+desviar|verb|to divert
+detención|noun|arrest
+transferencia|noun|transfer
+funcionario|noun|civil servant
+maldad|noun|evil
+enfermería|noun|infirmary, nursing
+brutal|adj|brutal
+arañar|verb|to scratch
+impulsar|verb|to drive, boost
+sentimental|adj|sentimental
+furia|noun|fury
+pulgada|noun|inch
+reclutar|verb|to recruit
+estafar|verb|to swindle
+institución|noun|institution
+armadura|noun|armour
+glorioso|adj|glorious
+portal|noun|doorway, portal
+tranquilidad|noun|calm, peace
+donante|noun|donor
+evaluación|noun|evaluation
+puñetazo|noun|punch
+billón|noun|trillion
+perímetro|noun|perimeter
+artefacto|noun|device
+jinete|noun|rider
+dulzura|noun|sweetness
+fusión|noun|fusion, merger
+triple|adj|triple
+ruptura|noun|break-up
+tallar|verb|to carve
+vientre|noun|belly
+engaño|noun|deceit
+hechizar|verb|to bewitch
+persecución|noun|persecution, pursuit
+escáner|noun|scanner
+mueble|noun|piece of furniture
+informante|noun|informant
+terrestre|adj|terrestrial, land
+ginebra|noun|gin
+insignificante|adj|insignificant
+vagón|noun|train carriage
+disminuir|verb|to decrease
+comerciante|noun|trader, shopkeeper
+comando|noun|commando
+tiroteo|noun|shooting
+residencia|noun|residence
+aferrar|verb|to grip, cling
+encubrir|verb|to cover up
+normalidad|noun|normality
+resumir|verb|to summarize
+revés|noun|back, setback
+moreno|adj|dark-haired, brown
+tubería|noun|pipes
+olvido|noun|oblivion, forgetting
+hermandad|noun|brotherhood
+jugada|noun|move, play
+específicamente|adv|specifically
+posterior|adj|later, rear
+agenda|noun|diary, planner
+mutuamente|adv|mutually, each other
+fruto|noun|fruit, result
+villa|noun|small town, villa
+cápsula|noun|capsule
+fragmento|noun|fragment
+contrabando|noun|contraband
+bono|noun|bond, voucher
+localización|noun|location
+parcial|adj|partial
+lamentable|adj|regrettable
+lunático|noun|lunatic
+carruaje|noun|carriage
+espectro|noun|spectrum, ghost
+desesperación|noun|desperation
+reconstruir|verb|to rebuild
+santuario|noun|sanctuary
+representación|noun|representation
+tortura|noun|torture
+inspección|noun|inspection
+satisfacción|noun|satisfaction
+pesa|noun|weight (gym)
+inconveniente|noun|drawback, problem
+ocasionar|verb|to cause
+selección|noun|selection, team
+residuo|noun|residue, waste
+reno|noun|reindeer
+mutante|noun|mutant
+bufete|noun|law firm
+cargamento|noun|cargo
+antorcha|noun|torch
+élite|noun|elite
+brazalete|noun|bracelet
+resbalar|verb|to slip
+cuadra|noun|block, stable
+aterrorizar|verb|to terrify
+posar|verb|to pose
+bóveda|noun|vault
+terrorismo|noun|terrorism
+pólvora|noun|gunpowder
+fundar|verb|to found
+sensacional|adj|sensational
+mariscal|noun|marshal
+grasa|noun|fat, grease
+federación|noun|federation
+convocar|verb|to call, summon
+conducto|noun|duct
+falla|noun|fault, flaw
+fichar|verb|to clock in, sign up
+artillería|noun|artillery
+matanza|noun|slaughter
+calabozo|noun|dungeon, cell
+oscurecer|verb|to get dark, darken
+celestial|adj|heavenly
+argumentar|verb|to argue
+despreciable|adj|despicable
+aislamiento|noun|isolation
+obsesionar|verb|to obsess
+seguimiento|noun|monitoring, follow-up
+convento|noun|convent
+pila|noun|battery, pile
+redada|noun|raid
+manicomio|noun|mental hospital
+daga|noun|dagger
+gimnasia|noun|gymnastics
+corporativo|adj|corporate
+respaldar|verb|to support, back
+metálico|adj|metallic
+orientar|verb|to guide, orient
+seminario|noun|seminar
+disturbio|noun|disturbance, riot
+éxtasis|noun|ecstasy
+paramédico|noun|paramedic
+torpedo|noun|torpedo
+interferencia|noun|interference
+pinchar|verb|to prick, puncture
+vigilante|noun|guard
+cabalgar|verb|to ride (a horse)
+rebelión|noun|rebellion
+prever|verb|to foresee
+bofetada|noun|slap
+laboral|adj|work, labour
+evacuación|noun|evacuation
+perverso|adj|wicked
+bacteria|noun|bacterium
+previamente|adv|previously
+suicida|adj|suicidal
+diálogo|noun|dialogue
+deprimir|verb|to depress
+documentación|noun|documentation, papers
+traficar|verb|to traffic
+criada|noun|maid
+insignia|noun|badge
+consuelo|noun|comfort
+pistolero|noun|gunman
+bocado|noun|bite, mouthful
+náusea|noun|nausea
+transacción|noun|transaction
+apelación|noun|appeal
+resentimiento|noun|resentment
+bollo|noun|bun
+carreta|noun|cart
+foco|noun|focus, spotlight
+descendiente|noun|descendant
+continuamente|adv|continually
+vil|adj|vile
+oficio|noun|trade, job
+pitar|verb|to whistle, beep
+vibración|noun|vibration
+distribución|noun|distribution
+imprudente|adj|reckless
+iluminación|noun|lighting
+tregua|noun|truce
+aspirar|verb|to inhale, aspire
+pasatiempo|noun|hobby, pastime
+bloqueo|noun|blockade, block
+ficha|noun|token, index card
+rodaje|noun|filming
+ida|noun|outward journey
+mercenario|noun|mercenary
+audaz|adj|bold, daring
+montaje|noun|assembly, editing
+fractura|noun|fracture
+adrenalina|noun|adrenaline
+certificar|verb|to certify
+barca|noun|small boat
+resucitar|verb|to resurrect, revive
+contratista|noun|contractor
+maniobrar|verb|to manoeuvre
+índice|noun|index
+fijamente|adv|fixedly
+convencional|adj|conventional
+orientación|noun|orientation, guidance
+siniestro|adj|sinister
+contabilidad|noun|accounting
+pertenencia|noun|belonging
+heroico|adj|heroic
+inauguración|noun|opening, inauguration
+acta|noun|minutes, certificate
+azotea|noun|roof terrace
+ofensa|noun|offence
+moribundo|adj|dying
+proyección|noun|projection
+pegamento|noun|glue
+casual|adj|casual, chance
+infantería|noun|infantry
+nuca|noun|nape
+lujoso|adj|luxurious
+orina|noun|urine
+suspensión|noun|suspension
+médula|noun|marrow
+buitre|noun|vulture
+pacto|noun|pact
+timón|noun|rudder, helm
+mártir|noun|martyr
+lancha|noun|motorboat
+interminable|adj|endless
+sencillamente|adv|simply
+joyería|noun|jewellery shop
+ventilación|noun|ventilation
+compensación|noun|compensation
+portador|noun|carrier
+brillo|noun|shine
+interceptar|verb|to intercept
+criterio|noun|criterion
+espionaje|noun|espionage
+brujo|noun|sorcerer

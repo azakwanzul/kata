@@ -26,338 +26,338 @@ Random samples taken by `tools/spot.mjs`. Type C = core word (checked list), e =
 | C | bueno |  | good |  | ¿Qué está bueno? | What's good? |
 | C | la mitad |  | half |  | Pártelo a la mitad. | Cut it in half. |
 | C | trabajar |  | to work |  | Voy a trabajar. | I'll work. |
-| e | obviamente |  | obviously |  | Obviamente ella no dijo eso. | Obviously she didn't say that. |
-| e | justamente |  | fairly |  | Si lo tratas justamente él será justo contigo. | If you treat him fairly, he will be fair with you. |
-| e | simpático |  | nice |  | Sé simpático con ella. | Be nice to her. |
-| e | el barril |  | barrel |  | Él se ocultó en un barril. | He hid in a barrel. |
-| e | la necesidad |  | need |  | Ella dijo una mentira blanca por necesidad. | She told a white lie out of necessity. |
-| e | la tribu |  | tribe |  | Por aquel entonces allí vivía una tribu salvaje. | A savage tribe lived there in those days. |
-| e | sabio |  | wise |  | No creo que eso sea sabio. | I don't think that's wise. |
-| e | el homicidio |  | homicide |  | También deberías saber que hablamos de un posible homicidio. | You should also know that we're talking about a possible homicide. |
-| e | el coronel |  | colonel |  | Fue ascendido a coronel hace dos años. | He was promoted to colonel two years ago. |
-| e | la farmacia |  | pharmacy |  | Fueron a la farmacia. | They went to the pharmacy. |
-| e | llover |  | to rain |  | Va a llover. | It's going to rain. |
-| e | el imperio |  | empire |  | En mi imperio nunca se pone el sol. | The sun never sets on my empire. |
-| e | femenino |  | feminine |  | Esta casa necesita un toque femenino. | This house needs a feminine touch. |
-| e | fijar |  | to fix, set |  |  |  |
-| e | la intervención |  | intervention |  | Tom no necesita una intervención médica. | Tom didn't require medical intervention. |
-| e | el registro |  | record, registration |  | Decide el registro. | Decide the register. |
-| e | el museo |  | museum |  | Voy al museo. | I'm going to the museum. |
-| e | la evidencia |  | evidence |  | No hay evidencia. | There's no evidence. |
-| e | desfilar |  | to parade |  |  |  |
-| e | hervir |  | to boil |  | Gracias por hervir el agua. | Thank you for boiling the water. |
-| e | el placer |  | pleasure |  | Gemí de placer. | I moaned in pleasure. |
-| e | tanto |  | so much |  | No dormí tanto. | I didn't sleep so much. |
-| e | el lote |  | batch |  |  |  |
-| e | el término |  | term |  | Ven a mi casa al término de este mes. | Come to my house at the end of this month. |
-| e | la pirámide |  | pyramid |  | ¿Subiste a la cima de la pirámide? | Did you go to the top of the pyramid? |
-| e | el récord |  | record |  | Él rompió el récord. | He broke the record. |
-| e | demás |  | other |  | Le voy a decir a los demás. | I'll go tell the others. |
-| e | el comentario |  | comment |  | Gracias por el comentario. | Thanks for the comment. |
-| e | la explosión |  | explosion |  | Él se asustó con la explosión. | He was startled by the explosion. |
-| e | la esencia |  | essence |  | Amar es la esencia de la vida. | Loving is the essence of life. |
-| e | extremadamente |  | extremely |  | Estaba extremadamente frío. | It was extremely cold. |
-| e | la adopción |  | adoption |  | Creo que pondré a mi hijo en adopción. | I think I'll put up my child for adoption. |
-| e | inmenso |  | immense, huge |  | Mi amor por ti es inmenso. | My love for you is immense. |
-| e | oscuro |  | dark |  | Está oscuro aquí. | It's dark in here. |
-| e | el trapo |  | rag |  | Perdió su trapo. | He lost his rag. |
+| e | el látigo |  | whip |  |  |  |
+| e | enorme |  | huge |  | ¡Pero qué enorme perro! | What a huge dog! |
+| e | la lesión |  | injury |  | ¿Ha tenido alguna vez una lesión en la cabeza? | Have you ever had a head injury? |
+| e | el/la chita |  | cheetah |  | El chita es el animal más rápido. | The cheetah is the fastest animal. |
+| e | el perfil |  | profile |  | Debo cambiar la foto del perfil. | I have to change my profile picture. |
+| e | la canta |  | singing |  |  |  |
+| e | vigente |  | in effect |  | Esa ley sigue vigente. | That law is still in effect. |
+| e | la majestad |  | majesty |  | Su Majestad está esperando. | Her Majesty is waiting. |
+| e | el aprendiz |  | apprentice |  | ¿Quiere ser mi aprendiz? | Do you want to be my apprentice? |
+| e | la incertidumbre |  | uncertainty |  | Está llena de incertidumbre. | She's full of uncertainty. |
+| e | el aislamiento |  | isolation |  |  |  |
+| e | desempacar |  | to unpack |  | Yo debería terminar de desempacar. | I should finish unpacking. |
+| e | la felicitación |  | congratulation |  |  |  |
+| e | el marisco |  | seafood |  | Yo no pruebo el marisco. | Seafood and I don't get along. |
+| e | inútil |  | useless |  | Me siento inútil. | I feel useless. |
+| e | el periodismo |  | journalism |  | Él es un hombre importante en el periodismo. | He is a big man in journalism. |
+| e | asear |  | to clean |  | ¿Debería asear mi cuarto? | Should I clean my room? |
+| e | el intento |  | attempt |  | Mary no hizo ningún intento de defenderse. | Mary made no attempt to defend herself. |
+| e | la prisión |  | prison |  | La prisión es pequeña. | The prison is small. |
+| e | el alcance |  | reach |  | Ahora los libros están al alcance de todos. | Books are now within the reach of everybody. |
+| e | el puerro |  | leek |  |  |  |
+| e | la abundancia |  | abundance |  | Tenemos abundancia de leche. | We have an abundance of milk. |
+| e | aparentemente |  | apparently |  | Tom aparentemente quiere hacer eso. | Tom apparently wants to do that. |
+| e | flotar |  | to float |  | Todo sería más fácil si pudiéramos flotar. | Everything would be easier if we could float. |
+| e | ofertar |  | to offer |  |  |  |
+| e | alemán |  | German |  | No soy alemán. | I'm not German. |
+| e | el francotirador |  | sniper |  | El francotirador fue abatiendo sus víctimas una por una. | The sniper picked off his victims one by one. |
+| e | la busca |  | search |  | Fuimos en busca de oro. | We went in search of gold. |
+| e | étnico |  | ethnic |  | ¿Conoces algún baile étnico? | Do you know an ethnic dance? |
+| e | el molino |  | mill |  | El molinero dibujó su molino. | The miller drew his mill. |
+| e | negativo |  | negative |  | Qué negativo eres. | You're so negative. |
+| e | el plancton |  | plankton |  | La mayoría de las ballenas se alimentan de plancton. | Most whales feed on plankton. |
+| e | el permiso |  | permission |  | Tom dijo que no tenía el permiso para hacerlo. | Tom said that he didn't have permission to do that. |
+| e | sentimental |  | sentimental |  | La hermana menor es más sentimental que la otra. | The younger sister is more sentimental than the other. |
+| e | la oca |  | goose |  | Sé cómo distinguir un pato de una oca. | I know how to tell a duck from a goose. |
 
 ## French
 
 | | Word | Reading | Meaning | Extra | Example | Translation |
 |-|-|-|-|-|-|-|
-| C | mauvais |  | bad |  | C'est mauvais. | It's bad. |
-| C | les toilettes |  | toilet | f | Les toilettes sont petites. | The toilet is small. |
-| C | avec |  | with |  | Il y est allé avec elle. | He went along with her. |
-| C | le cochon |  | pig |  | J'ai acheté ce cochon hier. | I bought that pig yesterday. |
-| C | écrire |  | to write |  | Vas-tu lui écrire ? | Are you going to write to her? |
-| C | l'herbe |  | grass | f | L'herbe est verte. | Grass is green. |
-| C | cela |  | that |  | Est-ce cela ? | Is that it? |
-| C | le taxi |  | taxi |  | Vas-y en taxi. | Go by taxi. |
-| C | le nez |  | nose |  | Elle se fait le nez. | She's picking her nose. |
-| C | non |  | no |  | Nous y allons mais vous non. | We will go but you won't. |
-| C | le patron |  | boss |  | Es-tu le patron ? | Are you the boss? |
-| C | le sucre |  | sugar |  | J'aime le sucre. | I like sugar. |
-| C | sept |  | seven |  | Nous sommes sept. | There are seven of us. |
-| C | la chaise |  | chair |  | Où est ta chaise ? | Where is your chair? |
-| C | le livre |  | book |  | Où va ce livre ? | Where does this book go? |
-| C | sur |  | on top of |  | Elle n'a que la peau sur les os. | She is all skin and bone. |
+| C | désolé |  | sorry |  | Tu es désolé. | You are sorry. |
+| C | commencer |  | to begin |  | Nous allons commencer. | We're going to begin. |
+| C | ensemble |  | together |  | Allons manger ensemble. | Let's go eat together. |
+| C | maintenant |  | now |  | Allons-y maintenant. | Let's go now. |
+| C | le voisin |  | neighbour |  | C'est un voisin qui me l'a dit. | A neighbor told me. |
+| C | la banque |  | bank |  | Où est la banque ? | Where's the bank? |
+| C | le bateau |  | ship |  | Je suis en bateau. | I'm on a boat. |
+| C | le papier |  | paper |  | T'as lu le papier ? | You read the paper? |
+| C | la chose |  | thing |  | Qu'est-ce que c'est que cette chose ? | What's this thing? |
+| C | la forêt |  | forest |  | La forêt est petite. | The forest is small. |
+| C | vert |  | green |  | C'est vert. | It's green. |
 | C | la pastèque |  | watermelon |  | J'aime la pastèque. | I like watermelon. |
-| C | le portable |  | mobile phone |  | C'est un portable. | This is a mobile phone. |
-| C | l'enfant |  | child | m/f | A-t-il le moindre enfant ? | Has he any children? |
-| C | la chemise |  | shirt |  | Où est ta chemise ? | Where's your shirt? |
-| e | totalement |  | totally |  | Je comprends totalement ça. | I totally understand that. |
-| e | le dinosaure |  | dinosaur |  | Tu veux un dinosaure à manger ? | Do you want a dinosaur to eat? |
-| e | l'utilisation |  | use | f | Je vais le garder pour une utilisation future. | I'll keep this for future use. |
-| e | laisser |  | to let, leave |  | Tu ne peux nous laisser là. | You can't leave us here. |
-| e | la saucisse |  | sausage |  | Il a laissé tomber la saucisse au sol. | He dropped the sausage on the ground. |
-| e | la richesse |  | wealth |  | Elle cherche la richesse. | She is seeking wealth. |
-| e | britannique |  | British |  | Il est britannique. | He's British. |
-| e | puer |  | to stink, smell |  | Le poisson commence à puer par la tête. | A fish stinks from the head. |
-| e | la mallette |  | briefcase |  | Il a oublié sa mallette. | He left his briefcase behind. |
-| e | spatial |  | space |  | Le vaisseau spatial atteindra bientôt la Lune. | The space ship will get to the moon soon. |
-| e | amusant |  | fun |  | C'est amusant. | That's fun. |
-| e | le pré |  | meadow |  | Le pré est vert. | The meadow is green. |
-| e | la balance |  | scales |  | Veuillez placer vos bagages sur cette balance. | Please put your baggage on this scale. |
-| e | exciter |  | to excite |  | Elle lui a dit de ne pas s'exciter. | She told him not to get excited. |
-| e | impoli |  | rude, impolite |  | C'est impoli. | It's rude. |
-| e | fortement |  | strongly |  | Elle ressemble fortement à sa grand-mère. | She strongly resembles her grandmother. |
-| e | grandir |  | to grow |  | Tu es encore en train de grandir. | You're still growing. |
-| e | la ferme |  | farm |  | Tom veut vendre la ferme. | Tom wants to sell the farm. |
-| e | le candidat |  | candidate |  | Nous pouvons trouver un candidat. | We can find a candidate. |
-| e | l'esprit |  | mind | m | Esprit, es-tu là ? | Spirit, are you there? |
-| e | confus |  | confused |  | Tu es confus. | You're confused. |
-| e | inutile |  | useless |  | T'es inutile. | You're unnecessary. |
-| e | la flotte |  | water |  | La Flotte de la Mer Noire a disparu. | The Black Sea Fleet has disappeared. |
-| e | la brûlure |  | burn |  | Savez-vous comment soigner les brûlure au premier degré? | Do you know how to treat first-degree burns? |
-| e | saluer |  | to greet, hail |  | J'irai le saluer demain. | I'll go greet him tomorrow. |
-| e | sanguin |  | blood |  | Mon groupe sanguin est A+. | My blood group is A+. |
-| e | garer |  | to park |  | Je vais garer la voiture. | I'm going to park the car. |
-| e | l'itinéraire |  | itinerary, route | m | Je prendrai le plus court itinéraire. | I'll take the shortest route. |
-| e | la frappe |  | hit |  | Tom me frappe. | Tom hits me. |
-| e | la portée |  | reach |  | Ils sont de la même portée. | They're from the same litter. |
-| e | la souffrance |  | suffering |  | Les deux poèmes expriment la souffrance humaine. | The two poems express human suffering. |
-| e | le cordon |  | cord |  | Le cordon d'alimentation n'est pas assez long. | The cord isn't long enough. |
-| e | le prénom |  | first name |  | Le prénom de mon mari est Tom. | My husband's first name is Tom. |
-| e | le buisson |  | bush |  | Tom se cacha derrière un buisson. | Tom hid behind a bush. |
-| e | le/la collègue |  | colleague |  | Tom est mon collègue. | Tom is my colleague. |
+| C | rire |  | to laugh |  | Tu vas rire. | You will laugh. |
+| C | la peau |  | skin |  | Sa peau était chaude. | Her skin was warm. |
+| C | demander |  | to ask |  | Allons lui demander. | Let's ask him. |
+| C | prêt |  | ready |  | Tu es prêt. | You're ready. |
+| C | la robe |  | dress |  | Elle a fait faire sa robe. | She had her dress made. |
+| C | la boîte |  | box |  | Où est la boîte ? | Where's the box? |
+| C | le médicament |  | medicine |  | Buvez le médicament. | Drink the medicine. |
+| C | les gens |  | people | m | Qui sont ces gens ? | Who are those people? |
+| e | la capitale |  | capital |  | Mascate est la capitale d'Oman. | Muscat is Oman's capital. |
+| e | le saumon |  | salmon |  | Je pense que je vais avoir le saumon. | I think that I'll have the salmon. |
+| e | murmurer |  | to murmur |  |  |  |
+| e | bien |  | good |  | Tom va bien maintenant. | Tom is doing great now. |
+| e | flou |  | blurred |  |  |  |
+| e | le puits |  | well |  | Le chat est dans le puits. | The cat is in the well. |
+| e | révolutionnaire |  | revolutionary |  | C'est un révolutionnaire. | He's a revolutionary. |
+| e | le souper |  | dinner |  | Aimeriez-vous venir souper ? | Would you like to come over for dinner? |
+| e | autour |  | around |  | As-tu demandé autour de toi ? | Have you asked around? |
+| e | vexer |  | to offend |  | Je ne voulais vexer personne. | I didn't want to offend anyone. |
+| e | escorter |  | to escort |  |  |  |
+| e | le poids |  | weight |  | Le sel est vendu au poids. | Salt is sold by weight. |
+| e | récupérer |  | to get back |  | Essaye de le récupérer ! | Try to get it back. |
+| e | le rayon |  | ray |  | Un rayon de soleil traversait les nuages. | A beam of sunlight came through the clouds. |
+| e | la couverture |  | blanket |  | Je veux une couverture. | I want a blanket. |
+| e | librement |  | freely |  | Ils ont soutenu son droit à parler librement. | They supported his right to speak freely. |
+| e | tester |  | to test |  | Puis-je te tester pour la Covid-19 ? | Can I test you for COVID-19? |
+| e | biologique |  | biological |  | Tom est le père biologique de Mary. | Tom is Mary's biological father. |
+| e | le sort |  | fate |  | J'ai toujours voulu utiliser ce sort. | I've always wanted to use that spell. |
+| e | injuste |  | unfair |  | C'est injuste. | It is unfair. |
+| e | la chapelle |  | chapel |  | Où est la chapelle ? | Where's the chapel? |
+| e | principalement |  | mainly |  | Les Japonais mangent principalement du riz. | The Japanese live mainly on rice. |
+| e | européen |  | European |  | Tom est européen. | Tom is European. |
+| e | le héros |  | hero |  | C'est un héros. | He's a hero. |
+| e | tranquillement |  | quietly |  | Tom s'en alla tranquillement. | Tom left quietly. |
+| e | la prophétie |  | prophecy |  | Sa prophétie se réalisa. | His prophecy was fulfilled. |
+| e | fourrer |  | to stuff |  |  |  |
+| e | incroyablement |  | unbelievably |  | Elle est incroyablement idiote. | She's unbelievably stupid. |
+| e | le/la pote |  | mate, buddy |  | Quoi que tu dises, mon pote. | Whatever you say, mate. |
+| e | visiblement |  | visibly |  | Il était visiblement inquiet. | He was visibly bothered. |
+| e | déclarer |  | to declare |  | Je n'ai rien à déclarer. | I have nothing to declare. |
+| e | masser |  | to massage |  | Elle se fait masser les épaules au spa. | She's getting her shoulders massaged in the spa. |
+| e | câbler |  | to cable |  |  |  |
+| e | le climat |  | climate |  | Le climat change. | The climate is changing. |
+| e | le contrôle |  | control |  | Prenez le contrôle. | Take control. |
 
 ## Mandarin
 
 | | Word | Reading | Meaning | Extra | Example | Translation |
 |-|-|-|-|-|-|-|
-| C | 玩 | wán | to play |  | 我去玩了！ | I went to play! |
-| C | 婴儿 | yīng'ér | baby |  | 婴儿开始哭了。 | The baby started to cry. |
-| C | 玩具 | wánjù | toy |  | 他给了孩子一个玩具。 | He gave the child a toy. |
-| C | 图书馆 | túshūguǎn | library |  | 这是是图书馆的书吗？ | Are these library books? |
-| C | 战争 | zhànzhēng | war |  | 没有人喜欢战争。 | Nobody likes war. |
-| C | 钥匙 | yàoshi | key |  | 这是你们的钥匙。 | Here are your keys. |
-| C | 蛇 | shé | snake |  | 蛇年开始了。 | The year of the snake has begun. |
-| C | 五 | wǔ | five |  | 一，二，三，四，五。 | One, two, three, four, five. |
-| C | 肉 | ròu | meat |  | 你们吃肉吗？ | Do you eat meat? |
-| C | 走 | zǒu | to walk |  | 我要走了。 | I'm leaving. |
-| C | 嘴 | zuǐ | mouth |  | 为什么你的嘴那么大？ | Why is your mouth so big? |
-| C | 哭 | kū | to cry |  | 你为什么哭？ | Why did you cry? |
-| C | 危险 | wēixiǎn | dangerous |  | 这个是危险的吗？ | Is it dangerous? |
-| C | 电影 | diànyǐng | film |  | 她没去看电影。 | She didn't go see the movie. |
-| C | 浴室 | yùshì | bathroom |  | 她把自己锁在浴室了。 | She's locked herself in the bathroom. |
-| C | 难过 | nánguò | sad |  | 我很难过。 | I'm sad. |
-| C | 弟弟 | dìdi | younger brother |  | 他是我弟弟。 | He's my younger brother. |
-| C | 大脑 | dànǎo | brain |  | 记忆是我们大脑的一种主要功能。 | Memory is an essential function of our brain. |
-| C | 他们 | tāmen | they |  | 他们现在要去哪里？ | Where are they going to right now? |
+| C | 西红柿 | xīhóngshì | tomato |  | 梅格买了一罐西红柿。 | Meg bought a can of tomatoes. |
+| C | 地球 | dìqiú | earth |  | 地球比太阳小。 | The earth is smaller than the sun. |
+| C | 熊 | xióng | bear |  |  |  |
+| C | 地图 | dìtú | map |  | 汤姆很仔细地参考地图。 | Tom is looking closely at the map. |
+| C | 高兴 | gāoxìng | happy |  | 汤姆不会高兴。 | Tom won't be happy. |
+| C | 谢谢 | xièxie | thank you |  | 没有了，谢谢。 | Nothing more, thanks. |
+| C | 男孩 | nánhái | boy |  | 我是个好男孩。 | I'm a good boy. |
+| C | 满 | mǎn | full |  | 我把这个杯子倒满了牛奶 | I filled this glass with milk. |
+| C | 月 | yuè | month |  | 他下月会很忙。 | He will be busy next month. |
 | C | 对不起 | duìbuqǐ | sorry |  | 对不起，我不会去。 | Sorry I won't be there. |
-| e | 这样 | zhèyàng | such |  | 这样做吧。 | Let's do it this way. |
-| e | 拿走 | názǒu | to take away |  | 你把那个拿走. | You should take that away. |
-| e | 它 | tā | it |  | 它没吃。 | It did not eat. |
-| e | 度过 | dùguò | to spend |  | 他在读书中度过夜晚. | He spent the evening reading. |
-| e | 去年 | qùnián | last year |  | 去年他的爸爸死了。 | His father died last year. |
-| e | 看似 | kànsì | to seem |  | 她看似不同意。 | She doesn't seem to agree. |
-| e | 改良 | gǎiliáng | to improve |  | 这个新的市场可能改良全部的工业。 | This new market may improve the entire industry. |
-| e | 宣布 | xuānbù | to announce |  | 宣布停火了。 | A ceasefire was declared. |
-| e | 不少 | bùshǎo | many |  | 今天有不少学生缺课。 | Quite a few students are absent today. |
-| e | 跟 | gēn | with |  | 我不跟你要好了。 | I'm going to stop trying to be friendly with you. |
-| e | 陪 | péi | to accompany |  | 你会陪我去吗？ | Will you accompany me? |
-| e | 本来 | běnlái | originally |  | 我本来什么也不知道啊！ | Originally, I knew nothing about it at all! |
-| e | 抱 | bào | to hug, embrace |  | 女人为什么想被男人抱着睡觉？ | Why do women want to sleep in a man's embrace? |
-| e | 物价 | wùjià | prices |  | 物价持续上涨。 | Prices continued to rise. |
-| e | 跑步 | pǎobù | to run |  | 我喜欢跑步。 | I like to run. |
-| e | 平均 | píngjūn | average |  | 人平均一分钟眨几次眼睛？ | How many times a minute does the average person blink? |
-| e | 添加 | tiānjiā | to add |  | 我没有添加这句句子。 | I didn't add this sentence. |
-| e | 停车场 | tíngchēchǎng | parking lot |  | 停车场是免费的。 | The parking lot is free of charge. |
-| e | 说道 | shuōdào | to say |  | “看啊！” 她说道。 | "Look," she said. |
-| e | 蠢 | chǔn | stupid |  | 我做了很蠢的事。 | I did something really stupid. |
-| e | 飞 | fēi | to fly |  | 你能教我飞吗? | Can you teach me how to fly? |
-| e | 高尔夫球 | gāo'ěrfūqiú | golf |  | 他这春天开始玩高尔夫球。 | He took up golf this spring. |
-| e | 以来 | yǐlái | since |  | 你跟你的女朋友见面以来有多久了？ | How long has it been since you saw your girlfriend? |
-| e | 公众 | gōngzhòng | public |  | 汤姆知道在公众场合怎么样自处。 | Tom knows how to behave in public. |
-| e | 国旗 | guóqí | flag |  | 这是日本国旗。 | This is the flag of Japan. |
-| e | 决定 | juédìng | to decide |  | 那么，您决定了吗？ | Well then, have you decided? |
+| C | 猫 | māo | cat |  | 我没有猫。 | I don't have a cat. |
+| C | 法律 | fǎlǜ | law |  | 法律很清楚。 | The law is quite clear. |
+| C | 大 | dà | big |  | 你的眼睛为什么那么大？ | Why are your eyes so big? |
+| C | 更 | gèng | more |  | 我更快。 | I'm faster. |
+| C | 试 | shì | to try |  | 她在试一件外衣。 | She's trying on a coat. |
+| C | 黑 | hēi | black |  | 我起来的时候天还是黑的呢。 | I got up while it was still dark. |
+| C | 足球 | zúqiú | football |  | 她不喜欢足球。 | She doesn't like soccer. |
+| C | 站 | zhàn | to stand |  | 你为什么站着？ | Why are you standing? |
+| C | 岛 | dǎo | island |  | 这个岛是孩子们的天堂。 | The island is a paradise for children. |
+| C | 天 | tiān | day |  | 看看天的样子，要下雨了。 | Judging from the look of the sky, it is likely to rain. |
+| e | 农业 | nóngyè | agriculture |  | 我主修农业。 | My major is agriculture. |
+| e | 制止 | zhìzhǐ | to curb |  | 制止她！ | Stop her! |
+| e | 不耐烦 | bùnàifán | impatient |  | 爸爸今天很不耐烦。 | Dad's in an impatient mood today. |
+| e | 冷战 | lěngzhàn | cold war |  | 冷战以苏联解体结束。 | The Cold War ended when the Soviet Union collapsed. |
+| e | 留神 | liúshén | to take care |  |  |  |
 | e | 美 | měi | beautiful |  | 这些树很美。 | These trees are beautiful. |
-| e | 下次 | xiàcì | next time |  | 下次跟他谈话我会告诉他。 | I'll tell him the next time I talk to him. |
-| e | 摔 | shuāi | to fall |  | 她从马上摔了下来。 | She fell of her horse. |
-| e | 自豪 | zìháo | proud |  | 她为自己的儿子成为医生而自豪。 | She is proud that her son has become a doctor. |
-| e | 删除 | shānchú | to delete |  | 你现在可以删除它。 | You can delete that now. |
-| e | 平凡 | píngfán | ordinary |  | 她只是一个平凡的小女孩。 | She is just an ordinary girl. |
-| e | 爆发 | bàofā | to erupt, break out |  | 不知道第三次世界大战会不会爆发。 | I wonder if a third world war will break out. |
-| e | 完成 | wánchéng | to complete |  | 你完成工作了吗？ | Did you complete the work? |
-| e | 记录 | jìlù | to record |  | 我们调查了他的犯规记录。 | We have investigated his criminal record. |
+| e | 学费 | xuéfèi | tuition fee |  | 我工作是为了攒大学学费。 | I am working to save for my college tuition. |
+| e | 望见 | wàngjiàn | to espy |  |  |  |
+| e | 豪华 | háohuá | luxurious |  |  |  |
+| e | 下来 | xiàlai | to come down |  |  |  |
+| e | 树枝 | shùzhī | branch |  | 她在树枝上把自己的裙子扯烂了。 | She ripped her dress on a branch. |
+| e | 准备 | zhǔnbèi | to prepare |  | 你不准备去，是吗？ | You don't intend going there, do you? |
+| e | 呆 | dāi | to stay, dumb |  | 我可以和你一起呆在这里吗？ | Can I stay here with you? |
+| e | 怪异 | guàiyì | strange, odd |  |  |  |
+| e | 天主教 | tiānzhǔjiào | Catholicism |  |  |  |
+| e | 忍 | rěn | to put up with |  |  |  |
+| e | 影星 | yǐngxīng | film star |  |  |  |
+| e | 黄金 | huángjīn | gold |  | 他们为了找到黄金而前往澳大利亚。 | They went out to Australia seeking gold. |
+| e | 地址 | dìzhǐ | address |  | 这是谁的地址？ | Whose address is this? |
+| e | 景点 | jǐngdiǎn | tourist attraction |  |  |  |
+| e | 衣食住行 | yīshízhùxíng | food, clothing, housing and transport |  |  |  |
+| e | 这样 | zhèyàng | such |  | 这样做吧。 | Let's do it this way. |
+| e | 北边 | běibiān | north |  | 敌人从北边进攻! | Enemies are approaching from the north side! |
+| e | 球迷 | qiúmí | fan |  | 体育场里有很多兴奋的球迷。 | There were a lot of excited fans in the stadium. |
+| e | 体育场 | tǐyùchǎng | stadium |  | 体育场里有很多兴奋的球迷。 | There were a lot of excited fans in the stadium. |
+| e | 书店 | shūdiàn | bookstore |  | 明天下午我在我爸爸的书店。 | I'll be at my dad's bookstore tomorrow afternoon. |
+| e | 漫游 | mànyóu | to travel around |  |  |  |
+| e | 解放 | jiěfàng | to liberate |  |  |  |
+| e | 括号 | kuòhào | parentheses |  | 你应该把这句话放进括号。 | You should put this phrase in parentheses. |
+| e | 趣味 | qùwèi | fun |  |  |  |
+| e | 宽厚 | kuānhòu | kind and generous |  |  |  |
+| e | 起源 | qǐyuán | origin |  | 奥林匹克的起源是什么？ | What are the origins of the Olympics? |
+| e | 口语 | kǒuyǔ | colloquial speech |  | 口语比书面语更贴近生活。 | Spoken language is closer to life than written language. |
+| e | 抢夺 | qiǎngduó | to snatch, fight over |  |  |  |
+| e | 庄稼 | zhuāngjia | farm crop |  |  |  |
 
 ## Japanese
 
 | | Word | Reading | Meaning | Extra | Example | Translation |
 |-|-|-|-|-|-|-|
-| C | オレンジ | orenji | orange |  | オレンジを食べますか。 (orenji o tabemasu ka) | Do you eat oranges? |
-| C | 閉める | shimeru | to close |  | ドアを閉めるね。 (doa o shimeru ne) | I'll close the door. |
-| C | 空港 | kūkō | airport |  | 空港まで行く。 (kūkō made iku) | I'm going as far as the airport. |
-| C | テレビ | terebi | television |  | テレビ見てるの？ (terebi miteru no) | Are you watching TV? |
-| C | 悪い | warui | bad |  | 悪いですか？ (warui desu ka) | Is it bad? |
-| C | 市場 | ichiba | market |  |  |  |
-| C | 手紙 | tegami | letter |  | 君あての手紙だよ。 (kimi ate no tegami da yo) | Here is a letter for you. |
-| C | 大切 | taisetsu | important |  | お金は大切だよ。 (okane wa taisetsu da yo) | Money is important. |
-| C | 警察 | keisatsu | police |  | 警察に行ってきた。 (keisatsu ni ittekita) | I went to the police. |
-| C | 魚 | sakana | fish |  | トムは魚好きかな？ (tomu wa sakana suki ka na) | Does Tom like fish? |
-| C | トイレ | toire | toilet |  | お前はトイレだ！ (omae wa toire da) | You are a toilet! |
-| C | 短い | mijikai | short |  | トムは気が短い。 (tomu wa ki ga mijikai) | Tom has a short temper. |
-| C | 病気 | byōki | sick |  | 病気です。 (byōki desu) | I'm sick. |
-| C | 落ちる | ochiru | to fall |  | 秋には、木から葉が落ちる。 (aki ni wa ki kara ha ga ochiru) | In autumn, leaves fall from trees. |
-| C | 虫 | mushi | insect |  | 虫って、食べたことある？ (mushi tte tabeta koto aru) | Have you ever eaten insects? |
-| C | シャツ | shatsu | shirt |  | そのシャツは私には大きい。 (sono shatsu wa watashi ni wa ōkii) | The shirt is large for me. |
-| C | ビール | bīru | beer |  | ビールはほどほどに！ (bīru wa hodo hodo ni) | Go easy on the beer! |
+| C | 自由 | jiyū | free |  | 自由が欲しかった。 (jiyū ga hoshikatta) | I wanted my freedom. |
+| C | 言う | iu | to say |  | 言うほどキレてないじゃん。 (iu hodo kire tenaijan) | You are not as angry as you say, are you? |
+| C | 右 | migi | right |  | アメリカでは、車は右を走ります。 (amerika de wa kuruma wa migi o hashirimasu) | In America, cars drive on the right side of the road. |
+| C | ベッド | beddo | bed |  | ベッドの上だよ。 (beddo no ue da yo) | It's on the bed. |
+| C | 今 | ima | now |  | 東京は今何時ですか。 (tōkyō wa ima nan ji desu ka) | What time is it in Tokyo? |
+| C | 雲 | kumo | cloud |  | 太陽が雲の中へ入った。 (taiyō ga kumo no naka e haitta) | The sun went behind the clouds. |
+| C | 帰る | kaeru | to return |  | 何時ごろ帰るの？ (nan ji goro kaeru no) | When are you going home? |
+| C | です | desu | to be |  |  |  |
+| C | 半分 | hanbun | half |  | 家に帰ったときは、半分寝ていました。 (ie ni kaetta toki wa hanbun neteimashita) | I was half asleep when I went home. |
+| C | 電車 | densha | train |  | 電車で行こう。 (densha de ikou) | Let's go by train. |
+| C | 話す | hanasu | to speak |  | アイヌ語を話すの？ (ainu go o hanasu no) | Do you speak Ainu? |
 | C | 砂漠 | sabaku | desert |  | これはその砂漠で見つけられた動物だ。 (kore wa sono sabaku de mitsukerareta dōbutsu da) | This is an animal found in that desert. |
-| C | 休む | yasumu | to rest |  | 彼は学校をよく休む。 (kare wa gakkō o yoku yasumu) | He is often absent from school. |
-| C | 強い | tsuyoi | strong |  | アメリカは強い。 (amerika wa tsuyoi) | America is strong. |
-| e | さあ | sā | now, come |  | さあ、トニー。 (sā tonī) | Come on, Tony. |
-| e | 缶詰 | kanzume | canning |  | 缶詰の食料は彼女のお気に召さない。 (kanzume no shokuryō wa kanojo no oki ni mesanai) | Canned food doesn't interest her. |
-| e | 机 | tsukue | desk |  | その本なら、俺の机の上だよ。 (sono hon nara ore no tsukue no ue da yo) | That book is on my desk. |
-| e | 芝生 | shibafu | grass |  | 芝生の上を歩くな。 (shibafu no ue o aruku na) | Don't walk on the grass. |
-| e | 昼寝 | hirune | nap |  | お昼寝中よ。 (o hirune chū yo) | She's taking a nap. |
-| e | 勢い | ikioi | force |  | 水道の水が勢いよく出ている。 (suidō no mizu ga ikioi yoku deteiru) | The water is running with great force. |
-| e | 報告 | hōkoku | report |  | 彼は見たことを彼らに報告した。 (kare wa mita koto o karera ni hōkoku shita) | He reported to them what he had seen. |
-| e | ゆでる | yuderu | to boil |  |  |  |
-| e | まぶしい | mabushii | dazzling |  | 太陽がまぶしい。 (taiyō ga mabushii) | The sun is dazzling. |
-| e | 我々 | wareware | we |  | 我々は京都まで行った。 (wareware wa kyōto made itta) | We went as far as Kyoto. |
-| e | 鎖 | kusari | chain |  | その犬は鎖でつないでおくべきだ。 (sono inu wa kusari de tsunaideokubekida) | The dog should be on a chain. |
-| e | キャンパス | kyanpasu | campus |  | キャンパスを案内してもらえますか。 (kyanpasu o annai shitemoraemasu ka) | Could you show me the campus? |
-| e | 大気 | taiki | air |  | 月に大気はない。 (tsuki ni taiki wa nai) | There's no air on the moon. |
-| e | 胃 | i | stomach |  | トムって、胃が弱いのよ。 (tomu tte i ga yowai no yo) | Tom has a weak stomach. |
-| e | ラジオ | rajio | radio |  | これはラジオですか。 (kore wa rajio desu ka) | Is this a radio? |
-| e | 突然 | totsuzen | suddenly, sudden |  | お母さんが突然歌い始めた。 (okāsan ga totsuzen utaihajimeta) | Suddenly, my mother started singing. |
-| e | 流れ | nagare | flow, stream |  | 円山川は城崎を流れている。 (maruyamagawa wa kinosaki o nagare te iru) | The Maruyama river flows through Kinosaki. |
-| e | 短編 | tanpen | short |  | トムは短編を読んでいる。 (tomu wa tanpen o yondeiru) | Tom is reading a short story. |
-| e | にっこり | nikkori | smile |  | 彼が彼女に話すとにっこりした。 (kare ga kanojo ni hanasu to nikkori shita) | He told her and she smiled. |
-| e | 部品 | buhin | parts |  | 車の部品は、高い。 (kuruma no buhin wa takai) | Car parts are expensive. |
-| e | そこ | soko | there |  | そこは東京です。 (soko wa tōkyō desu) | There is Tokyo. |
-| e | 刺さる | sasaru | to be stuck |  |  |  |
-| e | 最終 | saishū | final, last |  | これが最終電車です。 (kore ga saishū densha desu) | This is the last train. |
-| e | 感じ | kanji | feeling |  | あなたはこれを感じられますか？ (anata wa kore o kanji raremasu ka) | Can you feel this? |
-| e | おととい | ototoi | day before yesterday |  | おととい彼に会ったんだ。 (ototoi kare ni atta n da) | I met him the day before yesterday. |
-| e | 掃く | haku | to sweep, clean |  |  |  |
-| e | 外す | hazusu | to take off, remove |  | トムは値札を外すのを忘れていた。 (tomu wa nefuda o hazusu no o wasureteita) | Tom forgot to remove the price tag. |
-| e | プログラム | puroguramu | program |  | とにかくそのプログラムは成功だった。 (tonikaku sono puroguramu wa seikō da ta) | At any rate, the program was a success. |
-| e | カバー | kabā | cover |  | 文庫本にカバーをかけた方がいいです。 (bunkobon ni kabā o kaketa hō ga iidesu) | It's best to put covers on paperbacks. |
-| e | 心得る | kokoroeru | to know |  |  |  |
-| e | 欠ける | kakeru | to be lacking |  | メアリーは配慮に欠ける。 (mearī wa hairyo ni kakeru) | Mary is lacking in delicacy. |
-| e | 大学院 | daigakuin | graduate school |  | 彼は大学院で勉強を続けた。 (kare wa daigakuin de benkyō o tsuzuketa) | He continued his studies at graduate school. |
-| e | 給料 | kyūryō | salary, pay |  | 彼の給料はいい。 (kare no kyūryō wa ii) | He is well paid. |
-| e | 上げる | ageru | to raise |  | これが欲しいなら上げるよ。 (kore ga hoshiinara ageru yo) | I'll give you this if you want it. |
-| e | 明ける | akeru | to dawn, end |  |  |  |
+| C | シャツ | shatsu | shirt |  | そのシャツは私には大きい。 (sono shatsu wa watashi ni wa ōkii) | The shirt is large for me. |
+| C | 何か | nanika | something |  |  |  |
+| C | ご飯 | gohan | rice |  | ご飯はあるの？ (gohan wa aru no) | Do you have rice? |
+| C | 都市 | toshi | city |  | ソウルは韓国の都市だ。 (sōru wa kankoku no toshi da) | Seoul is a city in South Korea. |
+| C | 助け | tasuke | help |  | 助けて！ (tasuke te) | Help me! |
+| C | 汚い | kitanai | dirty |  | 汚いかな？ (kitanai ka na) | Is it dirty? |
+| C | 愛 | ai | love |  | これが愛なのか？ (kore ga ai na no ka) | Is this love? |
+| C | 駱駝 | rakuda | camel |  |  |  |
+| e | 予備 | yobi | spare |  | ところで、予備の電池はあるの？ (tokorode yobi no denchi wa aru no) | By the way, do you have any spare batteries? |
+| e | 準備 | junbi | preparation |  | すぐに準備しなさい。 (sugu ni junbi shinasai) | Get it ready at once. |
+| e | 昼食 | chūshoku | lunch |  | 昼食を食べよう。 (chūshoku o tabeyou) | Let's eat lunch. |
+| e | 冷房 | reibō | air conditioning |  | 冷房のある部屋が欲しいです。 (reibō no aru heya ga hoshiidesu) | I'd like an air-conditioned room. |
+| e | 形容詞 | keiyōshi | adjective |  |  |  |
+| e | 黒 | kuro | black |  | 黒だったよ。 (kuro da ta yo) | It was black. |
+| e | 実行 | jikkō | practice |  | 彼は実行力のある人です。 (kare wa jikkō ryoku no aru hito desu) | He is a man of action. |
+| e | キャプテン | kyaputen | captain |  | 私がキャプテンです。 (watashi ga kyaputen desu) | I'm the captain. |
+| e | 記入 | kinyū | filling out |  | 彼らは空所に記入しました。 (karera wa sora sho ni kinyū shimashita) | They filled in the blanks. |
+| e | 学部 | gakubu | faculty |  | トムは学部卒だ。 (tomu wa gakubu sotsu da) | Tom is a college graduate. |
+| e | 酸性 | sansei | acidic |  | 海は酸性になっていっている。 (umi wa sansei ni natteitteiru) | The ocean is becoming more acidic. |
+| e | 去る | saru | to leave |  | 去る時はドアを閉めてください。 (saru toki wa doa o shimetekudasai) | Close the door when you leave. |
+| e | 捕まえる | tsukamaeru | to catch |  | 虫を捕まえる。 (mushi o tsukamaeru) | I capture insects. |
+| e | 剃る | soru | to shave |  | ひげ剃るの忘れてた。 (hi ge soru no wasureteta) | I forgot to shave. |
+| e | 吹雪 | fubuki | blizzard |  | 外の吹雪を見ると、寒気がする。 (soto no fubuki o miru to samuke ga suru) | I feel a chill seeing the blizzard outside. |
+| e | 毛布 | mōfu | blanket |  | はい、毛布。 (hai mōfu) | Here is a blanket. |
+| e | 好む | konomu | to prefer, like |  | 彼の妻も彼もそれを好む。 (kare no tsuma mo kare mo sore o konomu) | Both his wife and he like it. |
+| e | 元気 | genki | well |  | 元気だねぇ......。 (genki da nē ......。) | You seem well... |
+| e | 議長 | gichō | chairman |  | ジョーダンさんは議長だ。 (jōdan san wa gichō da) | Mr Jordan is chairperson. |
+| e | 城 | shiro | castle |  | イギリス人の家はその城である。 (igirisu jin no ie wa sono shiro de aru) | An Englishman's home is his castle. |
+| e | スライド | suraido | slide |  | 彼はそのスライドを顕微鏡で見た。 (kare wa sono suraido o kenbikyō de mita) | He looked at the slide under the microscope. |
+| e | 体育 | taiiku | PE, athletics |  | トムは体育の先生だ。 (tomu wa taiiku no sensei da) | Tom is a PE teacher. |
+| e | 浮かべる | ukaberu | to look |  |  |  |
+| e | 下車 | gesha | getting off |  | 次の駅で下車します。 (tsugi no eki de gesha shimasu) | I get off at the next station. |
+| e | 共同 | kyōdō | community, sharing |  | その町は産業共同体である。 (sono machi wa sangyō kyōdō tai de aru) | The town is an industrial community. |
+| e | 本棚 | hondana | bookshelf |  | 本棚の本は全部読んだよ。 (hondana no hon wa zenbu yonda yo) | All of the books on the bookshelf have been read. |
+| e | 菓子 | kashi | candy |  | 菓子類は歯に悪いとよく言われる。 (kashi rui wa ha ni warui to yoku iwareru) | It is often said that sweets are bad for your teeth. |
+| e | 予定 | yotei | plans |  | 予定通りですよ。 (yotei dōri desu yo) | We're on a schedule. |
+| e | 問い | toi | question |  | 以下の問いに英語で答えよ。 (ika no toi ni eigo de kotae yo) | Answer the following questions in English. |
+| e | 心理 | shinri | psychology |  | 私は彼の心理が分からない。 (watashi wa kare no shinri ga wakaranai) | I can't understand his psychology. |
+| e | 東 | higashi | east |  | 名古屋は京都の東の方にある。 (nagoya wa kyōto no higashi no hō ni aru) | Nagoya is to the east of Kyoto. |
+| e | 乗せる | noseru | to give a ride |  | 彼の母親が彼を車に乗せるために来た。 (kare no hahaoya ga kare o kuruma ni noseru tame ni kita) | His mother came to pick him up. |
+| e | 感情 | kanjō | feelings, emotion |  | 誰にだって、感情ってものがある。 (dare ni datte kanjō tte mono ga aru) | We all have feelings. |
+| e | 昼 | hiru | lunch, noon |  | 昼からです。 (hiru kara desu) | I'm starting at noon. |
+| e | 券 | ken | ticket |  | 君はこの券で無料で食事ができる。 (kimi wa kono ken de muryō de shokuji ga dekiru) | This ticket entitles you to a free meal. |
 
 ## Arabic
 
 | | Word | Reading | Meaning | Extra | Example | Translation |
 |-|-|-|-|-|-|-|
+| C | لَيْمُون | laymūn | lemon |  | الليمون حامض. | Lemons are sour. |
+| C | قَلَم | qalam | pen | plural أَقْلَام aqlām | لدي قلم. | I have a pen. |
+| C | شَيْء | shayʾ | thing | plural أَشْيَاء ashyāʾ, root ش ي ء | كانت يومي غاضبة بعض الشيء. | Yumiko was a little angry. |
+| C | أَحَبَّ | aḥabba | to love | root ح ب ب | أحب ماري. | I like Mary. |
 | C | بَكَى | bakā | to cry |  |  |  |
-| C | جُنْدِيّ | jundiyy | soldier | plural جُنُود junūd | رفض الجندي أن يطلق بندقيته على العدو. | The soldier refused to fire his rifle at the enemy. |
-| C | لِأَنَّ | liʾanna | because |  | هي لَمْ تذهبْ لأن صديقها لم يذهبْ | She didn't go because her boyfriend didn't. |
+| C | لِسَان | lisān | tongue | plural أَلْسِنَة alsina |  |  |
+| C | مَحَطَّة | maḥaṭṭa | station | plural مَحَطَّات maḥaṭṭāt, root ح ط ط | ذهب إلى المحطة. | He went to the station. |
+| C | نَحْنُ | naḥnu | we |  | هل نحن بأمان هنا؟ | Are we safe here? |
 | C | طَبَخَ | ṭabakha | to cook | root ط ب خ | طبخ زيري السمك. | Ziri cooked the fish. |
-| C | ثِيَاب | thiyāb | clothes |  | تبدوا أنيقا بهذه الثياب. | You look good in those clothes. |
-| C | حَزِين | ḥazīn | sad |  | زيري حزين. | Ziri is sad. |
-| C | حَرْب | ḥarb | war | plural حُرُوب ḥurūb | الحرب سيئة. | War is bad. |
-| C | شَعْر | shaʿr | hair | plural أَشْعَار ashʿār |  |  |
-| C | مَسْجِد | masjid | mosque | plural مَسَاجِد masājid | ذهب سامي إلى المسجد. | Sami went to the mosque. |
-| C | صَحْرَاء | ṣaḥrāʾ | desert |  | وصل زيري إلى الصحراء. | Ziri reached the desert. |
-| C | فِكْرَة | fikra | idea | plural فِكَر fikar | فكرة جيدة! | Good idea! |
-| C | بَحَثَ | baḥatha | to look for |  | من بحث وجد. | Who searches, finds. |
-| C | عَصِير | ʿaṣīr | juice | plural عَصَائِر ʿaṣāʾir, root ع ص ر | هل تريد عصير فاكهة؟ | Do you want fruit juice? |
-| C | طَعَام | ṭaʿām | food | plural أَطْعِمَة aṭʿima | احتاج توم الطعام . | Tom needed food. |
-| C | ضَعِيف | ḍaʿīf | weak |  | زيري ضعيف. | Ziri is weak. |
-| C | بَنْك | bank | bank | plural بُنُوك bunūk | دخلت ليلى إلى البنك. | Layla entered the bank. |
-| C | مَطْبَخ | maṭbakh | kitchen | plural مَطَابِخ maṭābikh, root ط ب خ | مطبخ زيري صغير. | Ziri's kitchen is small. |
-| C | سَبْعَة | sabʿa | seven |  | هناك سبعة أيام في الأسبوع. | There are seven days in a week. |
-| C | تَذْكِرَة | tadhkira | ticket | plural تَذْكِرَات tadhkirāt | اشترى سامي تذكرة حافلة. | Sami bought a bus ticket. |
-| C | جَار | jār | neighbour | plural جِيرَان jīrān, root ج و ر | أنا لدي جار غريب. | I have a weird neighbor. |
-| e | اِنْخَفَضَ | inkhafaḍa | to decrease |  | انخفض الإنتاج الفلاحي في الجزائر. | Agricultural production decreased in Algeria. |
-| e | حِصَّة | ḥiṣṣa | class | plural حِصَص ḥiṣaṣ | كانت عند سامي حصّة رياضة. | Sami had gym class. |
-| e | مَوْقِع | mawqiʿ | website | plural مَوَاقِع mawāqiʿ | هل الموقع جيد؟ | Is the website good? |
-| e | خَانَ | khāna | to cheat | root خ و ن | خان توم ماري. | Tom cheated Mary. |
-| e | مَشْرُوب | mashrūb | drink | plural مَشْرُوبَات mashrūbāt | أخذ زيري ذلك المشروب. | Ziri took the drink. |
-| e | مُنَاسِب | munāsib | suitable |  | لا أستطيع أن أفكر في مثال مناسب. | I can't think of a suitable example. |
-| e | شُعُور | shuʿūr | feeling |  | هذا الشعور سهل. | This feeling is easy. |
-| e | لَاعِب | lāʿib | player | plural لَاعِبُون lāʿibūn | بدون أي شك, أنت اللاعب الأفضل في الفريق. | Without a doubt, you're the best player on the team. |
-| e | أَدَب | adab | literature | plural آدَاب ādāb | إنه بارع في الأدب! | He is proficient in literature. |
-| e | إِجَابَة | ijāba | answer | plural إِجَابَات ijābāt | هذه هي الإجابة الصحيحة. | This is the right answer. |
-| e | تَكَرَّرَ | takarrara | to be repeated | root ك ر ر | كل شيء تكرر. | Everything repeated. |
-| e | لَبِسَ | labisa | to wear |  | لبس الرجل قناع نمر. | The man wore a mask of a tiger. |
-| e | عُمُر | ʿumur | age | plural أَعْمَار aʿmār, root ع م ر | هو و أنا في نفس العمر | He and I are the same age. |
-| e | صَابُون | ṣābūn | soap |  | أخذ سامي كلّ الصّابون معه. | Sami took all the soap with him. |
-| e | كَاتِب | kātib | writer | plural كَاتِبُون kātibūn | سامي كاتب. | Sami is an author. |
-| e | عَكْس | ʿaks | contrary |  | على العكس! | On the contrary. |
-| e | اِسْتَسْلَمَ | istaslama | to give up |  | استسلم زيري. | Ziri gave up. |
-| e | خَلِيَّة | khaliyya | hive | plural خَلَايَا khalāyā | كاد زيري أن يسقط الخلية. | Ziri almost dropped the hive. |
-| e | يَتِيم | yatīm | orphan | root ي ت م | سامي يتيم. | Sami is an orphan. |
-| e | اِلْتَحَقَ | iltaḥaqa | to join |  | لقد التحق بنا. | He joined us. |
-| e | صِرَاع | ṣirāʿ | conflict | plural صِرَاعَات ṣirāʿāt | الصراع يزداد في المغرب. | Conflict is growing in Morocco. |
-| e | أَصَمّ | aṣamm | deaf | root ص م م | توم أصم و أبكم. | Tom is deaf and mute. |
-| e | تَدَهْوَرَ | tadahwara | to deteriorate |  | تدهور وضع زيري. | Ziri's situation has deteriorated. |
-| e | سَخِيف | sakhīf | ridiculous, stupid |  | لا يمكنني نسيان ذلك الفيلم السّخيف. | I can't forget about that stupid movie. |
-| e | تَصَرَّفَ | taṣarrafa | to act | root ص ر ف | تصرّف زيري بمسؤوليّة. | Ziri behaved responsibly. |
-| e | صِنَاعَة | ṣināʿa | industry | plural صِنَاعَات ṣināʿāt | إنه يعمل في مجال صناعة السيارات. | He works in the car industry. |
-| e | أَعْلَنَ | aʿlana | to declare | root ع ل ن | أعلن توم عن تقاعده. | Tom announced he was retiring. |
-| e | قِطْعَة | qiṭʿa | piece | plural قِطَع qiṭaʿ, root ق ط ع | يجب أن يكون لديك قطعة فطيرة. | You have to have a piece of pie. |
-| e | ثَالِث | thālith | third |  | لا تزال الجزائر دولة من العالم الثالث. | Algeria is still a Third World country. |
-| e | نَجْدَة | najda | help | plural نَجَدَات najadāt | النجدة! ساعدني! | Help me. |
-| e | اِسْتَمْتَعَ | istamtaʿa | to enjoy |  | لا استمتع بفعل هذا | I don't really enjoy doing this. |
-| e | فِنْجَان | finjān | cup | plural فَنَاجِين fanājīn | هناك فنجان واحد على الطاولة. | There's one cup on the table. |
-| e | جَانِب | jānib | side | plural جَوَانِب jawānib, root ج ن ب | لكن للقصّة جانب آخر. | But there is another side to the story. |
-| e | ثَوْب | thawb | dress | plural ثِيَاب thiyāb | من أين إشتريتِ هذا الثوب؟ | Where did you buy that dress? |
-| e | فَطَرَ | faṭara | to have breakfast | root ف ط ر |  |  |
+| C | جَزِيرَة | jazīra | island | plural جَزَائِر jazāʾir, root ج ز ر | غادر زيري الجزيرة. | Ziri left the island. |
+| C | سَاق | sāq | leg | plural سُوق sūq, root س و ق |  |  |
+| C | ذٰلِكَ | dhālika | that |  | ذلك الكتاب صغير | That book is small. |
+| C | وَجْه | wajh | face | plural وُجُوه wujūh | لقد بدأت بنسيان وجه جدّتي. | I am already forgetting my grandmother's face. |
+| C | سَيِّئ | sayyiʾ | bad |  | توم لديه الم رأس سيئ. | Tom had a bad headache. |
+| C | كُرْسِيّ | kursiyy | chair | root ك ر س | هل القطة فوق الكرسي أم تحته؟ | Is the cat on the chair or under the chair? |
+| C | مَسَاء | masāʾ | evening | plural أَمْسِيَة amsiya, root م س ي | اتصل بها هذا المساء. | Call her this evening. |
+| C | أَلْف | alf | thousand |  | لديه، تقريبا، خمسين ألف ين. | He has, say, fifty thousand yen. |
+| C | حُبّ | ḥubb | love |  | الحبّ هو الحبّ. | Love is love. |
+| C | دِمَاغ | dimāgh | brain | plural أَدْمِغَة admigha | .‏على عكس الدماغ ، تنبهك المعدة عندما تكون فارغة | Unlike the brain, the stomach alerts you when it is empty. |
+| C | جُنْدِيّ | jundiyy | soldier | plural جُنُود junūd | رفض الجندي أن يطلق بندقيته على العدو. | The soldier refused to fire his rifle at the enemy. |
+| e | مُدَرِّس | mudarris | teacher | plural مُدَرِّسُون mudarrisūn, root د ر س | زيري مدرس. | Ziri is a teacher. |
+| e | طَبَقَة | ṭabaqa | class | plural طَبَقَات ṭabaqāt | سامي من طبقة أدنى. | Sami comes from a lower class. |
+| e | ذُبَاب | dhubāb | flies | plural أَذِبَّة adhibba, root ذ ب ب | الذباب يطير. | Flies fly. |
+| e | نَشَرَ | nashara | to publish, spread | root ن ش ر | نشر العديد من الأوراق حول هذا الموضوع. | He has published many papers on the subject. |
+| e | بِطْرِيق | biṭrīq | penguin | plural بَطَارِيق baṭārīq | هذا البطريق الصغير جميل جداً! | This baby penguin is too cute! |
+| e | خَيْل | khayl | horses | plural خُيُول khuyūl | بريطانيا العظمى بلد النبلاء و ركوب الخيل. | Great Britain is a land of gentlemen and horse riding. |
+| e | لَحِقَ | laḥiqa | to catch up |  | لقد لحق بنا. | He joined us. |
+| e | مَتْحَف | matḥaf | museum | plural مَتَاحِف matāḥif, root ت ح ف | ذهبنا إلى المتحف. | We went to the museum. |
+| e | حَاسِب | ḥāsib | computer | plural حَاسِبُون ḥāsibūn, root ح س ب | هل لديك حاسب آلي؟ | Do you own a computer? |
+| e | حَمْل | ḥaml | pregnancy | plural حِمَال ḥimāl | هذا اختبار حمل و هو إيجابي. | It's a pregnancy test and it's positive. |
+| e | سِعْر | siʿr | price | plural أَسْعَار asʿār, root س ع ر | انهار سعر اللحم. | The price of meat dropped. |
+| e | بِنَاء | bināʾ | construction, building | plural أَبْنِيَة abniya | هذا البناء أزرق. | This building is blue. |
+| e | إِشَارَة | ishāra | signal, sign | plural إِشَارَات ishārāt | تعلّم سامي لغة الإشارة. | Sami learned sign language. |
+| e | تَوَجَّهَ | tawajjaha | to go |  | توجّه سامي إلى اليسار. | Sami went left. |
+| e | شُكْرِيّ | shukriyy | of thanks |  |  |  |
+| e | طُفُولَة | ṭufūla | childhood |  | هو صديق الطفولة. | He is a childhood friend. |
+| e | قَلِق | qaliq | worried |  | أنت قلق. | You're worried. |
+| e | يَانَصِيب | yānaṣīb | lottery |  | أراد سامي أن يفوز اليانصيب. | Sami wanted to win the lottery. |
+| e | تَسَتَّرَ | tasattara | to be covered | root س ت ر | لا تحاول التّستّر. | Don't try to cover up. |
+| e | تَعَاوَنَ | taʿāwana | to cooperate | root ع و ن | تعاون مع الشرطة. | He cooperated with the police. |
+| e | فَوْضَوِيّ | fawḍawiyy | messy | root ف و ض | توم، الّذي يُشاركني الغرفة فوضوي. | Tom, with whom I am sharing a room, is messy. |
+| e | خُرُوج | khurūj | going out |  | يمكنك الخروج. | You are free to go out. |
+| e | اِسْتَجَابَ | istajāba | to respond |  |  |  |
+| e | قَبِيلَة | qabīla | tribe | plural قَبَائِل qabāʾil | قامت قبيلة يانّي بالتّخلّي عنه. | Yanni was abandoned by his tribe. |
+| e | مَلِيء | malīʾ | full | root م ل ء | الكوب مليء بالحليب. | The glass is full of milk. |
+| e | سِلْك | silk | wire | plural اَسْلَاك aslāk | قطع سامي السلك الخطأ. | Tom cut the wrong wire. |
+| e | تَوَقَّعَ | tawaqqaʿa | to expect | root و ق ع | توقّع زيري هذا. | Ziri expected this. |
+| e | هِلَال | hilāl | crescent | plural أَهِلَّة ahilla | الهلال و النجمه هما رمز الاسلام. | The star and crescent are the symbol of Islam. |
+| e | فَسَّرَ | fassara | to explain | root ف س ر | فسّر سامي ذلك. | Sami explained it. |
+| e | عَدَالَة | ʿadāla | justice |  | سامي هو صوت العدالة في هذا البلد. | Sami is the voice of justice in this land. |
+| e | تَلَعَّبَ | talaʿʿaba | to play | root ل ع ب | لا تلعب هنا. | Don't play here. |
+| e | مَعْلُومَات | maʿlūmāt | information |  | قدّم سامي معلومات للشّرطة. | Sami offered police information. |
+| e | قَصَفَ | qaṣafa | to bomb |  | لقد تم قصف المنطقة المحيطة هنا. | The area around here was bombed. |
+| e | حَصَلَ | ḥaṣala | to get, happen |  | ماذا حصل؟ | What's happening? |
+| e | سُكُوت | sukūt | silence |  | السكوت يدل عن الرضا. | Silence gives consent. |
 
 ## Geography
 
 | Country | Capital | Other cities | Land borders | People |
 |-|-|-|-|-|
-| Indonesia | Jakarta | Surabaya, Bandung, Bekasi, Medan | Malaysia, Timor-Leste, Papua New Guinea | 270,625,568 |
-| Kuwait | Kuwait City | Al Jahra, Hawalli, Al Ahmadi | Iraq, Saudi Arabia | 4,207,083 |
-| Uruguay | Montevideo | Rivera, Punta del Este, Salto, Paysandú | Argentina, Brazil | 3,461,734 |
-| Brunei | Bandar Seri Begawan |  | Malaysia | 433,285 |
-| Taiwan | Taipei | New Taipei, Kaohsiung, Taichung, Tainan | none | 23,568,378 |
-| Afghanistan | Kabul | Kandahar, Jalalabad, Herat, Mazar-i-Sharif | China, Uzbekistan, Tajikistan, Iran, Pakistan, Turkmenistan | 38,041,754 |
-| Portugal | Lisbon | Porto, Braga, Funchal, Setúbal | Spain | 10,269,417 |
-| Micronesia | Palikir |  | none | 113,815 |
-| Venezuela | Caracas | Maracaibo, Valencia, Barquisimeto, Maracay | Guyana, Brazil, Colombia | 28,515,829 |
-| Cameroon | Yaoundé | Douala, Bamenda, Garoua, Maroua | Congo, Central African Republic, Nigeria, Chad, Gabon, Equatorial Guinea | 25,876,380 |
-| Slovenia | Ljubljana | Maribor | Hungary, Austria, Italy, Croatia | 2,087,946 |
-| Russia | Moscow | St. Petersburg, Novosibirsk, Yekaterinburg, Nizhny Novgorod | China, North Korea, Ukraine, Belarus, Kazakhstan, Lithuania, Mongolia, Estonia, Latvia, Norway, Finland, Georgia, Azerbaijan, Poland | 144,373,535 |
-| Benin | Porto-Novo, Cotonou | Djougou, Parakou, Kandi, Lokossa | Nigeria, Niger, Burkina Faso, Togo | 11,801,151 |
-| Panama | Panama City | Colón, David, Balboa, Santiago | Costa Rica, Colombia | 4,246,439 |
-| Croatia | Zagreb | Split, Rijeka, Slavonski Brod, Osijek | Hungary, Serbia, Slovenia, Montenegro, Bosnia and Herzegovina | 4,067,500 |
-| Ecuador | Quito | Guayaquil, Cuenca, Ambato, Portoviejo | Peru, Colombia | 17,373,662 |
-| Djibouti | Djibouti | Ali Sabih, Tadjoura, Obock, Dikhil | Ethiopia, Somalia, Eritrea | 973,560 |
-| Chad | N'Djamena | Bongor, Sarh, Abéché, Moundou | Libya, Central African Republic, Sudan, Nigeria, Cameroon, Niger | 15,946,876 |
-| Algeria | Algiers | Oran, Constantine, Blida, Annaba | Morocco, Libya, Tunisia, Mali, Niger, Mauritania | 43,053,054 |
-| Monaco | Monaco (not asked) |  | France | 38,964 |
-| Burkina Faso | Ouagadougou | Bobo Dioulasso, Koudougou, Ouahigouya, Banfora | Côte d'Ivoire, Mali, Benin, Niger, Togo, Ghana | 20,321,378 |
+| Jordan | Amman | Az Zarqa, Irbid, As Salt, Al Aqabah | Israel, Palestine, Syria, Iraq, Saudi Arabia | 10,101,694 |
+| Saudi Arabia | Riyadh | Jeddah, Dammam, Makkah, Medina | Oman, United Arab Emirates, Iraq, Qatar, Kuwait, Jordan, Yemen | 34,268,528 |
 | Kyrgyzstan | Bishkek | Osh, Jalal Abad, Tokmak, Kara Balta | China, Uzbekistan, Kazakhstan, Tajikistan | 6,456,900 |
-| Saint Vincent and the Grenadines | Kingstown |  | none | 110,589 |
-| India | New Delhi | Mumbai, Delhi, Kolkata, Chennai | China, Bhutan, Pakistan, Myanmar, Bangladesh, Nepal | 1,366,417,754 |
-| Paraguay | Asunción | San Lorenzo, Encarnación, Ciudad del Este, Pedro Juan Caballero | Bolivia, Argentina, Brazil | 7,044,636 |
-| Ireland | Dublin | Cork, Limerick, Galway, Waterford | United Kingdom | 4,941,444 |
-| Tunisia | Tunis | Sfax, Sousse, Gabès, Zarzis | Libya, Algeria | 11,694,719 |
-| Spain | Madrid | Barcelona, Seville, Bilbao, Valencia | France, Andorra, Portugal | 47,076,781 |
-| Saint Lucia | Castries |  | none | 182,790 |
-| Kiribati | South Tarawa |  | none | 117,606 |
-| Grenada | St. George's |  | none | 112,003 |
-| Guyana | Georgetown | New Amsterdam, Linden, Corriverton, Bartica | Suriname, Brazil, Venezuela | 782,766 |
-| Iraq | Baghdad | Mosul, Duhok, Irbil, Basra | Syria, Türkiye, Iran, Saudi Arabia, Kuwait, Jordan | 39,309,783 |
-| Azerbaijan | Baku | Ganca, Sumqayt, Naxcivan, Şirvan | Russia, Georgia, Türkiye, Armenia, Iran | 10,023,318 |
-| Morocco | Rabat | Casablanca, Fez, Marrakesh, Agadir | Algeria | 36,471,769 |
-| Palau | Ngerulmud | Koror | none | 18,008 |
-| Cyprus | Nicosia | Lemosos, Larnaka, Paphos | none | 1,198,575 |
-| Madagascar | Antananarivo | Antsirabe, Toamasina, Fianarantsoa, Mahajanga | none | 26,969,307 |
-| Solomon Islands | Honiara | Gizo, Lata | none | 669,823 |
-| Moldova | Chișinău | Tiraspol, Bălți, Cahul, Dubăsari | Ukraine, Romania | 2,657,637 |
-| Honduras | Tegucigalpa | San Pedro Sula, La Ceiba, Choluteca, Comayagua | Nicaragua, El Salvador, Guatemala | 9,746,117 |
-| Nauru | Yaren District (not asked) |  | none | 12,581 |
-| Iran | Tehran | Mashhad, Isfahan, Karaj, Tabriz | Azerbaijan, Türkiye, Armenia, Iraq, Pakistan, Afghanistan, Turkmenistan | 82,913,906 |
-| Italy | Rome | Milan, Naples, Turin, Florence | France, Austria, Switzerland, Slovenia, San Marino, Vatican City | 60,297,396 |
+| Gambia | Banjul | Brikama, Mansa Konko, Basse Santa Su, Bansang | Senegal | 2,347,706 |
+| Uganda | Kampala | Mbale, Jinja, Arua, Entebbe | South Sudan, Kenya, Tanzania, DR Congo, Rwanda | 44,269,594 |
+| Sudan | Khartoum | Omdurman, Port Sudan, Kassala, Al-Ubayyid | Ethiopia, South Sudan, Libya, Central African Republic, Eritrea, Chad, Egypt | 42,813,238 |
+| Brazil | Brasília | São Paulo, Rio de Janeiro, Belo Horizonte, Porto Alegre | Bolivia, Peru, Argentina, Suriname, Guyana, Uruguay, Colombia, Paraguay, Venezuela | 211,049,527 |
+| Belize | Belmopan | Belize City, Orange Walk, El Cayo, Dangriga | Guatemala, Mexico | 390,353 |
+| Syria | Damascus | Aleppo, Homs, Latakia, Douma | Israel, Lebanon, Türkiye, Iraq, Jordan | 17,070,135 |
+| Sweden | Stockholm | Göteborg, Malmö, Uppsala, Västerås | Norway, Finland | 10,285,453 |
+| Finland | Helsinki | Tampere, Turku, Oulu, Lahti | Russia, Norway, Sweden | 5,520,314 |
+| Latvia | Riga | Daugavpils, Liepaga, Jelgava, Ventspils | Belarus, Lithuania, Russia, Estonia | 1,912,789 |
 | Bulgaria | Sofia | Plovdiv, Varna, Burgas, Ruse | North Macedonia, Türkiye, Romania, Greece, Serbia | 6,975,761 |
-| Peru | Lima | Callao, Arequipa, Trujillo, Chiclayo | Chile, Bolivia, Brazil, Ecuador, Colombia | 32,510,453 |
+| Botswana | Gaborone | Francistown, Lobatse, Molepolole, Mahalapye | Namibia, South Africa, Zimbabwe | 2,303,697 |
+| Romania | Bucharest | Iași, Cluj-Napoca, Timișoara, Galați | Ukraine, Hungary, Serbia, Bulgaria, Moldova | 19,356,544 |
+| Liberia | Monrovia | Buchanan, Gbarnga, Kakata, Harper | Sierra Leone, Guinea, Côte d'Ivoire | 4,937,374 |
+| Morocco | Rabat | Casablanca, Fez, Marrakesh, Agadir | Algeria | 36,471,769 |
 | Bosnia and Herzegovina | Sarajevo | Banja Luka, Zenica, Mostar, Tuzla | Serbia, Croatia, Montenegro | 3,301,000 |
-| Equatorial Guinea | Ciudad de la Paz (not asked) | Bata, Luba, Evinayong, Mongomo | Cameroon, Gabon | 1,355,986 |
+| Maldives | Malé |  | none | 530,953 |
+| Monaco | Monaco (not asked) |  | France | 38,964 |
+| Samoa | Apia |  | none | 197,097 |
+| San Marino | San Marino (not asked) |  | Italy | 33,860 |
+| Vatican City | Vatican City (not asked) |  | Italy | 825 |
+| Bolivia | Sucre, La Paz | Santa Cruz, Cochabamba, Oruro, Santa Ana | Chile, Peru, Argentina, Brazil, Paraguay | 11,513,100 |
+| Bhutan | Thimphu | Paro, Punakha, Wangdue Prodrang | India, China | 763,092 |
+| Taiwan | Taipei | New Taipei, Kaohsiung, Taichung, Tainan | none | 23,568,378 |
+| Senegal | Dakar | Thiès, Kaolack, Ziguinchor, Diourbel | Guinea, Mali, Guinea-Bissau, Mauritania, Gambia | 16,296,364 |
 | Belarus | Minsk | Homyel, Mahilyow, Vitsyebsk, Hrodna | Ukraine, Lithuania, Russia, Latvia, Poland | 9,466,856 |
-| Cambodia | Phnom Penh | Battambang, Siem Reap, Kampong Cham, Kompong Chhnang | Vietnam, Laos, Thailand | 16,486,542 |
-| Malta | Valletta |  | none | 502,653 |
-| Mauritius | Port Louis | Curepipe | none | 1,265,711 |
+| Costa Rica | San José | Alajuela, Cartago, Limón, Puntarenas | Nicaragua, Panama | 5,047,561 |
+| Brunei | Bandar Seri Begawan |  | Malaysia | 433,285 |
+| Mauritania | Nouakchott | Nema, Nouadhibou, Kiffa, Zouirat | Mali, Senegal, Algeria | 4,525,696 |
+| Central African Republic | Bangui | Mbaïki, Bossangoa, Bambari, Berbérati | South Sudan, Congo, DR Congo, Sudan, Chad, Cameroon | 4,745,185 |
+| Uruguay | Montevideo | Rivera, Punta del Este, Salto, Paysandú | Argentina, Brazil | 3,461,734 |
+| Hungary | Budapest | Miskolc, Debrecen, Szeged, Pécs | Ukraine, Romania, Slovakia, Austria, Serbia, Croatia, Slovenia | 9,769,949 |
+| Croatia | Zagreb | Split, Rijeka, Slavonski Brod, Osijek | Hungary, Serbia, Slovenia, Montenegro, Bosnia and Herzegovina | 4,067,500 |
+| Cyprus | Nicosia | Lemosos, Larnaka, Paphos | none | 1,198,575 |
+| Micronesia | Palikir |  | none | 113,815 |
+| United Arab Emirates | Abu Dhabi | Dubai, Sharjah, Al Ayn, Ras al Khaymah | Oman, Saudi Arabia | 9,770,529 |
 | Chile | Santiago | Concepción, Viña del Mar, Antofagasta, Talcahuano | Bolivia, Peru, Argentina | 18,952,038 |
-| Qatar | Doha |  | Saudi Arabia | 2,832,067 |
-| Ukraine | Kyiv | Kharkiv, Dnipro, Odessa, Donetsk | Belarus, Russia, Romania, Hungary, Slovakia, Poland, Moldova | 44,385,155 |
+| Paraguay | Asunción | San Lorenzo, Encarnación, Ciudad del Este, Pedro Juan Caballero | Bolivia, Argentina, Brazil | 7,044,636 |
+| Haiti | Port-au-Prince | Cap-Haïtien, Les Cayes, Gonaïves, Port-De-Paix | Dominican Republic | 11,263,077 |
+| Madagascar | Antananarivo | Antsirabe, Toamasina, Fianarantsoa, Mahajanga | none | 26,969,307 |
+| Ethiopia | Addis Ababa | Nazret, Dire Dawa, Bahir Dar, Dese | South Sudan, Somalia, Kenya, Sudan, Djibouti, Eritrea | 112,078,730 |
+| Australia | Canberra | Sydney, Melbourne, Brisbane, Perth | none | 25,364,307 |
+| France | Paris | Lyon, Marseille, Lille, Nice | Germany, Luxembourg, Belgium, Spain, Italy, Switzerland, Monaco, Andorra | 67,059,887 |
+| Azerbaijan | Baku | Ganca, Sumqayt, Naxcivan, Şirvan | Russia, Georgia, Türkiye, Armenia, Iran | 10,023,318 |
+| Andorra | Andorra la Vella |  | France, Spain | 77,142 |
+| Nepal | Kathmandu | Lalitpur, Hetauda, Pokhara, Biratnagar | India, China | 28,608,710 |
+| Namibia | Windhoek | Rundu, Walvis Bay, Swakopmund, Rehoboth | South Africa, Zambia, Angola, Botswana | 2,494,530 |
+| Comoros | Moroni |  | none | 850,886 |
+| Libya | Tripoli | Banghazi, Misrata, Tubruq, Al Khums | Tunisia, Sudan, Chad, Algeria, Niger, Egypt | 6,777,452 |
+| Bahamas | Nassau | Freeport | none | 389,482 |
+| Somalia | Mogadishu | Kismaayo, Jamaame, Baydhabo, Jawhar | Ethiopia, Kenya, Djibouti | 10,192,317.3 |
+| Iraq | Baghdad | Mosul, Duhok, Irbil, Basra | Syria, Türkiye, Iran, Saudi Arabia, Kuwait, Jordan | 39,309,783 |
+| South Africa | Pretoria, Cape Town, Bloemfontein | Benoni, Durban, Vereeniging, Port Elizabeth | Namibia, Botswana, Zimbabwe, Mozambique, Eswatini, Lesotho | 58,558,270 |

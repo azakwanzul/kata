@@ -5,7 +5,7 @@ from pathlib import Path
 T = Path(__file__).parent; C = T/'cache'; OUT = T.parent/'data'; REP = T/'report'; REP.mkdir(exist_ok=True)
 NAME = {'es':'spanish','fr':'french','zh':'mandarin','ja':'japanese','ar':'arabic'}
 TATO = {'es':'spa','fr':'fra','zh':'cmn','ja':'jpn','ar':'ara'}
-EXT_TARGET = 3000
+EXT_TARGET = 3000   # Spanish and Mandarin have no limit, see more_es.txt and more_zh.txt
 NFC = lambda s: unicodedata.normalize('NFC', s)
 BLOCK = re.compile(r"\b(sex\w*|rape\w*|kill\w*|suicid\w*|murder\w*|hitler|nazi\w*|fuck\w*|shit\w*|bitch\w*|damn|whore|prostitut\w*|penis|pee|dick|hooker|virgin|vagina|nude|naked|slut|porn\w*|drunk|corpse|tortur\w*|terroris\w*|breasts?|buttocks|arse|ass|asshole|testic\w*|semen|masturbat\w*|faggot|slave|feces|excrement|urine|piss\w*|fart\w*|damned|bastard|idiot|condom|orgasm|erotic|heroin|cocaine|genital\w*|nigg\w*|jew\w*|god damn)\b", re.I)
 BADTAG = {'vulgar','slang','derogatory','offensive','obsolete','archaic','dated','historical','rare','uncommon','dialectal','misspelling','nonstandard','ethnic','slur','letter'}
@@ -92,6 +92,19 @@ def tidy(g, verb=False):
     if f and f[0][0].isupper() and not f[0].isupper() and _cap[f[0].lower()] >= _cap[f[0]]: g = g[0].lower() + g[1:]
     return 'to ' + g if verb and not g.startswith('to ') else g
 DROP = json.load(open(T/'drop.json')) if (T/'drop.json').exists() else {}
+FIRST = json.load(open(T/'first_list.json'))   # the Spanish and Mandarin lists before they grew: these words keep their order, because old level tests count places in it
+def more(lang):
+    return [l.rstrip('\n') for l in open(T/f'more_{lang}.txt', encoding='utf-8') if l.strip() and l[0] != '#']
+def grow(lang, core, ext, key):
+    """Puts words added later (nu) between the first ones, where their key says. The first words keep their order."""
+    at = {w: i for i, w in enumerate(FIRST[lang])}; old = sorted((w for w in ext if w['w'] in at), key=lambda w: at[w['w']]); new = sorted((w for w in ext if w['w'] not in at), key=lambda w: key(w['w'])); out = []; i = 0
+    for w in new: w['nu'] = 1
+    for w in old:
+        k = key(w['w'])
+        while i < len(new) and key(new[i]['w']) < k: out.append(new[i]); i += 1
+        out.append(w)
+    out += new[i:]; got = [w['w'] for w in core + out if not w.get('nu')]; assert got == FIRST[lang], ('first words moved', [w for w in FIRST[lang] if w not in set(got)][:20], [w for w in got if w not in at][:20])
+    return core + out
 def pairs(lang):
     """(id, sentence, english) for short clean sentences"""
     t = TATO[lang]; E = english(); link = {}
@@ -130,19 +143,21 @@ NAMES = {'Tom','Mary','John','Ken','Ziri','Sami','Layla','Yanni','Carlos','Marí
 def labeler(words, lemma, free):
     """Gives a sentence the ids of the other listed words it uses ('u') and how many of its words are in no list ('x').
     lemma(token) -> word id or None. free(token) -> True for small grammar words, names and numbers, which need no learning."""
-    pos = {w['id']: i for i, w in enumerate(words)}
+    pos = {w['id']: i for i, w in enumerate(words)}; new = {w['id'] for w in words if w.get('nu')}
     def lab(s, wid, toks):
         u, x = [], 0
         for t in toks:
             if not t or re.fullmatch(r'[\d\W_]+', t) or t in NAMES: continue
             i = lemma(t)
+            if i in new and free(t): continue   # small words that were free before they joined the list stay free
             if i is None: x += 0 if free(t) else 1
             elif i != wid and i not in u: u.append(i)
         s['u'] = u; s['x'] = x; s['_k'] = (x > 0, max((pos.get(i, 99999) for i in u), default=0))
     return lab
+LINED = {int(l.split('|')[0]) for f in (T/'literal').glob('*.txt') for l in open(f, encoding='utf-8') if l[0].isdigit()}
 def pick_sents(cands, n=16):
     more = [c for c in cands if any(re.search(r'\w', t[0]) for i, t in enumerate(c[1]['t']) if i != c[1]['b'])]; cands = more or cands   # a gap with nothing around it teaches nothing
-    cands.sort(key=lambda c: (c[1].get('_k', (0, 0)), c[0])); out, seen = [], set()   # sentences made of the most common words first, so a beginner can read them
+    cands.sort(key=lambda c: (c[1].get('_k', (0, 0))[0], c[1]['n'] not in LINED, c[1].get('_k', (0, 0)), c[0]))   # first the ones that have a word by word line; out, seen = [], set()   # sentences made of the most common words first, so a beginner can read them
     for _, s in cands:
         k = s['en']
         if k in seen: continue
@@ -253,10 +268,10 @@ def build_rom(L):
     for i, s, en in texts():
         ts = [ELIDED.get(t, t) if fr else t for t in map(str.lower, TOK.findall(s))]
         if len(ts) < 14: EV.add([k for t in ts for k in ({t} if t in D else set()) | lemma.get(t, set())], en)
-    ext = []; noev = 0
+    ext = []; noev = 0; HAND = {r[0]: r for r in (l.split('|') for l in more('es'))} if L == 'es' else {}
     for w, _ in score.most_common():
-        if len(ext) >= EXT_TARGET: break
-        if w in skip or len(w) < 3 or not re.fullmatch(R['word'], w): continue
+        if L != 'es' and len(ext) >= EXT_TARGET: break
+        if w in skip or w in HAND or len(w) < 3 or not re.fullmatch(R['word'], w): continue
         ds = [d for d in D.get(w, []) if d['p'] in ('noun','verb','adj','adv','conj','prep','pron','det') and good_senses(d)]
         if not ds or any('past' in x['t'] for d in D.get(w, []) for x in d['s'][:1]): continue
         opt = [(d, EV.best(w, allg(good_senses(d)))) for d in ds]; opt = [(d, g) for d, g in opt if g]
@@ -270,7 +285,14 @@ def build_rom(L):
         if fr and d['p'] == 'noun': e['a'], e['sx'] = article_fr(w, [d])   # the gender that goes with this meaning: la tour, le tour
         elif d['p'] == 'noun' and len(gender([d])) == 2 and w.endswith('a'): e['a'] = article(w, [d])
         e['pic'] = ext_pic(e, None); ext.append(e)
-    rep.append(f'extended words left out of the game, no sentence evidence for the meaning: {noev}'); words += ext
+    for w, pos, g in HAND.values():
+        e, gl = mk(w, pos, g, '', '', 2); assert w not in skip, w
+        if not gl or (pos == 'noun' and not e['a']): rep.append(f'HAND WORD NOT IN DICTIONARY AS {pos}, dropped: {w}'); continue
+        for part in g.split(','):
+            if not confirms(part.strip(), gl): rep.append(f'HAND MEANING NOT BACKED: {w} = {part.strip()} | source: {"; ".join(gl[:4])[:120]}')
+        e['s'] = list(dict.fromkeys([*pieces([g]), *e['s']])); e['pic'] = ext_pic(e, None); ext.append(e)
+    rep.append(f'extended words left out of the game, no sentence evidence for the meaning: {noev}'); DR = set(DROP.get(L, [])); words = grow('es', words, [e for e in ext if e['w'] not in DR], lambda w: (-score[w], w)) if L == 'es' else words + ext
+    VERBY = {w['w'] for w in words if w['pos'] == 'noun' and any(d['p'] == 'verb' for d in D.get(w['w'], []))} if L == 'es' else set()
     idx = {w['w']: w for w in words}; cand = collections.defaultdict(list); rk = lambda t: F.get(t, (60000,))[0]
     def lem(t):
         t = t.lower(); t = ELIDED.get(t, t) if fr else t; w = idx.get(t)
@@ -290,6 +312,7 @@ def build_rom(L):
             if w['tier'] == 1 and not confirms(w['g'], [en]) and w['pos'] in ('noun','verb','adj'): continue
             if w['tier'] == 2 and not any(p and stemset(p) and stemset(p) <= stemset(en) for p in w['s'][:4]): continue
             nounlike = w['pos'] != 'noun' or re.search(R['near'], s[:m.start()].lower())
+            if not nounlike and w['w'] in VERBY: continue   # ayuda: the help, or he helps?
             x = {'t': [[s[:m.start()]], [m[0]], [s[m.end():]]], 'b': 1, 'en': en, 'n': int(i)}; lab(x, w['id'], TOK.findall(s[:m.start()]) + TOK.findall(s[m.end():]))
             cand[w['id']].append((hard + len(s)*40 + (3000 if 'Tom' in s else 0) + (0 if nounlike else 9000), x))
     sents = {k: pick_sents(v) for k, v in cand.items() if v}
@@ -354,23 +377,43 @@ def build_zh():
     words = dedupe(words, rep); ext = []
     PM = {'v':'verb','n':'noun','a':'adj','d':'adv','vn':'verb','an':'adj','ad':'adv'}
     lv = lambda x: min([int(l[1:]) for l in x['l'] if l[0] in 'on' and l[1:].isdigit()] or [9])
-    for w, x in sorted(H.items(), key=lambda kv: (max(0, lv(kv[1]) - 2), F.get(kv[0], (60000,))[0])):
-        if len(ext) >= EXT_TARGET: break
-        if w in skip or lv(x) > 7: continue
-        i = info(w)
-        if not i or (len(w) == 1 and i[2] and not i[3]): continue
-        rs = collections.defaultdict(list)
-        for p, gs in D[w]:
-            if not p[0].isupper(): rs[p.lower()] += [re.sub(r'\s*\(?CL:.*', '', y) for g in gs for y in g.split(';')]
-        allr = [y for v in rs.values() for y in v]; g = EV.best(w, allr)
-        if not g: noev += 1; continue
-        own = [p for p, v in rs.items() if EV.best(w, v) and EV.best(w, v).split(',')[0] == g.split(',')[0]]; num = i[0] if i[0] in own else own[0] if own else i[0]
-        if len(rs) > 1 and len(own) != 1 and i[0] not in own: continue
-        g = tidy(g); verb = g.startswith('to ')
-        if w in DROP.get('zh', []): continue
-        if any(BLOCK.search(y) for y in allr): continue
-        pos = 'verb' if verb else next((PM[p] for p in x.get('p', []) if p in PM and PM[p] != 'verb'), 'noun')
-        e, _, _ = mk(w, pos, g, '', '', 2, (), num); e['pic'] = ext_pic(e, None); ext.append(e)
+    first = set(FIRST['zh']); HAND = {}; OUT_ = set()
+    for l in more('zh'):
+        if l[0] == '-': OUT_.add(l[1:]); continue
+        k, g = l.split('=', 1); w, _, fo = k.partition('/'); HAND[w] = (g, ' '.join({'一': 'yi1', '不': 'bu4'}.get(c, p) if p[-1] != '5' else p for c, p in zip(w, fo.replace('ü', 'u:').split())) if fo else None)
+    order = {w: (max(0, lv(x) - 2), F.get(w, (60000,))[0], w) for w, x in H.items()}; base = lambda w: w[:-1] if w[-1] == '儿' and len(w) > 2 else None
+    BAD = re.compile(r"^(old |archaic |erhua )?variant of|^used in|^see |surname|\(Tw\)|^abbr\. for|also pr\.|\(old\)|\(archaic\)|\(literary\)|\(dialect\)|Taiwan pr|^\(bound form\)$|^CL:|^also written|^equivalent of"); none = []
+    for w in sorted(H, key=order.get):
+        x = H[w]; hand = HAND.get(w)
+        if w in skip or w in OUT_: continue
+        if w in first:   # the first list: the meaning comes from the sentences, as before
+            i = info(w); rs = collections.defaultdict(list)
+            for p, gs in D[w]:
+                if not p[0].isupper(): rs[p.lower()] += [re.sub(r'\s*\(?CL:.*', '', y) for g in gs for y in g.split(';')]
+            allr = [y for v in rs.values() for y in v]; g = EV.best(w, allr); own = [p for p, v in rs.items() if EV.best(w, v) and EV.best(w, v).split(',')[0] == g.split(',')[0]]; num = i[0] if i[0] in own else own[0] if own else i[0]; g = tidy(g); gl = None
+        else:            # added later: the first short dictionary meaning, or the one in more_zh.txt
+            rs = collections.OrderedDict()
+            for p, gs in D.get(w, []):
+                if not (p[0].isupper() and len(D[w]) > 1): rs.setdefault(p.lower(), []).extend(y.strip() for g in gs for y in g.split(';'))
+            want = hand and hand[1] or ' '.join(p[0] for p in pinyin(w, style=Style.TONE3, neutral_tone_with_five=True)).replace('v', 'u:'); flat = re.sub(r'\d', '', want)
+            num = want if want in rs else next((p for p in rs if re.sub(r'\d', '', p) == flat), None) if not (hand and hand[1]) else want
+            num = num or next(iter(rs), None) or want; al = rs.get(num) or [y for v in rs.values() for y in v]; gl = [y for y in al if y and not BAD.search(y)] or al
+            if not hand:
+                if w in DROP.get('zh', []) or not rs: none.append(w); continue
+                g = short_gloss(gl) if gl else None
+                if not g: none.append(w); continue
+                g = tidy(re.sub(r'^lit\. ', '', re.sub(r"\bsb('s)?\b", r'someone\1', re.sub(r'\bsth\b', 'something', g))))
+            else:
+                g = hand[0]
+                for part in g.split(','):
+                    if rs and '(' not in part and not confirms(part.strip(), al): rep.append(f'HAND MEANING NOT BACKED: {w} {num} = {part.strip()} | source: {"; ".join(al[:4])[:110]}')
+        pos = 'verb' if g.startswith('to ') else next((PM[p] for p in x.get('p', []) if p in PM and PM[p] != 'verb'), 'noun')
+        if gl is None: e, _, _ = mk(w, pos, g, '', '', 2, (), num)
+        else: e = dict(id=w, w=w, r=pyjoin(num), nr=[pyjoin(k) for k in rs if k != num], pos=pos, g=g, top='', pic='', tier=2, alt=[], s=list(dict.fromkeys([*pieces([g]), *pieces(gl)])))
+        e['pic'] = ext_pic(e, None); ext.append(e)
+    have = {e['w']: e for e in words + ext}; twin = lambda e: base(e['w']) in have and e['w'] not in first and stemset(e['g']) & stemset(have[base(e['w'])]['g']); ext = [e for e in ext if not twin(e)]   # 女孩儿 is 女孩 again
+    rep.append(f'HSK words with no short meaning, left out: {len(none)}: ' + ' '.join(none)); rep.append('hand words that are not in the HSK list: ' + ' '.join(w for w in HAND if w not in H))
+    words = grow('zh', words, ext, lambda w: order[w]); ext = []
     rep.append(f'extended words left out of the game, no sentence evidence for the meaning: {noev}'); words += ext; idx = {w['w']: w for w in words}; cand = collections.defaultdict(list)
     tr = {}
     for r in tsv('cmn_t.bz2'):

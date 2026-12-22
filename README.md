@@ -10,7 +10,7 @@ Six small learning games in one site: Spanish, French, Mandarin, Japanese, Arabi
 - **Words, then grammar, then sentences**: a language starts with word questions only. Grammar opens at 150 known words, sentence questions at 300. Known means answered right, or skipped by the level test. A sentence is only used when every other word in it is known and its grammar was met, so the word being practised is the one new thing.
 - **Right on first try chart**: each subject's rating page also shows your share right on first tries over time, next to what Kata guessed and the 50% aim.
 - **A rating for each subject**, worked out like a chess rating, with a chart of how it goes up and down.
-- **About 15,000 words** with example sentences, and 197 countries plus landmarks, cities, rivers, mountains and seas.
+- **About 27,000 words**, most in Mandarin (11,366) and Spanish (6,946). About two thirds have example sentences, and 197 countries plus landmarks, cities, rivers, mountains and seas.
 - **Typed answers** once you know a word. Small slips still count, and Arabic has its own on-screen keys.
 - **Overview and Practise** for every game: today's round and where you stand on one short page, and every kind of practice, by topic or continent, on another.
 - **Level test** in every game, so it skips what you already know.
@@ -33,7 +33,7 @@ On an iPhone, open the link in Safari, then Share, Add to Home Screen.
 
 ## Written by an AI
 
-The five stories per language with their word meanings, the Malay links, the famous dishes, the history lines, the grammar notes, the word by word lines, the English relatives of words and most meanings of the parts of Chinese and Japanese words were written by Claude, an AI, and have not been checked by a teacher. The app says so where they appear.
+The short meanings of about 3,000 Mandarin words and about 460 Spanish words, the five stories per language with their word meanings, the Malay links, the famous dishes, the history lines, the grammar notes, the word by word lines, the English relatives of words and most meanings of the parts of Chinese and Japanese words were written by Claude, an AI, and have not been checked by a teacher. The app says so where they appear.
 
 Words, sentences, verb forms and map facts come from the sources in `CREDITS.md`. Regular Arabic verb forms are made by rule from two forms in Wiktionary. About one French form in five has no pronunciation there, so its sounds like line follows spelling rules.
 
@@ -95,7 +95,7 @@ npm run simulate
 node tools/spot.mjs 123
 ```
 
-`npm test` builds about 61,000 questions and looks for unfair ones. `npm run simulate` plays 30 days as a good, average and poor learner, with the 50% aim off and on. `tools/spot.mjs` writes a new random sample (change the number).
+`npm test` builds about 106,000 questions and looks for unfair ones. `npm run simulate` plays 30 days as a good, average and poor learner, with the 50% aim off and on. `tools/spot.mjs` writes a new random sample (change the number).
 
 ## Change the data
 
@@ -110,6 +110,7 @@ tools/.venv/bin/python tools/build_lang.py && node tools/build_geo.mjs && tools/
 - Stories, Malay links, dishes and history lines are in `tools/extra_text.mjs`. To drop a phrase, add it to `tools/phrase_drop.json`. Then run `node tools/build_extra.mjs`, which also makes the verbs, roots and currencies.
 - Word by word lines are in `tools/literal/`, one per sentence number. Then run `node tools/build_literal.mjs`. `tools/pick_literal2.mjs` lists the sentences that need one most.
 - English relatives and meanings of parts are in `tools/root_text.mjs`. Then run `node tools/build_roots.mjs`, which takes word histories from Wiktionary, cut down first by `tools/slim_etymology.py`.
+- More Spanish and Mandarin words are in `tools/more_es.txt` and `tools/more_zh.txt`. New words go between the old ones, which keep their order (`tools/first_list.json`), so an older level test still counts. After `build_lang.py`, run `build_grammar.mjs`, `build_roots.mjs`, `build_literal.mjs` and `build_fonts.py`.
 - After rebuilding French words, run `node tools/clean_sent_fr.mjs`, which drops examples where a noun is really a verb.
 - French sounds like lines come from the pronunciations in Wiktionary. Run `node tools/build_sounds.mjs` after any change to French words, sentences, grammar, verbs or stories.
 - `build_extra.mjs` takes game names, such as `node tools/build_extra.mjs french`. Name the game, because phrases in the others can move and lose their progress.

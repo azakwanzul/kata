@@ -2,7 +2,7 @@
 // Facts: Wiktionary through tools/slim_etymology.py (tools/cache/ety-*.json), KANJIDIC, CC-CEDICT. English relatives and the short
 // character meanings are in tools/root_text.mjs, written by Claude, an AI. A word with nothing certain is left out.
 // Shape: { id: { b: [base word, its reading, its meaning, ending], o: [language, form, meaning], e: 'English relatives', p: [[part, reading, meaning]], r: 'root letters' } }
-import fs from 'fs'; import zlib from 'zlib'; import { ES, FR, ZH, ZH_SOUND, AR, JA, SKIP } from './root_text.mjs'; import { romaji, bare } from '../js/lang.js';
+import fs from 'fs'; import zlib from 'zlib'; import { ES, FR, ZH, ZH_MORE, ZH_SOUND, AR, JA, SKIP } from './root_text.mjs'; import { romaji, bare } from '../js/lang.js';
 const U = p => new URL(p, import.meta.url), J = p => JSON.parse(fs.readFileSync(U(p))), W = g => { const w = J(`../data/${g}/words.json`); return w.words || w; }, table = s => new Map(s.split(';').map(e => { const i = e.indexOf('='); return [e.slice(0, i), e.slice(i + 1)]; }));
 const flat = s => s.normalize('NFD').replace(/[^\x00-\x7f]/g, '').toLowerCase(), stop = new Set('to be a an the of or in on for with and at from someone something that is as by'.split(' ')), bits = s => flat(s).split(/[^a-z]+/).filter(w => w && !stop.has(w));
 const kinds = { verb: ['verb'], noun: ['noun', 'name'], adj: ['adj'], adv: ['adv'] }, NO = /uncertain|unknown|disputed|unclear|possibly|perhaps|probably|presumably|obscure|speculat|may be|might|suggest|likely|alleg|hypothes|according to|deemed|thought/i;
@@ -28,11 +28,12 @@ for (const [g, T, OLD] of [['spanish', ES, /Old Spanish|Proto/], ['french', FR, 
   write(g, out, words.length); }
 
 { // Mandarin: the characters it is made of
-  const words = W('mandarin'), Z = table(ZH), out = {}, sound = new Set(ZH_SOUND), syl = s => s.toLowerCase().replace(/['’\s-]/g, '');
+  const words = W('mandarin'), Z = new Map([...table(ZH_MORE), ...table(ZH)]), at = new Map(words.map(w => [w.w, w])), out = {}, sound = new Set(ZH_SOUND), syl = s => s.toLowerCase().replace(/['’\s-]/g, '');
   const V = 'aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ', one = new RegExp(`^(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?[${V}]+(?:ng|n|r)?`, 'i');
-  const go = (s, c, k) => { if (k === c.length) return s ? null : []; if (c[k] === '儿' && s === 'r') return ['r']; const m = s.match(one); if (!m) return null; for (let l = m[0].length; l > 0; l--) { const a = s.slice(0, l); if (!new RegExp(`[${V}]`).test(a) || (a.at(-1) === 'r' && flat(a) !== 'er')) continue; const z = go(s.slice(l), c, k + 1); if (z && !(z[0] && new RegExp(`^[${V}]`).test(z[0]) && c[k + 1] !== '儿')) return [a, ...z]; } return null; };
-  const cut = (r, c) => { const parts = r.toLowerCase().split(/['’\s]+/); return parts.length === c.length ? parts : go(syl(r), c, 0); };
-  for (const w of words) { const c = [...w.w]; if (c.length < 2 || c.length > 4 || sound.has(w.w) || !c.every(x => Z.has(x) || words.some(y => y.w === x))) continue; const r = cut(w.r, c); out[w.id] = { p: c.map((x, i) => [x, r?.[i] || '', short(Z.get(x) || words.find(y => y.w === x).g).replace(/^to /, '') || Z.get(x)]) }; }
+  const go = (s, c, k) => { if (s[0] === "'") s = s.slice(1); if (k === c.length) return s ? null : []; if (c[k] === '儿' && s === 'r') return ['r']; const m = s.match(one); if (!m) return null; for (let l = m[0].length; l > 0; l--) { const a = s.slice(0, l); if (!new RegExp(`[${V}]`).test(a) || (a.at(-1) === 'r' && flat(a) !== 'er')) continue; const z = go(s.slice(l), c, k + 1); if (z && !(z[0] && new RegExp(`^[${V}]`).test(z[0]) && s[l] !== "'" && c[k + 1] !== '儿')) return [a, ...z]; } return null; };
+  const cut = (r, c) => { const parts = r.toLowerCase().split(/['’\s]+/); return parts.length === c.length ? parts : go(parts.join("'"), c, 0) || go(syl(r), c, 0); };
+  const mean = x => Z.has(x) ? short(Z.get(x)).replace(/^to /, '') || Z.get(x) : short(at.get(x)?.g || '').replace(/^to /, '');
+  for (const w of words) { const c = [...w.w]; if (c.length < 2 || c.length > 4 || sound.has(w.w) || !c.every(x => mean(x))) continue; const r = cut(w.r, c); out[w.id] = { p: c.map((x, i) => [x, r?.[i] || '', mean(x)]) }; }
   write('mandarin', out, words.length); }
 
 { // Japanese: the kanji with the part of the reading each one gives, or the foreign word it was taken from
