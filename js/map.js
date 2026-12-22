@@ -5,7 +5,7 @@ export function mapView(box, map, { view, cls = () => '', onTap, dots = true, la
   for (const id in map.c) P[id] = el('path', { d: map.c[id].d, class: 'c ' + cls(id), 'data-id': id }, gC); if (map.lakes) el('path', { d: map.lakes, class: 'lake' }, svg);
   const gO = el('g', {}, svg), gD = el('g', {}, svg), gT = el('g', {}, svg), scalers = []; let V, W = 1, H = 1;
   // a dot marks a tiny country until it is big enough to see
-  if (dots) for (const id in map.c) if (map.c[id].t && !map.c[id].x) { const c = D[id] = el('circle', { cx: map.c[id].c[0], cy: map.c[id].c[1], class: 'dot ' + cls(id), 'data-id': id }, gD); const b = map.c[id].b, size = Math.max(b[2] - b[0], b[3] - b[1]); scalers.push(u => c.setAttribute('r', size / u > 11 ? 0 : u * (V[2] < 700 ? 6 : 3.5))); }
+  if (dots) for (const id in map.c) if (map.c[id].t && !map.c[id].x) { const c = D[id] = el('circle', { cx: map.c[id].c[0], cy: map.c[id].c[1], class: 'dot ' + cls(id), 'data-id': id }, gD); const b = map.c[id].b, size = Math.max(b[2] - b[0], b[3] - b[1]); scalers.push(u => c.setAttribute('r', size / u > 11 ? 0 : u * (V[2] < 700 ? (W < 600 ? 4.5 : 6) : 3.5))); }
   const widest = () => Math.max(map.w, map.h * W / H);
   const unit = () => Math.max(V[2] / W, 0) || 1;
   function draw() { // keep the view inside the map and the same shape as the box

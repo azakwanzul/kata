@@ -4,15 +4,15 @@ Five small learning games in one site: Spanish, Mandarin, Japanese, Arabic and G
 
 **Play: https://azakwanzul.github.io/kata/**
 
-<p><img src="docs/home.jpg" width="230" alt="Home screen with the games"> <img src="docs/mandarin.jpg" width="230" alt="Mandarin question with pinyin and a sounds like spelling"> <img src="docs/geography.jpg" width="230" alt="Geography question with four flags"></p>
+<p><img src="docs/home.jpg" width="230" alt="Home screen with the games"> <img src="docs/mandarin.jpg" width="230" alt="Mandarin question with pinyin and a sounds like spelling"> <img src="docs/geography.jpg" width="230" alt="Geography question: find a country on the map"></p>
 
 - **Aims for 50% right**: each question is picked so your chance is near half. Doing well brings harder question types, longer waits before reviews and words from further ahead. It can be switched off in Settings.
-- **Words, then grammar, then sentences**: a language starts with word questions only. Grammar opens at 150 known words, sentence questions at 300. A sentence is only used when every other word in it is known and its grammar was met, so the word being practised is the one new thing.
+- **Words, then grammar, then sentences**: a language starts with word questions only. Grammar opens at 150 known words, sentence questions at 300. Known means answered right, or skipped by the level test. A sentence is only used when every other word in it is known and its grammar was met, so the word being practised is the one new thing.
 - **Right on first try chart**: each subject's rating page also shows your share right on first tries over time, next to what Kata guessed and the 50% aim.
 - **A rating for each subject**, worked out like a chess rating, with a chart of how it goes up and down.
 - **Over 11,000 words** with example sentences, and 197 countries plus landmarks, cities, rivers, mountains and seas.
 - **Typed answers** once you know a word. Small slips still count, and Arabic has its own on-screen keys.
-- **Overview** for every game: today, the week, and sections by topic or continent that you can practise on their own.
+- **Overview and Practise** for every game: today's round and where you stand on one short page, and every kind of practice, by topic or continent, on another.
 - **Level test** in every game, so it skips what you already know.
 - **Grammar**: short notes and questions built from real sentences, 67 topics in four languages. The notes were written by Claude, an AI.
 - **Daily mix**: one button on the home screen that goes through what is due in every game.

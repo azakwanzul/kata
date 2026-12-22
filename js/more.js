@@ -8,7 +8,7 @@ import { SCENES, kindRound, dueRound, newTrip, clues, path } from './extra.js';
 
 export function moreScreens(A) {
   const { $, $$, esc, icon, main, top, plural, big, word, sentence, shape, flag, tabs, mainTabs, go, start, save, toast, GAMES, ORDER, store, json, loadPack } = A, shuffle = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };
-  const day = d => new Date(d * 864e5).toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }), back = (t = 'Overview', p = '') => `<a class="back" href="#/${A.G.id}${p && '/' + p}">${icon('back')}${t}</a>`;
+  const day = d => new Date(d * 864e5).toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }), back = (t = 'Practise', p = 'practise') => `<a class="back" href="#/${A.G.id}${p && '/' + p}">${icon('back')}${t}</a>`;
   const AI = t => `<p class="small quiet" style="margin-top:18px">${t}</p>`;
   const won = p => { finishRound(A.S, A.D(), p); save(); A.sync(); };
   const gameTop = (extra = '') => { top.innerHTML = `<div class="bar"><a class="tab" href="#/${A.G.id}" aria-label="Leave">${icon('x')}</a><span class="sp"></span>${extra}</div>`; };

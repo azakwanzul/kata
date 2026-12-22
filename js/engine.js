@@ -55,13 +55,15 @@ export function buildRound(g, S, env, d) {
 function pushRound(g, S, env, d) {
   const p = plan(S, d, g), T = S.meta.days[d] || {}, r = rate(S), ids = new Set(), q = [], pool = [];
   const slot = (key, kind) => { const [id, skill] = split(key), item = env.byId.get(id); return item && typesFor(g, item, skill, env).length ? { key, item, skill, kind } : null; }, put = (s, l = q) => { if (!s || ids.has(s.item.id)) return false; ids.add(s.item.id); l.push(s); return true; };
-  const topic = env.settings.grammar !== false && (T.grm || 0) < (r > .6 ? 3 : 1) && p.due.length < 45 && env.grammar?.find(x => !S.cards[keyOf(x.id, 'grammar')] && !env.skip?.(x, 'grammar') && grammarReady(env, x)), N = topic ? ROUND - 3 : ROUND;
+  const topic = env.settings.grammar !== false && (T.grm || 0) < (r > .6 ? 3 : 1) && (r > .5 || p.due.length < 45) && env.grammar?.find(x => !S.cards[keyOf(x.id, 'grammar')] && !env.skip?.(x, 'grammar') && grammarReady(env, x)), N = topic ? ROUND - 3 : ROUND;
   // the further above half, the more of the round is new. But with many reviews open nothing new comes in, or it would pile up and nothing would stick
   const load = busy(S, d, p.due.length + p.waiting) * (1 - Math.max(0, r - .5) * 1.5), want = Math.round((load > 1 ? 0 : load > .75 ? 2 : load > .45 ? 4 : 6) * Math.max(.5, Math.min(2, 1 + (r - .5) * 5)));
   for (const k of p.due) if (q.length < N - want) put(slot(k, 'due')); else put(slot(k, 'due'), pool);
   for (const id of env.startedIds(S)) { if (!want || pool.length > 60) break; const x = env.byId.get(id); if (!x || ids.has(id)) continue; const sk = g.skills(x, env); for (let i = 1; i < sk.length; i++) if (!S.cards[keyOf(id, sk[i])]) { const c = S.cards[keyOf(id, sk[i - 1])]; if (c && c.day !== d && Object.keys(c.ok).length) put(slot(keyOf(id, sk[i]), 'skill'), pool); break; } }
   const more = pool.filter(s => s.kind === 'skill').slice(0, Math.floor(want / 3)); for (const s of more) { q.push(s); pool.splice(pool.indexOf(s), 1); }
   const fresh = !want && q.length >= N ? [] : freshPool(g, S, env, x => { if (ids.has(x.id)) return false; const sk = g.skills(x, env); return sk.length && !sk.some(s => S.cards[keyOf(x.id, s)]) && typesFor(g, x, sk[0], env).length; });
+  // a language round keeps up to three places for the common words the aim jumped over, even when they are easy
+  const back = g.lang && want ? fresh.filter(x => env.check.has(x.id) && x._i >= (S.meta.place?.n?.words || 0)).slice(0, 3) : []; for (const x of back) if (q.length < N) { const s = slot(keyOf(x.id, 'meaning'), 'new'); if (put(s)) s.core = 1; }
   for (const x of fresh) put(slot(keyOf(x.id, g.skills(x, env)[0]), 'new'), q.length < N ? q : pool);
   const rest = Object.keys(S.cards).filter(k => S.cards[k].due > d).map(k => [k, retr(S.cards[k], d) + (S.cards[k].day === d ? .3 : 0) + env.rng() * .1]).sort((a, b) => a[1] - b[1]).slice(0, 40); for (const [k] of rest) put(slot(k, S.cards[k].miss > 1 && S.cards[k].day !== d ? 'weak' : 'extra'), q.length < N ? q : pool);
   const l = shuffle(q, env.rng); if (topic) { const key = keyOf(topic.id, 'grammar'); [1, 5, 10].forEach((at, i) => l.splice(Math.min(at, l.length), 0, { key, item: topic, skill: 'grammar', kind: i ? 'gmore' : 'gnew' })); }

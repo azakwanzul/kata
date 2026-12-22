@@ -52,10 +52,10 @@ const gap = (g, S, env, d, s, types, aim) => Math.min(...open(g, S, env, d, s, t
 const COST = { due: 0, gnew: 0, gmore: 0, again: 0, skill: .02, new: .03, weak: .05, extra: .12 };
 /** Just before a question is made: if it would be too easy or too hard right now, bring forward one that fits better. */
 export function tune(R, g, S, env, d, typesOf) {
-  const s = R.q[R.pos]; if (!R.pool || !s || s.question || s.force || !['due', 'skill', 'new', 'weak', 'extra'].includes(s.kind)) return;
+  const s = R.q[R.pos]; if (!R.pool || !s || s.question || s.force || s.core || !['due', 'skill', 'new', 'weak', 'extra'].includes(s.kind)) return;
   const aim = aimNow(S), prev = R.q[R.pos - 1]?.item, cost = x => gap(g, S, env, d, x, typesOf(x), aim) + (COST[x.kind] ?? .1), now = cost(s), fresh = x => x.kind === 'new' || x.kind === 'skill', full = R.q.filter((x, i) => fresh(x) && (i < R.pos || x.question)).length >= R.room; if (now < .06) return;
   const busy = new Set(R.log.map(l => l.key)); for (const x of R.q) busy.add(x.key); let best = null, low = now - .04;
-  R.q.forEach((x, i) => { if (i > R.pos && !x.question && !x.force && x.item !== prev && ['due', 'skill', 'new', 'weak', 'extra'].includes(x.kind)) { const c = cost(x); if (c < low) { low = c; best = { i }; } } });
+  R.q.forEach((x, i) => { if (i > R.pos && !x.question && !x.force && !x.core && x.item !== prev && ['due', 'skill', 'new', 'weak', 'extra'].includes(x.kind)) { const c = cost(x); if (c < low) { low = c; best = { i }; } } });
   R.pool.forEach((x, i) => { if ((full && fresh(x)) || busy.has(x.key) || x.item === prev || R.q.some(y => y.item === x.item)) return; const c = cost(x) + .03; if (c < low) { low = c; best = { p: i }; } });
   if (!best) return; if (best.i) [R.q[R.pos], R.q[best.i]] = [R.q[best.i], R.q[R.pos]]; else { const [x] = R.pool.splice(best.p, 1); if (s.kind !== 'extra') R.pool.push(s); R.q[R.pos] = x; }
 }
@@ -75,7 +75,9 @@ export const newLimit = S => Math.round(20 * clamp(1 + (rate(S, KEEP) - AIM) * 4
 /** New ones to choose from: the next in line, some from further ahead, and a few you may know already. */
 export function freshPool(g, S, env, ok, n = 14) {
   const near = [], far = [], known = []; const seen = env.items.filter(ok); for (const x of seen) (env.check.has(x.id) ? known : near).push(x);
-  for (let i = n, gapN = 2; i < near.length && far.length < 12; i += gapN, gapN = Math.ceil(gapN * 1.45)) far.push(near[i]); return [...near.slice(0, n), ...far, ...known.slice(0, 6)];
+  for (let i = n, gapN = 2; i < near.length && far.length < 12; i += gapN, gapN = Math.ceil(gapN * 1.45)) far.push(near[i]); const from = S.meta.place?.n?.words || 0, back = g.lang ? known.filter(x => x._i >= from).sort((a, b) => a._i - b._i) : [], sure = known.filter(x => !g.lang || x._i < from).slice(0, 6); if (!back.length) return [...near.slice(0, n), ...far, ...sure];
+  // common words it jumped over were never shown, and grammar and sentences wait for them: every second new word is the most common one left behind
+  const mix = []; for (let i = 0; i < n; i++) { if (back[i]) mix.push(back[i]); if (near[i]) mix.push(near[i]); } return [...mix, ...far, ...sure];
 }
 /** Share of first tries right over time, next to what Kata guessed. range: 'last' (last 100, ten at a time), or days back ('30', 'all'). */
 export function rightSeries(S, d, range) {
