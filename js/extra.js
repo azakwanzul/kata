@@ -4,7 +4,7 @@ import { bare, clash, strip, tones } from './lang.js';
 import { roundOf, typedType, split } from './engine.js';
 import { sentencesFor } from './stage.js';
 const shuffle = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-export const WHO = { yo: 'I', tú: 'you', él: 'he or she', nosotros: 'we', ellos: 'they', أَنَا: 'I', هُوَ: 'he', هِيَ: 'she', نَحْنُ: 'we', هُمْ: 'they' };
+export const WHO = { je: 'I', tu: 'you', il: 'he or she', nous: 'we', vous: 'you, polite or several', ils: 'they', yo: 'I', tú: 'you', él: 'he or she', nosotros: 'we', ellos: 'they', أَنَا: 'I', هُوَ: 'he', هِيَ: 'she', نَحْنُ: 'we', هُمْ: 'they' };
 export const TENSE = { present: 'present, it happens now', past: 'past, it happened', 'used to': 'past habit, used to do', future: 'future, it will happen' };
 export const SCENES = { food: 'Eating out', travel: 'Travelling', shop: 'Shopping', meet: 'Meeting people' };
 
@@ -24,14 +24,15 @@ export const skillOf = x => x.verb ? 'verb' : x.fam ? 'root' : x.phrase ? 'phras
 
 // ---- putting a sentence in order
 const EDGE = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu;
+const FIRST = /^(Le|La|Les|L['’]|Un|Une|Des|Du|De|D['’]|Je|J['’]|Tu|Il|Elle|On|Nous|Vous|Ils|Elles|Ce|C['’]|Cet|Cette|Ces|Ça|Cela|Ceci|Mon|Ma|Mes|Ton|Ta|Tes|Son|Sa|Ses|Notre|Nos|Votre|Vos|Leur|Leurs|Ne|N['’]|Pas|Est|Es|Y|En|Où|Que|Qu['’]|Qui|Quand|Quel|Quelle|Quels|Quelles|Comment|Combien|Pourquoi|Avec|Sans|Dans|Sur|Sous|Pour|Par|À|A|As|Au|Aux|Si|Et|Mais|Ou|Voici|Voilà|Tout|Tous|Toute|Toutes|Rien|Personne|Chaque|Plus|Trop|Très|Bien|Aujourd['’]hui|Demain|Hier|Maintenant|Ici|Peut|Peux|Puis|Veux|Avez|Êtes|Avait|Était|Quelqu['’]un)(?=$|[-\s\p{Ll}\p{Lu}])/u;
 /** the parts to put in order: { t: what is shown, r: romaji or pinyin } */
 export function parts(lang, s) {
   if (s._o) return s._o; let l;
-  if (lang === 'es' || lang === 'ar') { l = s.t.map(t => t[0]).join('').split(/\s+/).map(w => w.replace(EDGE, '')).filter(Boolean).map(t => ({ t })); if (lang === 'es' && l[0] && l[0].t !== 'Yo' && !s.name) l[0].t = /^(El|La|Los|Las|Un|Una|Yo|Tú|Él|Ella|Nosotros|Ellos|Ellas|Usted|Ustedes|No|Me|Te|Se|Nos|Le|Les|Lo|Mi|Tu|Su|Mis|Tus|Sus|Es|Está|Esta|Este|Esto|Eso|Ese|Esa|Hay|Qué|Cómo|Dónde|Cuándo|Cuánto|Cuál|Quién|Por|Para|Con|Sin|En|De|A|Si|Y|Pero|Aquí|Ahora|Hoy|Ayer|Mañana|Muy|Nunca|Siempre|Todo|Todos|Algo|Alguien|Nadie|Nada|Quiero|Tengo|Estoy|Soy|Vamos|Voy|Fue|Era|Son)$/.test(l[0].t) ? l[0].t.toLowerCase() : l[0].t; if (lang === 'es' && l[0]?.t === 'Yo') l[0].t = 'yo'; }
+  if (lang === 'es' || lang === 'fr' || lang === 'ar') { l = s.t.map(t => t[0]).join('').split(/\s+/).map(w => w.replace(EDGE, '')).filter(Boolean).map(t => ({ t })); if (lang === 'es' && l[0] && l[0].t !== 'Yo' && !s.name) l[0].t = /^(El|La|Los|Las|Un|Una|Yo|Tú|Él|Ella|Nosotros|Ellos|Ellas|Usted|Ustedes|No|Me|Te|Se|Nos|Le|Les|Lo|Mi|Tu|Su|Mis|Tus|Sus|Es|Está|Esta|Este|Esto|Eso|Ese|Esa|Hay|Qué|Cómo|Dónde|Cuándo|Cuánto|Cuál|Quién|Por|Para|Con|Sin|En|De|A|Si|Y|Pero|Aquí|Ahora|Hoy|Ayer|Mañana|Muy|Nunca|Siempre|Todo|Todos|Algo|Alguien|Nadie|Nada|Quiero|Tengo|Estoy|Soy|Vamos|Voy|Fue|Era|Son)$/.test(l[0].t) ? l[0].t.toLowerCase() : l[0].t; if (lang === 'es' && l[0]?.t === 'Yo') l[0].t = 'yo'; if (lang === 'fr' && l[0] && !s.name) l[0].t = l[0].t.replace(FIRST, w => w.toLowerCase()); }
   else l = s.t.filter(t => /[\p{L}\p{N}]/u.test(t[0])).map(t => ({ t: t[0], r: t.length > 1 ? t.at(-1) : '' }));
   return s._o = l;
 }
-export const orderable = (lang, s) => { const p = parts(lang, s); return p.length >= 3 && p.length <= 8 && new Set(p.map(x => x.t)).size > 2 && (lang === 'es' || lang === 'ar' || p.every(x => x.r || /^[A-Za-z0-9]+$/.test(x.t))) && !/[.?!。？！].+[.?!。？！]/.test(s.t.map(t => t[0]).join('')); };
+export const orderable = (lang, s) => { const p = parts(lang, s); return p.length >= 3 && p.length <= 8 && new Set(p.map(x => x.t)).size > 2 && (lang === 'es' || lang === 'fr' || lang === 'ar' || p.every(x => x.r || /^[A-Za-z0-9]+$/.test(x.t))) && !/[.?!。？！].+[.?!。？！]/.test(s.t.map(t => t[0]).join('')); };
 function orderQ(lang, s, env, pic) { const good = parts(lang, s); let bank = good.map((p, i) => ({ ...p, i })); for (let k = 0; k < 6; k++) { shuffle(bank, env.rng); if (bank.some((b, i) => b.t !== good[i].t)) break; } return { ask: 'Build the sentence', order: good, bank, s, prompt: { kind: 'text', text: s.en, pic }, hints: false, opts: [], a: -1 }; }
 export const inOrder = (q, picked) => picked.length === q.order.length && picked.every((p, i) => p.t === q.order[i].t);
 
@@ -51,7 +52,7 @@ const akinAny = (a, b) => a.phrase ? akin(a, b) : clash(a, b);
 
 export function make(lang, t, x, env) {
   if (x.verb) {
-    const [, who, want] = x.f[seenOf(env, x, 'verb') % x.f.length], base = { who, want, prompt: { kind: 'verb', who, en: WHO[who], verb: x.n, g: x.g, tense: x.tense } };
+    const [, who, want] = x.f[seenOf(env, x, 'verb') % x.f.length], base = { who, want, prompt: { kind: 'verb', who: who === 'je' && /^[aeiouhéèêâîôûœ]/.test(want) ? "j'" : who, en: WHO[who], verb: x.n, g: x.g, tense: x.tense } };
     if (t === 'verb-type') return { ...base, ask: 'Type the right form', typed: 1, skill: 'verb', hints: false, opts: [], a: -1 };
     const near = shuffle(x.all.filter(f => f[1] === who && f[0] !== x.tense), env.rng), same = shuffle(x.f.filter(f => f[1] !== who), env.rng), bad = []; for (const f of [...same.slice(0, 2), ...near, ...same.slice(2)]) if (bad.length < 3 && f[2] !== want && !bad.includes(f[2])) bad.push(f[2]);
     return { ...base, ask: 'Pick the right form', hints: false, grid: 1, ...opt({ kind: 'form', id: x.id, text: want }, bad.map((b, i) => ({ kind: 'form', id: 'x' + i, text: b })), env) };

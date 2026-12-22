@@ -1,0 +1,8 @@
+// French nouns that look like a verb form (la frappe, il frappe): drops example sentences where it is the verb. Run after build_lang.py fr. node tools/clean_sent_fr.mjs [--show]
+import fs from 'fs'; import { frenchForms } from './french_forms.mjs';
+const U = f => new URL('../data/french/' + f, import.meta.url), W = JSON.parse(fs.readFileSync(U('words.json'))), S = JSON.parse(fs.readFileSync(U('sent.json'))), F = await frenchForms(); let gone = 0; const empty = [];
+const PRO = /^(je|j|tu|il|elle|on|nous|vous|ils|elles|ne|n|me|m|te|t|se|s|qui|ça|cela|y|lui|personne|rien|tom|mary|marie|ziri|yanni)$/;
+for (const w of W) { if (w.pos !== 'noun' || !F.V.has(w.w) || !S[w.id]) continue; const bare = w.a && /^(le|la)$/.test(w.a);
+  const keep = S[w.id].filter(s => { const p = s.t.slice(0, s.b).map(t => t[0]).join('').toLowerCase().match(/\p{L}+/gu)?.at(-1) || '', after = s.t.slice(s.b + 1).map(t => t[0]).join(''), noun = /^ (de|du|des|d'|et|ou|est) /.test(after); return !(PRO.test(p) || (!p && !noun) || (bare && s.t[s.b][0].toLowerCase() === w.w && { le: 'la', la: 'le' }[w.a] === p) || /^-(tu|toi|vous|nous|le|la|les|moi|il|elle)/.test(after)); });
+  if (keep.length === S[w.id].length) continue; gone += S[w.id].length - keep.length; if (process.argv.includes('--show')) console.log(w.w, S[w.id].length, '>', keep.length, '|', S[w.id].filter(s => !keep.includes(s)).slice(0, 2).map(s => s.t.map(t => t[0]).join('')).join(' // ')); if (keep.length) S[w.id] = keep; else { delete S[w.id]; empty.push(w.w); } }
+fs.writeFileSync(U('sent.json'), JSON.stringify(S)); console.log(`french: ${gone} sentences dropped where the noun was a verb; left with no example: ${empty.join(' ')}`);

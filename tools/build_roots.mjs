@@ -2,7 +2,7 @@
 // Facts: Wiktionary through tools/slim_etymology.py (tools/cache/ety-*.json), KANJIDIC, CC-CEDICT. English relatives and the short
 // character meanings are in tools/root_text.mjs, written by Claude, an AI. A word with nothing certain is left out.
 // Shape: { id: { b: [base word, its reading, its meaning, ending], o: [language, form, meaning], e: 'English relatives', p: [[part, reading, meaning]], r: 'root letters' } }
-import fs from 'fs'; import zlib from 'zlib'; import { ES, ZH, ZH_SOUND, AR, JA, SKIP } from './root_text.mjs'; import { romaji, bare } from '../js/lang.js';
+import fs from 'fs'; import zlib from 'zlib'; import { ES, FR, ZH, ZH_SOUND, AR, JA, SKIP } from './root_text.mjs'; import { romaji, bare } from '../js/lang.js';
 const U = p => new URL(p, import.meta.url), J = p => JSON.parse(fs.readFileSync(U(p))), W = g => { const w = J(`../data/${g}/words.json`); return w.words || w; }, table = s => new Map(s.split(';').map(e => { const i = e.indexOf('='); return [e.slice(0, i), e.slice(i + 1)]; }));
 const flat = s => s.normalize('NFD').replace(/[^\x00-\x7f]/g, '').toLowerCase(), stop = new Set('to be a an the of or in on for with and at from someone something that is as by'.split(' ')), bits = s => flat(s).split(/[^a-z]+/).filter(w => w && !stop.has(w));
 const kinds = { verb: ['verb'], noun: ['noun', 'name'], adj: ['adj'], adv: ['adv'] }, NO = /uncertain|unknown|disputed|unclear|possibly|perhaps|probably|presumably|obscure|speculat|may be|might|suggest|likely|alleg|hypothes|according to|deemed|thought/i;
@@ -11,20 +11,21 @@ const text = e => e.startsWith('Etymology tree') ? e.split('\n').slice(1).filter
 function entries(D, w, key) { const all = D[key] || [], g = new Set(bits(w.g)), same = e => e.g.some(t => bits(t).some(b => g.has(b) || (b.length > 4 && [...g].some(x => x.slice(0, 5) === b.slice(0, 5))))); const pos = all.filter(e => (kinds[w.pos] || [w.pos]).includes(e.p)); const hit = pos.filter(same); return hit.length ? hit : pos.length === 1 && all.length <= 2 ? pos : all.filter(same); }
 const before = t => t.split(/\b(?:Compare|Cognate|cognate|Cf\.|cf\.|See also|Related|Doublet|doublet|Displaced|First attested|Akin|compare)\b/)[0];
 const LANG = '(?:(?:Late|Vulgar|Medieval|New|Classical|Ecclesiastical|Old|Middle|Andalusian|Hispanic|Ancient|Koine|Renaissance|Ottoman) )*(?:Latin|Greek|Arabic|French|Italian|English|German|Gothic|Frankish|Catalan|Portuguese|Occitan|Nahuatl|Taíno|Taino|Quechua|Basque|Gaulish|Dutch|Japanese|Turkish|Persian|Malay|Russian|Sanskrit|Hebrew|Aramaic|Chinese)';
-function ancestors(t) { const o = []; for (const m of before(t).matchAll(new RegExp(`(?:from|From|of|via|through) (?:the )?(${LANG}) ((?:(?:in|ad|dē|ab|per|sub|ante|dies|diēs|Lūnae|Jovis|Mārtis) )?[^\\s,.;()]+(?: (?:hōrā|Deum|contra|dīes|Mercurī|Dominicus))?)(?: \\(([^)“]*)(?:“([^”]*)”)?[^)]*\\))?`, 'gu'))) { let [, l, f, rom, g] = m; if (/Old Spanish|Proto/.test(l) || /^[*\-–[]|^(or|with|the|origin|nominative|sense|and|is|as|word|expression|plural|accusative|ad|ex|in|trademark)$|-$/.test(f)) continue; if (NO.test(t.slice(Math.max(0, m.index - 90), m.index).split('.').at(-1))) continue; if (/[^\u0000-\u024f\u1e00-\u1eff]/.test(f)) { f = (rom || '').split(',')[0].trim(); if (!f || /[^\u0000-\u024f\u0250-\u02ff\u1e00-\u1eff ]/.test(f)) continue; } o.push([l, f.replace(/[()]/g, ''), (g || '').replace(/[;:].*/, '').trim()]); } return o; }
+function ancestors(t, OLD = /Old Spanish|Proto/) { const o = []; for (const m of before(t).matchAll(new RegExp(`(?:from|From|of|via|through) (?:the )?(${LANG}) ((?:(?:in|ad|dē|ab|per|sub|ante|dies|diēs|Lūnae|Jovis|Mārtis) )?[^\\s,.;()]+(?: (?:hōrā|Deum|contra|dīes|Mercurī|Dominicus))?)(?: \\(([^)“]*)(?:“([^”]*)”)?[^)]*\\))?`, 'gu'))) { let [, l, f, rom, g] = m; if (OLD.test(l) || /^[*\-–[]|^(or|with|the|origin|nominative|sense|and|is|as|word|expression|plural|accusative|ad|ex|in|trademark)$|-$/.test(f)) continue; if (NO.test(t.slice(Math.max(0, m.index - 90), m.index).split('.').at(-1))) continue; if (/[^\u0000-\u024f\u1e00-\u1eff]/.test(f)) { f = (rom || '').split(',')[0].trim(); if (!f || /[^\u0000-\u024f\u0250-\u02ff\u1e00-\u1eff ]/.test(f)) continue; } o.push([l, f.replace(/[()]/g, ''), (g || '').replace(/[;:].*/, '').trim()]); } return o; }
 const report = [], short = s => s.replace(/\s*\([^)]*\)/g, '').trim(), told = (w, o) => { if (o.o && !o.e) { const g = new Set(bits(w.g)); if (!o.o[2] || (bits(o.o[2]).length && bits(o.o[2]).every(x => g.has(x)))) delete o.o; } if (SKIP.includes(bare(w.w))) delete o.o; return o; };   // a tie that says nothing new is no tie
 const write = (g, o, total) => { fs.writeFileSync(U(`../data/${g}/roots.json`), JSON.stringify(o)); const n = Object.keys(o).length; report.push(`${g}: ${n} of ${total} words, ${(JSON.stringify(o).length / 1024).toFixed(0)} KB`); };
 
-{ // Spanish: the word it is built on, the Latin or other word it comes from, an English relative
-  const words = W('spanish'), D = J('cache/ety-spanish.json'), E = table(ES), at = new Map(words.map(w => [w.w, w])), out = {};
+for (const [g, T, OLD] of [['spanish', ES, /Old Spanish|Proto/], ['french', FR, /(Old|Middle) French|^French|Proto|Frankish/]]) { // Spanish and French: the word it is built on, the Latin or other word it comes from, an English relative
+  const words = W(g), D = J(`cache/ety-${g}.json`), E = table(T), at = new Map(words.map(w => [w.w, w])), out = {};
   for (const w of words) { const o = {}, es = entries(D, w, w.w), t = es.map(e => text(e.e)).find(Boolean) || '', b = before(t);
     let m = [...b.matchAll(/(?<![\p{L}*-])(\p{Ll}{2,}) ?(?:\((?:“([^”]*)”)?[^)]*\) )?\+ ?\u200e?(-?\p{Ll}{2,})/gu)].find(m => !new RegExp(`(?:${LANG}) $`).test(b.slice(0, m.index)) && (at.has(m[1]) || D[m[1]]) && m[1] !== w.w && (m[3][0] === '-' || at.has(m[3])));
     if (m) o.b = [m[1], '', at.get(m[1])?.g || m[2] || '', m[3][0] === '-' ? m[3] : '+' + m[3] + '=' + at.get(m[3]).g]; else if ((m = b.match(/^(?:Deverbal from|From|Feminine of|Diminutive of|Augmentative of|Clipping of|Past participle of|Derived from|Shortening of|From the verb|Nominalization of|Clipped from) (\p{Ll}{3,})(?: \(“([^”]*)”\))?(?=[.,;]|$)/u)) && m[1] !== w.w && !/^(the|this|earlier|origin|sense|its)$/.test(m[1])) o.b = [m[1], '', at.get(m[1])?.g || m[2] || '', ''];
     if (o.b && !o.b[2]) delete o.b;
-    if (!o.b) { const A = ancestors(t); if (A.length) o.o = A.find(a => a[2]) || A[0]; }
+    if (!o.b) { const A = ancestors(t, OLD).filter(a => !/\+/.test(a[1])); if (A.length) o.o = A.find(a => a[2]) || A[0]; }
     const same = bits(w.g).find(x => x.length > 3 && (x.slice(0, 4) === flat(w.w).slice(0, 4))); if (E.has(w.w)) o.e = E.get(w.w); else if (same && o.o) o.e = same;
     told(w, o); if (Object.keys(o).length) out[w.id] = o; }
-  write('spanish', out, words.length); }
+  for (const k of E.keys()) if (!at.has(k)) report.push(`${g}: relative for a word not in the list: ${k}`);
+  write(g, out, words.length); }
 
 { // Mandarin: the characters it is made of
   const words = W('mandarin'), Z = table(ZH), out = {}, sound = new Set(ZH_SOUND), syl = s => s.toLowerCase().replace(/['’\s-]/g, '');

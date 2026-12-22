@@ -11,5 +11,19 @@
  },
  "zh": {
   "外面": "source: \"exterior\", \"outside\""
+ },
+ "fr": {
+  "cheveux": "plural of cheveu, \"hair\"",
+  "avion": "source: \"aeroplane\"",
+  "avant": "source: \"beforehand; earlier\"",
+  "vacances": "plural of vacance, \"vacation\"",
+  "beau": "source: \"handsome, fine, attractive\"",
+  "vêtements": "plural of vêtement, \"clothes\"",
+  "moins": "source: \"minus\", and it is the comparative of peu, \"little\"",
+  "beaucoup": "source: \"much, very much, a lot\"",
+  "on": "source: \"one, people, you, someone\" and \"we\"",
+  "elles": "source: \"they\" (feminine)",
+  "ça": "source: \"that\", \"this\", \"it\"",
+  "chez": "source: \"at the home of\""
  }
 }

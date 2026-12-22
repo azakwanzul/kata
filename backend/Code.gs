@@ -4,7 +4,7 @@
  *
  * @OnlyCurrentDoc  (limits this script's access to this one spreadsheet)
  */
-const GAMES = ["spanish", "mandarin", "japanese", "arabic", "geography"];
+const GAMES = ["spanish", "mandarin", "japanese", "arabic", "geography", "french"]; // add new games at the end: the place in this list is the row in the sheet
 const TRIES = 10; // wrong codes allowed per hour, from everyone together
 const CELL = 45000; // a cell holds at most 50,000 characters, so longer progress continues in the next cells
 

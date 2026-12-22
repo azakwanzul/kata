@@ -3,7 +3,7 @@ import { level } from './memory.js';
 import { keyOf } from './memory.js';
 import * as X from './extra.js';
 import { sentencesFor, grammarQs } from './stage.js';
-const TYPE_ASK = { es: 'Type it in Spanish', zh: 'Type the pinyin. Tones are not needed', ja: 'Type it in romaji', ar: 'Type it in Arabic' };
+const TYPE_ASK = { es: 'Type it in Spanish', fr: 'Type it in French', zh: 'Type the pinyin. Tones are not needed', ja: 'Type it in romaji', ar: 'Type it in Arabic' };
 
 const shuffle = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -82,7 +82,7 @@ const XT = new Set(['order', 'tone', 'verb-pick', 'verb-type', 'root-word', 'roo
 
 /** makes the rules object for one language */
 export function langGame(lang) {
-  const hasReading = item => lang !== 'es' && (lang === 'ja' ? !!item.r && item.r.length > 1 : lang === 'ar' ? (item.rx || []).length >= 3 : !!item.r);
+  const hasReading = item => lang !== 'es' && lang !== 'fr' && (lang === 'ja' ? !!item.r && item.r.length > 1 : lang === 'ar' ? (item.rx || []).length >= 3 : !!item.r);
   const opt = (list, good, env) => { const o = shuffle([good, ...list], env.rng); return { opts: o, a: o.indexOf(good) }; };
   return {
     lang, types: [...TYPES, ...X.TYPES], adaptive: true,

@@ -6,11 +6,13 @@ export function slips(a, b) {
   const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9; const d = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
   for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) { d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); } return d[m][n];
 }
+const ART = { es: /^(el|la|los|las|un|una) (?=.)/, fr: /^(le |la |les |un |une |l |l['’])(?=.)/ };
 const room = n => n >= 9 ? 2 : n >= 5 ? 1 : 0;
 
 // ---- the same answer written in different ways
 export const FOLD = {
   es: s => plain(s).replace(/[^a-z ]/g, '').replace(/ +/g, ' ').trim(),
+  fr: s => plain(s).replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/['’-]/g, ' ').replace(/[^a-z ]/g, '').replace(/ +/g, ' ').trim(),
   zh: s => plain(s.replace(/[üǖǘǚǜ]/g, 'v')).replace(/u:/g, 'v').replace(/[^a-z]/g, '').replace(/yv/g, 'yu').replace(/([nl])(v|yu)(?!a)/g, '$1u'),
   ja: s => plain(s).replace(/[^a-z]/g, '').replace(/sy(?=[auo])/g, 'sh').replace(/(ty|cy)(?=[auo])/g, 'ch').replace(/(zy|jy)(?=[auo])/g, 'j').replace(/si/g, 'shi').replace(/ti/g, 'chi').replace(/tu/g, 'tsu').replace(/(^|[^sc])hu/g, '$1fu').replace(/[zd]i/g, 'ji').replace(/du/g, 'zu').replace(/tch|cch/g, 'ch').replace(/ssh/g, 'sh').replace(/m(?=[bp])/g, 'n').replace(/([a-z])\1/g, '$1').replace(/ou/g, 'o').replace(/wo$/, 'o'),
   ar: s => bare(s).replace(/ـ/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ؤ/g, 'و').replace(/[ئى]/g, 'ي').replace(/ء/g, '').replace(/ة/g, 'ه').replace(/[^ء-ي ]/g, '').trim(),
@@ -36,15 +38,15 @@ export function judge(g, x, q, text, env) {
     return { ok: false, other: best === 0 || best < near && best <= 1 ? who.id : null };
   }
   if (x.verb) { // one letter changes the person, so only a missing accent or a slip away from the ending is forgiven
-    const es = g.lang === 'es', t = (es ? raw : bare(raw)).replace(/[.!?¡¿]/g, '').replace(es ? /^(yo|tú|tu|él|el|ella|usted|nosotros|nosotras|ellos|ellas|ustedes) (?=.)/ : /^(أنا|انا|هو|هي|نحن|هم) (?=.)/, '').trim(), f = es ? FOLD.es : FOLD.ar, w = q.want, clear = s => es ? s : bare(s); if (!f(t)) return null;
+    const fr = g.lang === 'fr', es = g.lang === 'es' || fr, t = (es ? raw : bare(raw)).replace(/[.!?¡¿]/g, '').replace(/’/g, "'").replace(fr ? /^(je |j'|tu |il |elle |on |nous |vous |ils |elles )(?=.)/ : es ? /^(yo|tú|tu|él|el|ella|usted|nosotros|nosotras|ellos|ellas|ustedes) (?=.)/ : /^(أنا|انا|هو|هي|نحن|هم) (?=.)/, '').trim(), f = fr ? FOLD.fr : es ? FOLD.es : FOLD.ar, w = q.want, clear = s => fr ? s.trim().replace(/ay(?=e)/g, 'ai').replace(/^((?:suis|es) .*é)e$/, '$1') : es ? s : bare(s); if (!f(t)) return null;   // paye and paie are both right, and so is je suis allée
     if (clear(t) === clear(w)) return { ok: true, exact: true }; const o = x.all.find(a => clear(a[2]) === clear(t)); if (o) return { ok: false, say: `That is the form for ${o[1]}, ${o[0]}.` };
     if (f(t) === f(w) || (es && w.length > 6 && slips(f(t), f(w)) === 1 && f(t).slice(-3) === f(w).slice(-3))) return { ok: true, slip: true }; return { ok: false };
   }
-  const L = g.lang, f = FOLD[L], ways = o => L === 'zh' ? [o.r] : L === 'ja' ? [o.t] : [o.w], script = /[぀-ヿ一-鿿]/.test(raw), key = o => o._f ??= f(ways(o)[0].toLowerCase()), noArt = s => L === 'es' ? s.replace(/^(el|la|los|las|un|una) (?=.)/, '') : s;
-  const t = noArt(f(raw)), same = o => script ? raw === o.w || raw === o.r : key(o) === t || (L === 'ar' && !/^ال/.test(bare(o.w)) && t.startsWith('ال') && t.slice(2) === key(o) && !env.words.some(y => key(y) === t)); if (!t && !script) return null;
-  const wrongArt = L === 'es' && x.a && /^(el|la) /.test(raw) && !x.a.split('/').includes(raw.split(' ')[0]);
+  const L = g.lang, f = FOLD[L], ways = o => L === 'zh' ? [o.r] : L === 'ja' ? [o.t] : [o.w], script = /[぀-ヿ一-鿿]/.test(raw), key = o => o._f ??= f(ways(o)[0].toLowerCase()), noArt = s => ART[L] ? s.replace(ART[L], '') : s;
+  const whole = f(raw), t = noArt(whole), same = o => script ? raw === o.w || raw === o.r : key(o) === t || (L === 'fr' && key(o) === whole) || (L === 'ar' && !/^ال/.test(bare(o.w)) && t.startsWith('ال') && t.slice(2) === key(o) && !env.words.some(y => key(y) === t)); if (!t && !script) return null;
+  const said = L === 'fr' && /^(le|la|un|une) /.exec(raw)?.[1], sx = { le: 'm', la: 'f' }[x.a] || (x.sx === 'm' || x.sx === 'f' ? x.sx : ''), wrongArt = said ? !!sx && (said === 'le' || said === 'un' ? 'm' : 'f') !== sx : L === 'es' && x.a && /^(el|la) /.test(raw) && !x.a.split('/').includes(raw.split(' ')[0]);
   if (L === 'ja' && !script && raw !== x.t) { const o = env.words.find(o => o.t === raw && f(o.t) === key(x)); if (o && plain(o.t) !== x.t) return { retry: true, length: true, other: o.id }; }   // ie and iie, koko and kōkō
-  if (same(x)) { const bareRaw = L === 'es' ? raw.replace(/^(el|la|los|las|un|una) (?=.)/, '') : raw; return { ok: true, exact: script || L === 'zh' || (!wrongArt && (bareRaw === ways(x)[0].toLowerCase() || (L === 'ar' && bare(raw) === bare(x.w)) || (L === 'ja' && raw.replace(/[ '’-]/g, '') === plain(x.t).replace(/[ ']/g, '') && !/[āīūēō]/.test(x.t)))) }; }
+  if (same(x)) { const bareRaw = ART[L] ? raw.replace(/’/g, "'").replace(ART[L], '') : raw; return { ok: true, exact: script || L === 'zh' || (!wrongArt && (bareRaw === ways(x)[0].toLowerCase() || (L === 'ar' && bare(raw) === bare(x.w)) || (L === 'ja' && raw.replace(/[ '’-]/g, '') === plain(x.t).replace(/[ ']/g, '') && !/[āīūēō]/.test(x.t)))) }; }
   const twin = env.words.filter(o => o !== x && same(o));
   const fits = twin.find(o => clash(x, o)) || (x.alt?.some(a => f(a) === t) && { w: x.alt.find(a => f(a) === t) }); if (fits) return { retry: true, other: fits.id };
   if (twin.length) return { ok: false, other: twin[0].id };
@@ -52,6 +54,7 @@ export function judge(g, x, q, text, env) {
   for (const w of [key(x)]) {
     const s = slips(t, w); if (s > room(w.length)) continue;
     if (L === 'es') { const V = /[aeiou]$/; if (t.length === w.length && s === 1 && t.at(-1) !== w.at(-1) && V.test(t) && V.test(w)) continue; if (x.pos === 'verb' && /[aei]r$/.test(w) && t.slice(-2) !== w.slice(-2)) continue; }   // perro and perra, hablar and hablas are not typing slips
+    if (L === 'fr') { if (x.pos === 'adj' && (t === w + 'e' || w === t + 'e')) continue; if (x.pos === 'verb' && /(er|ir|re)$/.test(w) && t.slice(-2) !== w.slice(-2)) continue; }   // petit and petite, parler and parlez
     return { ok: true, slip: true };
   }
   return { ok: false };

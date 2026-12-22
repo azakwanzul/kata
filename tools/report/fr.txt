@@ -1,0 +1,4 @@
+french: 3483 words (483 core), 3290 with sentences, 365 with pictures, dictionary 88819
+core words without a sentence or a picture: 8
+alternative not in dictionary: se rappeler
+extended words left out of the game, no sentence evidence for the meaning: 1032

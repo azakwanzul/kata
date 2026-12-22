@@ -1,10 +1,10 @@
 """Builds data/<lang>/{words,sent,dict}.json from open sources and writes tools/report/<lang>.txt with everything it flagged.
-usage: tools/.venv/bin/python tools/build_lang.py [es zh ja ar]"""
+usage: tools/.venv/bin/python tools/build_lang.py [es fr zh ja ar]"""
 import json, re, sys, math, os, bz2, gzip, csv, random, itertools, unicodedata, collections
 from pathlib import Path
 T = Path(__file__).parent; C = T/'cache'; OUT = T.parent/'data'; REP = T/'report'; REP.mkdir(exist_ok=True)
-NAME = {'es':'spanish','zh':'mandarin','ja':'japanese','ar':'arabic'}
-TATO = {'es':'spa','zh':'cmn','ja':'jpn','ar':'ara'}
+NAME = {'es':'spanish','fr':'french','zh':'mandarin','ja':'japanese','ar':'arabic'}
+TATO = {'es':'spa','fr':'fra','zh':'cmn','ja':'jpn','ar':'ara'}
 EXT_TARGET = 3000
 NFC = lambda s: unicodedata.normalize('NFC', s)
 BLOCK = re.compile(r"\b(sex\w*|rape\w*|kill\w*|suicid\w*|murder\w*|hitler|nazi\w*|fuck\w*|shit\w*|bitch\w*|damn|whore|prostitut\w*|penis|pee|dick|hooker|virgin|vagina|nude|naked|slut|porn\w*|drunk|corpse|tortur\w*|terroris\w*|breasts?|buttocks|arse|ass|asshole|testic\w*|semen|masturbat\w*|faggot|slave|feces|excrement|urine|piss\w*|fart\w*|damned|bastard|idiot|condom|orgasm|erotic|heroin|cocaine|genital\w*|nigg\w*|jew\w*|god damn)\b", re.I)
@@ -58,10 +58,15 @@ def load_freq(f):
     return d
 OM = {o['emoji'].replace('️',''): o for o in json.load(open(C/'openmoji.json'))}
 def core_rows():
+    FR, MORE, last = {}, collections.defaultdict(list), ''
+    for l in open(T/'core_fr.txt', encoding='utf-8'):   # '+english|pos|topic|french' is a word only French needs, placed after the line above it
+        if l[0] == '+': MORE[last].append(l[1:].rstrip('\n').split('|'))
+        elif l[0] != '#': last, FR[last] = l.rstrip('\n').split('=', 1)
     for l in open(T/'core_words.txt', encoding='utf-8'):
         if l.startswith('#') or not l.strip(): continue
         en, pos, top, es, zh, ja, ar, pic = l.rstrip('\n').split('|')
-        yield dict(en=en, pos=pos, top=top, es=es, zh=zh, ja=ja, ar=NFC(ar), pic=OM[pic.replace('️','')]['hexcode'] if pic else '')
+        yield dict(en=en, pos=pos, top=top, es=es, fr=FR.get(en, '-'), zh=zh, ja=ja, ar=NFC(ar), pic=OM[pic.replace('️','')]['hexcode'] if pic else '')
+        for e, p, t, w in MORE[en]: yield dict(en=e, pos=p, top=t, es='-', fr=w, zh='-', ja='-', ar='-', pic='')
 PICNAME = {}
 for o in OM.values():
     if o['group'] in ('animals-nature','food-drink','objects','travel-places','activities') and not o['skintone']:
@@ -145,7 +150,7 @@ def pick_sents(cands, n=16):
         if len(out) == n: break
     return out
 
-# ---------- Spanish ----------
+# ---------- Spanish and French ----------
 def wiki(f):
     D = collections.defaultdict(list)
     for l in open(C/f, encoding='utf-8'):
@@ -175,8 +180,16 @@ class Evidence:
         return a[2] + (', ' + re.sub('^to ', '', b[2]) if b and len(a[2] + b[2]) < 24 else '')
 def good_senses(d): return [s for s in d['s'] if not s['fo'] and not (set(s['t']) & BADTAG)]
 POSMAP = {'intj':('intj','phrase','noun','adv'),'num':('num','adj'),'conj':('conj','adv','prep'),'prep':('prep','adv','conj','noun','prep_phrase'),'pron':('pron','det','adv','particle'),'adv':('adv','phrase','particle','intj','adj','prep_phrase','noun'),'adj':('adj','det','num','noun','pron'),'noun':('noun',),'verb':('verb',)}
-def build_es():
-    D = wiki('es.jsonl'); F = load_freq('freq_es.txt'); rep = []; words = []
+ELIDED = {'l':'le','d':'de','j':'je','qu':'que','n':'ne','s':'se','c':'ce','m':'me','t':'te','jusqu':'jusque','lorsqu':'lorsque','puisqu':'puisque','quoiqu':'quoique'}
+ROMANCE = {   # what differs between the two languages built from Wiktionary
+    'es': dict(word=r'[a-záéíóúüñ]+', tok=r'\w+', near=r'\b(el|la|los|las|un|una|mi|tu|su|este|esta|ese|esa|aquel|aquella|al|del|de|en|con|sin|por|para|nuestro|nuestra|mucho|mucha|poco|poca|hay|qué|tengo|tiene|otro|otra|gran|buen|buena|algún|alguna|ningún|ninguna|cada|más|como|es|son) $'),
+    'fr': dict(word=r"[a-zàâäçéèêëîïôöùûüœæ'-]+", tok=r"(?:aujourd'hui|quelqu'un|peut-être|là-bas|après-midi|grand-(?:père|mère)s?|week-ends?|rendez-vous|petit-déjeuner|\w+)", near=r"\b((le|la|les|un|une|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|votre|vos|nos|leur|ce|cet|cette|ces|au|aux|du|des|de|en|dans|avec|sans|pour|par|sur|quel|quelle|autre|grand|grande|petit|petite|bon|bonne|chaque|plus|comme|est|sont|a|ai|as|avez|avons) |[ld]')$")}
+def build_rom(L):
+    R = ROMANCE[L]; TOK = re.compile(R['tok'], re.I); fr = L == 'fr'
+    D = wiki(f'{L}.jsonl'); F = load_freq(f'freq_{L}.txt'); rep = []; words = []
+    if fr: F = {**F, **{k: F[k + "'"] for k in ELIDED if k + "'" in F}}
+    def texts():
+        for i, s, en in pairs(L): yield i, s.replace('’', "'").replace('\u202f', '\u00a0') if fr else s, en
     def gender(ds):
         g = {x for d in ds for s in good_senses(d)[:2] for x in s['t'] if x in ('masculine','feminine')}
         ga = next((d['ga'][0] for d in ds if d['ga'] and d['ga'][0]), '')
@@ -184,6 +197,15 @@ def build_es():
         return g
     AART = {'agua','aula','arma','alma','águila','área','hambre','hacha','ala','ama','ave','arte','habla','ancla','arpa','alba','aula','asma','hada'}
     FIXED = {'mar':'el','azúcar':'el','color':'el','gafas':'las','vacaciones':'las','arte':'el','soldado':'el','médico':'el','calor':'el','puente':'el'}
+    ASP = {w for w, ds in D.items() if any(d.get('h') for d in ds)} | {'onze', 'oui', 'ouistiti', 'yaourt', 'yacht', 'yoga', 'yen'} if fr else set()   # le héros, le onze: no l'
+    FIXED_FR = {'mort':'feminine','amour':'masculine','après-midi':'masculine','bus':'masculine','gens':'masculine'}
+    MANY = {'cheveux', 'gens', 'vacances', 'toilettes', 'lunettes', 'vêtements', 'nouvelles', 'parents', 'maths', 'mathématiques', 'ciseaux', 'fiançailles', 'environs', 'alentours', 'frais', 'épinards', 'pâtes', 'funérailles', 'ténèbres'}
+    def article_fr(w, ds):   # (article, m or f): l' and les hide the gender, so it is kept beside them
+        g = {'masculine', 'feminine'} & {FIXED_FR.get(w)} or gender(ds); sx = 'm/f' if len(g) == 2 else 'f' if 'feminine' in g else 'm' if g else ''
+        if not sx: return '', ''
+        if w in MANY: return 'les', sx
+        if re.match('[aeiouhàâéèêîïôûœæ]', w) and w not in ASP: return "l'", sx
+        return {'m': 'le', 'f': 'la', 'm/f': 'le/la'}[sx], ''
     def article(w, ds):
         if w in FIXED: return FIXED[w]
         g = gender(ds)
@@ -196,17 +218,18 @@ def build_es():
         gl = allg(s for d in ds for s in good_senses(d))
         e = dict(id=w, w=w, pos=pos, g=g, top=top, pic=pic, tier=tier, alt=list(alts), s=pieces(gl))
         if pos == 'noun':
-            a = article(w, ds); e['a'] = a; e['f'] = 1 if a == 'el' and 'feminine' in gender(ds) else 0
+            if fr: e['a'], e['sx'] = article_fr(w, ds); a = e['a']
+            else: a = article(w, ds); e['a'] = a; e['f'] = 1 if a == 'el' and 'feminine' in gender(ds) else 0
             if not a and tier == 1: rep.append(f'NO GENDER: {w}')
         return e, gl
     skip = set()
     for r in core_rows():
-        if r['es'] == '-': continue
-        w, *alts = r['es'].split(';')
+        if r[L] == '-': continue
+        w, *alts = r[L].split(';')
         e, gl = mk(w, r['pos'], r['en'], r['top'], r['pic'], 1, alts)
         if not gl: gl = allg(s for d in D.get(w, []) for s in d['s']); e['s'] = pieces(gl)
         if not gl: rep.append(f'NOT IN DICTIONARY, dropped: {w} = {r["en"]}'); continue
-        if not confirms(r['en'], gl) and w not in OKAY.get('es', {}): rep.append(f'MEANING NOT CONFIRMED, dropped: {w} = {r["en"]} | source: {"; ".join(gl[:4])[:120]}'); continue
+        if not confirms(r['en'], gl) and w not in OKAY.get(L, {}): rep.append(f'MEANING NOT CONFIRMED, dropped: {w} = {r["en"]} | source: {"; ".join(gl[:4])[:120]}'); continue
         for a in alts:
             if a not in D: rep.append(f'alternative not in dictionary: {a}')
         e['rank'] = min([F.get(x, (99999,))[0] for x in (w,)]); words.append(e); skip |= {w, *alts}
@@ -227,54 +250,56 @@ def build_es():
                 for t in s['fo']:
                     if t: lemma.setdefault(w, set()).add(t)
     EV = Evidence()
-    for i, s, en in pairs('es'):
-        ts = [t.lower() for t in re.findall(r'\w+', s)]
+    for i, s, en in texts():
+        ts = [ELIDED.get(t, t) if fr else t for t in map(str.lower, TOK.findall(s))]
         if len(ts) < 14: EV.add([k for t in ts for k in ({t} if t in D else set()) | lemma.get(t, set())], en)
     ext = []; noev = 0
     for w, _ in score.most_common():
         if len(ext) >= EXT_TARGET: break
-        if w in skip or len(w) < 3 or not re.fullmatch(r'[a-záéíóúüñ]+', w): continue
+        if w in skip or len(w) < 3 or not re.fullmatch(R['word'], w): continue
         ds = [d for d in D.get(w, []) if d['p'] in ('noun','verb','adj','adv','conj','prep','pron','det') and good_senses(d)]
         if not ds or any('past' in x['t'] for d in D.get(w, []) for x in d['s'][:1]): continue
         opt = [(d, EV.best(w, allg(good_senses(d)))) for d in ds]; opt = [(d, g) for d, g in opt if g]
         if not opt: noev += 1; continue
         full = EV.best(w, allg(s for d in ds for s in good_senses(d)))
         d, g = next(((d, g) for d, g in opt if g.split(',')[0] == full.split(',')[0]), opt[0]); gl = allg(good_senses(d))
-        if any(BLOCK.search(x) for x in gl) or norm_piece(g) == w or w in DROP.get('es', []): continue
+        if any(BLOCK.search(x) for x in gl) or norm_piece(g) == w or w in DROP.get(L, []): continue
         g = tidy(g, d['p'] == 'verb')
         e, _g = mk(w, d['p'], g, '', '', 2); 
         if d['p'] == 'noun' and not e['a']: continue
-        if d['p'] == 'noun' and len(gender([d])) == 2 and w.endswith('a'): e['a'] = article(w, [d])
+        if fr and d['p'] == 'noun': e['a'], e['sx'] = article_fr(w, [d])   # the gender that goes with this meaning: la tour, le tour
+        elif d['p'] == 'noun' and len(gender([d])) == 2 and w.endswith('a'): e['a'] = article(w, [d])
         e['pic'] = ext_pic(e, None); ext.append(e)
     rep.append(f'extended words left out of the game, no sentence evidence for the meaning: {noev}'); words += ext
     idx = {w['w']: w for w in words}; cand = collections.defaultdict(list); rk = lambda t: F.get(t, (60000,))[0]
     def lem(t):
-        t = t.lower(); w = idx.get(t)
+        t = t.lower(); t = ELIDED.get(t, t) if fr else t; w = idx.get(t)
         if w: return w['id']
         for d in D.get(t, []):
             for x in d['s']:
                 for f in x['fo']:
                     if f in idx: return idx[f]['id']
     lab = labeler(words, lem, lambda t: rk(t.lower()) <= 150 or (t[0].isupper() and t.lower() not in F))
-    for i, s, en in pairs('es'):
-        toks = re.findall(r'\w+', s)
+    for i, s, en in texts():
+        toks = TOK.findall(s)
         if not 3 <= len(toks) <= 9: continue
         low = [t.lower() for t in toks]; hard = max(rk(t) for t in low)
-        for m in re.finditer(r'\w+', s):
+        for m in TOK.finditer(s):
             w = idx.get(m[0].lower())
             if not w or len(cand[w['id']]) > 400 or low.count(m[0].lower()) > 1: continue
             if w['tier'] == 1 and not confirms(w['g'], [en]) and w['pos'] in ('noun','verb','adj'): continue
             if w['tier'] == 2 and not any(p and stemset(p) and stemset(p) <= stemset(en) for p in w['s'][:4]): continue
-            nounlike = w['pos'] != 'noun' or re.search(r'\b(el|la|los|las|un|una|mi|tu|su|este|esta|ese|esa|aquel|aquella|al|del|de|en|con|sin|por|para|nuestro|nuestra|mucho|mucha|poco|poca|hay|qué|tengo|tiene|otro|otra|gran|buen|buena|algún|alguna|ningún|ninguna|cada|más|como|es|son) $', s[:m.start()].lower())
-            x = {'t': [[s[:m.start()]], [m[0]], [s[m.end():]]], 'b': 1, 'en': en, 'n': int(i)}; lab(x, w['id'], re.findall(r'\w+', s[:m.start()]) + re.findall(r'\w+', s[m.end():]))
+            nounlike = w['pos'] != 'noun' or re.search(R['near'], s[:m.start()].lower())
+            x = {'t': [[s[:m.start()]], [m[0]], [s[m.end():]]], 'b': 1, 'en': en, 'n': int(i)}; lab(x, w['id'], TOK.findall(s[:m.start()]) + TOK.findall(s[m.end():]))
             cand[w['id']].append((hard + len(s)*40 + (3000 if 'Tom' in s else 0) + (0 if nounlike else 9000), x))
     sents = {k: pick_sents(v) for k, v in cand.items() if v}
     dic = []
+    def art(w, d): return '|'.join(x for x in article_fr(w, [d]) if x) if fr else {'masculine':'el','feminine':'la'}.get(next(iter(gender([d])), ''), '')
     for w, ds in D.items():
         for d in ds:
             gl = [s['g'][-1] for s in d['s'] if not s['fo'] and 'vulgar' not in s['t']]
-            if gl and d['p'] not in ('name','character','symbol'): dic.append([w, {'masculine':'el','feminine':'la'}.get(next(iter(gender([d])), ''), '') if d['p'] == 'noun' else '', '; '.join(gl[:3])[:80], rk(w) if rk(w) < 60000 else 0])
-    write('es', words, sents, dic, rep)
+            if gl and d['p'] not in ('name','character','symbol'): dic.append([w, art(w, d) if d['p'] == 'noun' else '', '; '.join(gl[:3])[:80], rk(w) if rk(w) < 60000 else 0])
+    write(L, words, sents, dic, rep)
 
 # ---------- Mandarin ----------
 TONES = {'a':'āáǎà','e':'ēéěè','i':'īíǐì','o':'ōóǒò','u':'ūúǔù','ü':'ǖǘǚǜ'}
@@ -659,4 +684,4 @@ def build_ar():
     write('ar', words, sents, dic, rep)
 
 if __name__ == '__main__':
-    for l in sys.argv[1:] or ['es','zh','ja','ar']: print('==', l); globals()['build_' + l]()
+    for l in sys.argv[1:] or ['es','fr','zh','ja','ar']: print('==', l); build_rom(l) if l in ROMANCE else globals()['build_' + l]()

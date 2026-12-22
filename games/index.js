@@ -6,12 +6,13 @@ import { geoGame } from '../js/geo.js';
 const common = { push: true, newPerDay: 8, typing: 'more' };
 export const GAMES = {
   spanish: { id: 'spanish', name: 'Spanish', mark: 'ñ', lang: 'es', tag: 'es', unit: 'words', ...langGame('es'), defaults: { ...common, sounds: true } },
+  french: { id: 'french', name: 'French', mark: 'ç', lang: 'fr', tag: 'fr', unit: 'words', sounds: true, ...langGame('fr'), defaults: { ...common, sounds: true } },
   mandarin: { id: 'mandarin', name: 'Mandarin', mark: '字', lang: 'zh', tag: 'zh-Hans', unit: 'words', font: 'mandarin', ...langGame('zh'), defaults: { ...common, pinyin: 'first', sounds: true, readings: false } },
   japanese: { id: 'japanese', name: 'Japanese', mark: 'あ', lang: 'ja', tag: 'ja', unit: 'words', font: 'japanese', starter: ['hiragana', 'katakana'], ...langGame('ja'), defaults: { ...common, romaji: 'first', furigana: 'fade', readings: false, starter: [] } },
   arabic: { id: 'arabic', name: 'Arabic', mark: 'ع', lang: 'ar', tag: 'ar', rtl: true, unit: 'words', font: 'arabic', starter: ['letters'], ...langGame('ar'), defaults: { ...common, harakat: 'always', translit: 'off', readings: true, starter: [] } },
   geography: { id: 'geography', name: 'Geography', mark: 'globe', geo: true, unit: 'places', ...geoGame(), defaults: { ...common, packs: ['country', 'landmark'], names: '', topics: ['money', 'food', 'history'] } },
 };
-export const ORDER = ['spanish', 'mandarin', 'japanese', 'arabic', 'geography'];
+export const ORDER = ['spanish', 'french', 'mandarin', 'japanese', 'arabic', 'geography'];
 export const PACKS = { country: 'Countries', landmark: 'Landmarks', my: 'Malaysian states', us: 'US states', city: 'Major cities', river: 'Rivers', mountain: 'Mountain ranges', sea: 'Seas and straits' };
 
 /** Loads the data pack of one game. getJson(path) lets the simulation use the same code. */
@@ -19,11 +20,11 @@ export async function loadPack(g, getJson) {
   const D = `data/${g.id}/`;
   if (g.study) return g.readPack(await getJson(D + 'pack.json'));
   if (!g.geo) {
-    const none = () => ({}), [words, sents, starter, grammar, extra, roots, lit] = await Promise.all([getJson(D + 'words.json'), getJson(D + 'sent.json'), g.starter ? getJson(D + 'starter.json') : {}, getJson(D + 'grammar.json'), getJson(D + 'extra.json'), getJson(D + 'roots.json').catch(none), getJson(D + 'lit.json').catch(none)]);
+    const none = () => ({}), [words, sents, starter, grammar, extra, roots, lit, sounds] = await Promise.all([getJson(D + 'words.json'), getJson(D + 'sent.json'), g.starter ? getJson(D + 'starter.json') : {}, getJson(D + 'grammar.json'), getJson(D + 'extra.json'), getJson(D + 'roots.json').catch(none), getJson(D + 'lit.json').catch(none), g.sounds ? getJson(D + 'sounds.json').catch(none) : null]);
     grammar.forEach((x, i) => { x._i = i; x.gram = true; });
     words.forEach((w, i) => { w._i = i; w.s ||= []; w.alt ||= []; });
     const letters = Object.entries(starter).flatMap(([set, l]) => l.map(x => ({ ...x, set, letter: true }))); letters.forEach((x, i) => x._i = i);
-    return { words, sents, letters, grammar, extra, roots, lit, extras: extraItems(g.lang, extra, new Map(words.map(w => [w.id, w]))) };
+    return { words, sents, letters, grammar, extra, roots, lit, sounds, extras: extraItems(g.lang, extra, new Map(words.map(w => [w.id, w]))) };
   }
   const [countries, places, world, my, us, shapes, names, extra] = await Promise.all(['countries', 'places', 'world', 'my', 'us', 'shapes', 'names', 'extra'].map(f => getJson(D + f + '.json')));
   const packs = { country: countries.map(c => ({ ...c, ...extra[c.id], c: world.c[c.id].c, rn: names[c.id] })), my: my.items.map(c => ({ ...c, c: my.map.c[c.id].c })), us: us.items.map(c => ({ ...c, c: us.map.c[c.id].c })) };
@@ -46,7 +47,7 @@ export function makeEnv(g, data, S, { rng = Math.random } = {}) {
     if (st.length) { const w = [...data.words]; while (st.length) items.push(...st.splice(0, 5), ...w.splice(0, 3)); items.push(...w); } else items = data.words;
     // your own words come first, then the ones you asked to learn soon
     const O = Object.entries(S.meta.own || {}).filter(([, o]) => !o.off).sort((a, b) => a[1].at - b[1].at), by = new Map(data.words.map(x => [x.id, x])), soon = O.map(([id, o]) => o.w ? null : by.get(id)).filter(Boolean);
-    own = O.filter(([, o]) => o.w).map(([id, o]) => ({ id, w: o.w, r: o.r, t: o.t, a: o.a, g: o.g, pos: /^to /.test(o.g) ? 'verb' : 'noun', s: [], alt: [], own: 1, _i: 300 }));
+    own = O.filter(([, o]) => o.w).map(([id, o]) => ({ id, w: o.w, r: o.r, t: o.t, a: o.a, sx: o.sx, g: o.g, pos: /^to /.test(o.g) ? 'verb' : 'noun', s: [], alt: [], own: 1, _i: 300 }));
     if (O.length) items = [...own, ...soon, ...items.filter(x => !soon.includes(x))];
   }
   const pool = g.geo || g.study ? data.all : [...data.words, ...data.letters, ...data.grammar, ...data.extras], base = data._by ??= new Map(pool.map(x => [x.id, x])), byId = own.length ? { get: id => base.get(id) || own.find(x => x.id === id) } : base;

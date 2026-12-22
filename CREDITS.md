@@ -4,7 +4,7 @@ Kata is built from open data. Word lists, meanings and sentences were selected, 
 
 | Source | Used for | Licence |
 |-|-|-|
-| [Wiktionary](https://www.wiktionary.org) through [kaikki.org](https://kaikki.org) | Spanish and Arabic words, and the word histories in all four languages | CC BY-SA 4.0 |
+| [Wiktionary](https://www.wiktionary.org) through [kaikki.org](https://kaikki.org) | Spanish, French and Arabic words, French pronunciations, and the word histories in all five languages | CC BY-SA 4.0 |
 | [CC-CEDICT](https://cc-cedict.org) | Chinese dictionary | CC BY-SA 4.0 |
 | [JMdict and KANJIDIC2](https://www.edrdg.org) | Japanese dictionary. Property of the Electronic Dictionary Research and Development Group, used under its licence | CC BY-SA 4.0 |
 | [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) | Chinese word levels | MIT |

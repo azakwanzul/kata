@@ -14,5 +14,9 @@ for line in sys.stdin:
     cats = [c if isinstance(c, str) else c.get('name') for c in d.get('categories', [])]
     rc = [c for c in cats if c and 'belonging to the root' in c]
     ga = [(x.get('args') or {}).get('1') for x in d.get('head_templates', [])][:1]
-    out.write(json.dumps({'w': d['word'], 'p': d.get('pos'), 's': s, 'f': f, 'root': root, 'rc': rc, 'ga': ga}, ensure_ascii=False) + '\n'); n += 1
+    more = {}   # French: how it sounds, and an h that blocks l'
+    ipa = [x['ipa'] for x in d.get('sounds', []) if x.get('ipa')]
+    if d.get('lang_code') == 'fr' and ipa: more['i'] = ipa[0]
+    if any('aspirated h' in (c if isinstance(c, str) else c.get('name') or '') for x in [d, *d.get('senses', [])] for c in x.get('categories', [])): more['h'] = 1
+    out.write(json.dumps({'w': d['word'], 'p': d.get('pos'), 's': s, 'f': f, 'root': root, 'rc': rc, 'ga': ga, **more}, ensure_ascii=False) + '\n'); n += 1
 print(n, 'entries')
