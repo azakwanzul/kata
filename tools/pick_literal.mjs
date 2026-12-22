@@ -1,0 +1,7 @@
+// Picks the short, easy sentences that get a word by word line first: together they cover the most common words of each language.
+// usage: node tools/pick_literal.mjs <game> [top words] -> prints number, sentence, English
+import fs from 'fs'; const U = p => new URL(p, import.meta.url), J = p => JSON.parse(fs.readFileSync(U(p)));
+export function choose(g, top = 1000) { const w = J(`../data/${g}/words.json`), W = w.words || w, at = new Map(W.map((x, i) => [x.id, i])), by = new Map(); for (const [k, l] of Object.entries(J(`../data/${g}/sent.json`))) for (const q of l) { const o = by.get(q.n) || { q, own: new Set() }; o.own.add(at.get(k)); by.set(q.n, o); }
+  const len = o => o.q.t.map(t => t[0]).join('').length, all = [...by.values()].filter(o => !o.q.x), need = new Set(all.flatMap(o => [...o.own]).filter(i => i < top)), pool = all.map(o => ({ ...o, hi: Math.max(...o.own, ...(o.q.u || [])), l: len(o) })).filter(o => o.hi < top * 1.5), got = [];
+  for (;;) { let b = null, bs = 0; for (const o of pool) { let c = 0; for (const i of o.own) if (need.has(i)) c++; const s = c && c - o.l / 400 - o.hi / 5000; if (s > bs) { bs = s; b = o; } } if (!b) break; for (const i of b.own) need.delete(i); got.push(b); } return got.map(o => o.q); }
+if (process.argv[1]?.endsWith('pick_literal.mjs')) for (const q of choose(process.argv[2], +process.argv[3] || 1000)) console.log(q.n + '\t' + q.t.map(t => t[0]).join('') + '\t' + q.en);

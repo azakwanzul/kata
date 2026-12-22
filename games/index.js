@@ -19,11 +19,11 @@ export async function loadPack(g, getJson) {
   const D = `data/${g.id}/`;
   if (g.study) return g.readPack(await getJson(D + 'pack.json'));
   if (!g.geo) {
-    const [words, sents, starter, grammar, extra] = await Promise.all([getJson(D + 'words.json'), getJson(D + 'sent.json'), g.starter ? getJson(D + 'starter.json') : {}, getJson(D + 'grammar.json'), getJson(D + 'extra.json')]);
+    const none = () => ({}), [words, sents, starter, grammar, extra, roots, lit] = await Promise.all([getJson(D + 'words.json'), getJson(D + 'sent.json'), g.starter ? getJson(D + 'starter.json') : {}, getJson(D + 'grammar.json'), getJson(D + 'extra.json'), getJson(D + 'roots.json').catch(none), getJson(D + 'lit.json').catch(none)]);
     grammar.forEach((x, i) => { x._i = i; x.gram = true; });
     words.forEach((w, i) => { w._i = i; w.s ||= []; w.alt ||= []; });
     const letters = Object.entries(starter).flatMap(([set, l]) => l.map(x => ({ ...x, set, letter: true }))); letters.forEach((x, i) => x._i = i);
-    return { words, sents, letters, grammar, extra, extras: extraItems(g.lang, extra, new Map(words.map(w => [w.id, w]))) };
+    return { words, sents, letters, grammar, extra, roots, lit, extras: extraItems(g.lang, extra, new Map(words.map(w => [w.id, w]))) };
   }
   const [countries, places, world, my, us, shapes, names, extra] = await Promise.all(['countries', 'places', 'world', 'my', 'us', 'shapes', 'names', 'extra'].map(f => getJson(D + f + '.json')));
   const packs = { country: countries.map(c => ({ ...c, ...extra[c.id], c: world.c[c.id].c, rn: names[c.id] })), my: my.items.map(c => ({ ...c, c: my.map.c[c.id].c })), us: us.items.map(c => ({ ...c, c: us.map.c[c.id].c })) };
@@ -64,5 +64,5 @@ export function makeEnv(g, data, S, { rng = Math.random } = {}) {
   // questions you reported: that kind of question, or only that sentence, stays away
   const hide = new Set(), badN = new Set(); let sents = data.sents; for (const r of Object.values(S.meta.rep || {})) if (!r.off) { if (r.n) { badN.add(r.n); if (sents?.[r.id]?.some(s => s.n === r.n)) { if (sents === data.sents) sents = { ...sents }; sents[r.id] = sents[r.id].filter(s => s.n !== r.n); if (!sents[r.id].length) delete sents[r.id]; } } else hide.add(r.key + '~' + r.t); }
   const ids = S => { const o = new Set(); for (const k in S.cards) o.add(k.slice(0, k.lastIndexOf('|'))); const on = new Set(items); return [...o].filter(id => on.has(byId.get(id))); };
-  return { S, rng, settings, items, byId, all: data.all, words: own.length ? [...own, ...data.words] : data.words, own, letters: data.letters, sents, hide, badN, extra: data.extra, startedIds: ids, grammar: data.grammar, skip, check, data, lane, size, skillsOf: x => g.geo ? g.all(x, { settings: { ...settings, topics: [] } }) : g.study ? [] : ['meaning'] };
+  return { S, rng, lang: g.lang, settings, items, byId, all: data.all, words: own.length ? [...own, ...data.words] : data.words, own, letters: data.letters, sents, hide, badN, extra: data.extra, startedIds: ids, grammar: data.grammar, skip, check, data, lane, size, skillsOf: x => g.geo ? g.all(x, { settings: { ...settings, topics: [] } }) : g.study ? [] : ['meaning'] };
 }
