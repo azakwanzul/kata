@@ -4,14 +4,15 @@ import { bare, clash, strip, tones } from './lang.js';
 import { roundOf, typedType, split } from './engine.js';
 import { sentencesFor } from './stage.js';
 const shuffle = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-export const WHO = { je: 'I', tu: 'you', il: 'he or she', nous: 'we', vous: 'you, polite or several', ils: 'they', yo: 'I', tú: 'you', él: 'he or she', nosotros: 'we', ellos: 'they', أَنَا: 'I', هُوَ: 'he', هِيَ: 'she', نَحْنُ: 'we', هُمْ: 'they' };
+export const WHO = { je: 'I', tu: 'you', il: 'he or she', nous: 'we', vous: 'you, polite or several', ils: 'they', yo: 'I', tú: 'you', él: 'he or she', nosotros: 'we', ellos: 'they', أَنَا: 'I', هُوَ: 'he', هِيَ: 'she', نَحْنُ: 'we', هُمْ: 'they', میں: 'I', تم: 'you', وہ: 'he, she or it', ہم: 'we' };
+export const SAID = { میں: 'maiñ', تم: 'tum', وہ: 'vo', ہم: 'ham' };   // the Urdu ones in Latin letters
 export const TENSE = { present: 'present, it happens now', past: 'past, it happened', 'used to': 'past habit, used to do', future: 'future, it will happen' };
 export const SCENES = { food: 'Eating out', travel: 'Travelling', shop: 'Shopping', meet: 'Meeting people' };
 
 /** verbs, roots and phrases as things that can be reviewed like words */
 export function extraItems(lang, ex, byWord) {
   const o = []; if (!ex) return o;
-  for (const t of ['present', 'past', 'used to', 'future']) (ex.verbs || []).forEach((v, i) => { const f = v.q.filter(q => q[0] === t); if (f.length) o.push({ id: `${v.id}:${t}`, verb: 1, n: v.n, g: v.g, tense: t, f, all: v.q, _i: ({ present: 0, past: 8, 'used to': 26, future: 34 })[t] + i }); });
+  for (const t of ['present', 'past', 'used to', 'future']) (ex.verbs || []).forEach((v, i) => { const f = v.q.filter(q => q[0] === t); if (f.length) o.push({ id: `${v.id}:${t}`, verb: 1, n: v.n, ...(v.r && { r: v.r }), g: v.g, tense: t, f, all: v.q, _i: ({ present: 0, past: 8, 'used to': 26, future: 34 })[t] + i }); });
   (ex.roots || []).forEach((r, i) => { const l = r.l.map(id => byWord.get(id)).filter(Boolean), u = []; for (const x of l) if (!u.some(y => clash(x, y))) u.push(x); if (u.length > 1) o.push({ id: r.id, fam: 1, n: r.n, l, u, _i: i }); });
   (ex.phrases || []).forEach((p, i) => o.push({ ...p, phrase: 1, _i: i })); return o;
 }
@@ -32,7 +33,7 @@ export function parts(lang, s) {
   else l = s.t.filter(t => /[\p{L}\p{N}]/u.test(t[0])).map(t => ({ t: t[0], r: t.length > 1 ? t.at(-1) : '' }));
   return s._o = l;
 }
-export const orderable = (lang, s) => { const p = parts(lang, s); return p.length >= 3 && p.length <= 8 && new Set(p.map(x => x.t)).size > 2 && (lang === 'es' || lang === 'fr' || lang === 'ar' || p.every(x => x.r || /^[A-Za-z0-9]+$/.test(x.t))) && !/[.?!。？！].+[.?!。？！]/.test(s.t.map(t => t[0]).join('')); };
+export const orderable = (lang, s) => { const p = parts(lang, s); return p.length >= 3 && p.length <= 8 && new Set(p.map(x => x.t)).size > 2 && (lang === 'es' || lang === 'fr' || lang === 'ar' || p.every(x => x.r || /^[A-Za-z0-9]+$/.test(x.t))) && !/[.?!。？！۔؟].+[.?!。？！۔؟]/.test(s.t.map(t => t[0]).join('')); };
 function orderQ(lang, s, env, pic) { const good = parts(lang, s); let bank = good.map((p, i) => ({ ...p, i })); for (let k = 0; k < 6; k++) { shuffle(bank, env.rng); if (bank.some((b, i) => b.t !== good[i].t)) break; } return { ask: 'Build the sentence', order: good, bank, s, prompt: { kind: 'text', text: s.en, pic }, hints: false, opts: [], a: -1 }; }
 export const inOrder = (q, picked) => picked.length === q.order.length && picked.every((p, i) => p.t === q.order[i].t);
 
@@ -52,10 +53,10 @@ const akinAny = (a, b) => a.phrase ? akin(a, b) : clash(a, b);
 
 export function make(lang, t, x, env) {
   if (x.verb) {
-    const [, who, want] = x.f[seenOf(env, x, 'verb') % x.f.length], base = { who, want, prompt: { kind: 'verb', who: who === 'je' && /^[aeiouhéèêâîôûœ]/.test(want) ? "j'" : who, en: WHO[who], verb: x.n, g: x.g, tense: x.tense } };
+    const [, who, want, rom] = x.f[seenOf(env, x, 'verb') % x.f.length], base = { who, want, rom, prompt: { kind: 'verb', r: x.r, who: who === 'je' && /^[aeiouhéèêâîôûœ]/.test(want) ? "j'" : who, en: WHO[who], verb: x.n, g: x.g, tense: x.tense } };
     if (t === 'verb-type') return { ...base, ask: 'Type the right form', typed: 1, skill: 'verb', hints: false, opts: [], a: -1 };
-    const near = shuffle(x.all.filter(f => f[1] === who && f[0] !== x.tense), env.rng), same = shuffle(x.f.filter(f => f[1] !== who), env.rng), bad = []; for (const f of [...same.slice(0, 2), ...near, ...same.slice(2)]) if (bad.length < 3 && f[2] !== want && !bad.includes(f[2])) bad.push(f[2]);
-    return { ...base, ask: 'Pick the right form', hints: false, grid: 1, ...opt({ kind: 'form', id: x.id, text: want }, bad.map((b, i) => ({ kind: 'form', id: 'x' + i, text: b })), env) };
+    const near = shuffle(x.all.filter(f => f[1] === who && f[0] !== x.tense), env.rng), same = shuffle(x.f.filter(f => f[1] !== who), env.rng), bad = []; for (const f of [...same.slice(0, 2), ...near, ...same.slice(2)]) if (bad.length < 3 && f[2] !== want && !bad.some(b => b[2] === f[2])) bad.push(f);
+    return { ...base, ask: 'Pick the right form', hints: false, grid: 1, ...opt({ kind: 'form', id: x.id, text: want, rom }, bad.map((b, i) => ({ kind: 'form', id: 'x' + i, text: b[2], rom: b[3] })), env) };
   }
   if (x.fam) {
     const n = seenOf(env, x, 'root'), good = x.u[n % x.u.length], near = env.words.filter(w => w.root && w.root !== good.root && Math.abs(w._i - good._i) < 900 && !x.l.includes(w));

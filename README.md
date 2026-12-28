@@ -1,6 +1,6 @@
 # Kata
 
-Six small learning games in one site: Spanish, French, Mandarin, Japanese, Arabic and Geography. A round takes about three minutes. It aims for half of your answers to be right: above that it gets harder, below that it gets easier.
+Seven small learning games in one site: Urdu, Mandarin, Spanish, Geography, Japanese, Arabic and French. A round takes about three minutes. It aims for half of your answers to be right: above that it gets harder, below that it gets easier.
 
 **Play: https://azakwanzul.github.io/kata/**
 
@@ -10,20 +10,20 @@ Six small learning games in one site: Spanish, French, Mandarin, Japanese, Arabi
 - **Words, then grammar, then sentences**: a language starts with word questions only. Grammar opens at 150 known words, sentence questions at 300. Known means answered right, or skipped by the level test. A sentence is only used when every other word in it is known and its grammar was met, so the word being practised is the one new thing.
 - **Right on first try chart**: each subject's rating page also shows your share right on first tries over time, next to what Kata guessed and the 50% aim.
 - **A rating for each subject**, worked out like a chess rating, with a chart of how it goes up and down.
-- **About 27,000 words**, most in Mandarin (11,366) and Spanish (6,946). About two thirds have example sentences, and 197 countries plus landmarks, cities, rivers, mountains and seas.
+- **About 28,800 words**, most in Mandarin (11,366) and Spanish (6,946). About two thirds have example sentences, and 197 countries plus landmarks, cities, rivers, mountains and seas.
 - **Typed answers** once you know a word. Small slips still count, and Arabic has its own on-screen keys.
 - **Overview and Practise** for every game: today's round and where you stand on one short page, and every kind of practice, by topic or continent, on another.
 - **Level test** in every game, so it skips what you already know.
-- **Grammar**: short notes and questions built from real sentences, 90 topics in five languages. The notes were written by Claude, an AI.
+- **Grammar**: short notes and questions built from real sentences, 107 topics in six languages. The notes were written by Claude, an AI.
 - **Daily mix**: one button on the home screen that goes through what is due in every game.
-- **Build sentences, verb forms, tones and roots**: put real sentences in order, type 210 Spanish, French and Arabic verbs, pick Mandarin tones, and learn Arabic word families.
+- **Build sentences, verb forms, tones and roots**: put real sentences in order, type 280 Spanish, French, Arabic and Urdu verbs, pick Mandarin tones, and learn Arabic word families.
 - **Short stories and situations**: tap any word for its meaning, and practise phrases for eating out, travel, shops and meeting people.
 - **Map games**: a 60 second sprint, travel from one country to another over land, and guess the country from clues. Also money, famous food and a little history.
 - **Yours**: add your own words, write memory tricks, set a goal with a date, win a badge for each section, read your week, and hide a bad question with one tap.
 - **Malay links**: marks words a Malay speaker half knows, and warns when the meaning is different.
 - **Roots**: after an answer you see where the word comes from, its English relatives, and words you already know that share a part, such as *diànnǎo* computer = electric + brain.
-- **Word by word English**: a second line that keeps the order of the original, like "To-me pleases the tea". About 4,600 short sentences so far, written by Claude, an AI.
-- **Readable for beginners**: romaji for Japanese, pinyin for Mandarin, "sounds like" lines for Mandarin, Spanish and French, optional Latin letters for Arabic.
+- **Word by word English**: a second line that keeps the order of the original, like "To-me pleases the tea". About 5,500 short sentences so far, written by Claude, an AI.
+- **Readable for beginners**: romaji for Japanese, pinyin for Mandarin, "sounds like" lines for Mandarin, Spanish and French, Latin letters for Urdu, and optional ones for Arabic. Urdu can switch to the slanted Nastaliq style.
 - **Spaced repetition** with the FSRS method, separate for each game.
 - **Private and offline**: no account, progress stays on your device, works without internet after the first visit.
 - **Locked and in sync**: opens with a code, and phone and computer share progress through a Google Sheet.
@@ -111,6 +111,7 @@ tools/.venv/bin/python tools/build_lang.py && node tools/build_geo.mjs && tools/
 - Word by word lines are in `tools/literal/`, one per sentence number. Then run `node tools/build_literal.mjs`. `tools/pick_literal2.mjs` lists the sentences that need one most.
 - English relatives and meanings of parts are in `tools/root_text.mjs`. Then run `node tools/build_roots.mjs`, which takes word histories from Wiktionary, cut down first by `tools/slim_etymology.py`.
 - More Spanish and Mandarin words are in `tools/more_es.txt` and `tools/more_zh.txt`. New words go between the old ones, which keep their order (`tools/first_list.json`), so an older level test still counts. After `build_lang.py`, run `build_grammar.mjs`, `build_roots.mjs`, `build_literal.mjs` and `build_fonts.py`.
+- Urdu is built by `tools/build_ur.py` from the word files `tools/*_ur.txt`. After it, run `build_grammar.mjs urdu`, `build_extra.mjs urdu`, `build_roots.mjs` and `build_literal.mjs`.
 - After rebuilding French words, run `node tools/clean_sent_fr.mjs`, which drops examples where a noun is really a verb.
 - French sounds like lines come from the pronunciations in Wiktionary. Run `node tools/build_sounds.mjs` after any change to French words, sentences, grammar, verbs or stories.
 - `build_extra.mjs` takes game names, such as `node tools/build_extra.mjs french`. Name the game, because phrases in the others can move and lose their progress.

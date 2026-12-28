@@ -14,3 +14,5 @@ P = '，。！？、；：（）「」『』“”‘’…—·《》・ー〜�
 sub('sc', 'mandarin.woff2', chars(D/'mandarin/words.json', D/'mandarin/sent.json') + P, 'wght=500')
 sub('jp', 'japanese.woff2', chars(D/'japanese/words.json', D/'japanese/sent.json', D/'japanese/starter.json') + P, 'wght=500')
 sub('ar', 'arabic.woff2', ''.join(map(chr, [*range(0x600, 0x700), *range(0x200b, 0x2010)])) + ' .،؟!', 'wght=400:700')
+# Urdu can also be shown in Nastaliq, the slanted style of Pakistani print. Only the letters the game uses
+sub('nq', 'nastaliq.woff2', ''.join(c for c in chars(D/'urdu/words.json', D/'urdu/sent.json', D/'urdu/starter.json', D/'urdu/extra.json', D/'urdu/grammar.json', D/'urdu/dict.json') if '\u0600' <= c <= '\u06ff') + ' .\u200c\u200d')

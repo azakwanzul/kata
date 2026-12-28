@@ -1,0 +1,362 @@
+# Common Urdu words that the Wiktionary extract of October 2026 leaves out. Reading, kind, gender and meaning written by Claude, an AI, and not checked by a teacher.
+# urdu|reading|kind|gender|meaning|english of the core list when it is one of the first words
+مہربانی|mehrbānī|noun|f|kindness, please|please
+مدد کرنا|madad karnā|verb||to help|to help
+پڑھانا|paṛhānā|verb||to teach|to teach
+کام کرنا|kām karnā|verb||to work|to work
+جیتنا|jītnā|verb||to win|to win
+پولیس|polīs|noun|f|police|police
+سور|suar|noun|m|pig|pig
+تھیلا|thailā|noun|m|bag|bag
+ہسپتال|haspatāl|noun|m|hospital|hospital
+یونیورسٹی|yūnivarsiṭī|noun|f|university|university
+ٹرین|ṭren|noun|f|train|train
+کبھی نہیں|kabhī nahīñ|adv||never|never
+کبھی کبھی|kabhī kabhī|adv||sometimes|sometimes
+پھر|phir|adv||then, again|again
+گندا|gandā|adj||dirty|dirty
+محفوظ|mahfūz|adj||safe|safe
+دوا|davā|noun|f|medicine|medicine
+کلاس|klās|noun|f|class|class
+کچھ نہیں|kuchh nahīñ|pron||nothing|nothing
+نیچے|nīche|adv||under, down|under
+چاہیے|chāhiye|adv||is needed, should|is needed, should
+رکھنا|rakhnā|verb||to keep, to put|to keep, to put
+رکنا|ruknā|verb||to stop|to stop
+نکلنا|nikalnā|verb||to come out|to come out
+بارے میں|bāre meñ|prep||about
+تک|tak|prep||until, up to
+ایسا|aisā|adj||like this, such
+تلاش|talāsh|noun|f|search
+والا|vālā|adj||the one who, -er
+جیسے|jaise|adv||as, like
+پیچھے|pīchhe|adv||behind
+یہی|yahī|pron||this very one
+دیر|der|noun|f|delay, a long while
+دونوں|donoñ|adj||both
+منتقل|muntaqil|adj||moved, transferred
+ویسے|vaise|adv||by the way
+پروگرام|progrām|noun|m|programme
+رسائی|rasāī|noun|f|access
+ہیلو|helo|intj||hello (on the phone)
+ہیرو|hīro|noun|m|hero
+مادری زبان|mādrī zabān|noun|f|mother tongue
+معلومات|maʿlūmāt|noun|f|information
+ٹی وی|ṭī vī|noun|m|TV
+حقیقی|haqīqī|adj||real
+امریکی|amrīkī|adj||American
+تاکہ|tāki|conj||so that
+بہترین|bihtarīn|adj||best
+لائن|lāin|noun|f|line
+پرواہ|parvāh|noun|f|care, heed
+کدھر|kidhar|adv||which way
+علاوہ|ilāva|prep||besides
+دوران|daurān|prep||during
+فرق|farq|noun|m|difference
+سیکنڈ|saikanḍ|noun|m|second (of time)
+دھوکہ|dhoka|noun|m|deception
+ریکارڈ|rikārḍ|noun|m|record
+یہیں|yahīñ|adv||right here
+وہیں|vahīñ|adv||right there
+لات|lāt|noun|f|kick
+ڈالر|ḍālar|noun|m|dollar
+کیسا|kaisā|adj||what kind of
+پچھلا|pichhlā|adj||last, previous
+تعمیر|taʿmīr|noun|f|construction
+کمپنی|kampanī|noun|f|company
+پلیز|plīz|intj||please (informal)
+پرسکون|pur-sukūn|adj||peaceful
+مطابق|mutābiq|prep||according to
+ملین|milyan|num||million
+ویڈیو|vīḍiyo|noun|f|video
+مسٹر|misṭar|noun|m|Mister
+فروخت|faroḵht|noun|f|sale
+طویل|tavīl|adj||lengthy
+یقینی|yaqīnī|adj||sure, certain
+نصف|nisf|adj||half (formal)
+اندازہ|andāza|noun|m|guess, estimate
+چیک|chaik|noun|m|cheque
+سماجی|samājī|adj||social
+گرفتار|giriftār|adj||arrested
+آرٹ|ārṭ|noun|m|art
+عالمی|ālamī|adj||global
+کون سا|kaun sā|adj||which one
+انجینئر|injīniyar|noun|m|engineer
+جبکہ|jabki|conj||whereas
+ملازم|mulāzim|noun|m|employee
+نتائج|natāij|noun|m|results
+چچا|chachā|noun|m|uncle (father's side)
+چچی|chachī|noun|f|aunt (wife of father's brother)
+پھوپھی|phūphī|noun|f|aunt (father's sister)
+زخمی|zaḵhmī|adj||injured
+دھمکی|dhamkī|noun|f|threat
+مقام|maqām|noun|m|location
+الٹا|ulṭā|adj||upside down
+بین الاقوامی|bain-ul-aqvāmī|adj||international
+لفٹ|lifṭ|noun|f|lift
+ٹینس|ṭainis|noun|f|tennis
+اعلان|eʿlān|noun|m|announcement
+ٹاور|ṭāvar|noun|m|tower
+سوراخ|sūrāḵh|noun|m|hole
+سیٹ|sīṭ|noun|f|seat
+فارم|fārm|noun|m|form (to fill in)
+رحم|rahm|noun|m|mercy
+بیرونی|bairūnī|adj||external
+پیچیدہ|pechīda|adj||complicated
+عرصہ|arsa|noun|m|span of time
+بیکار|bekār|adj||useless
+پار|pār|adv||across
+متاثر|mutaassir|adj||impressed, affected
+دلچسپی|dilchaspī|noun|f|interest
+ٹیسٹ|ṭesṭ|noun|m|test
+کھلاڑی|khilāṛī|noun|m|player
+وکیل|vakīl|noun|m|lawyer
+حرکت|harakat|noun|f|movement
+رپورٹ|riporṭ|noun|f|report
+چونکہ|chūñki|conj||since, as
+تبدیلی|tabdīlī|noun|f|change
+تباہی|tabāhī|noun|f|destruction
+دورہ|daura|noun|m|official visit
+کورس|kors|noun|m|course
+یورپی|yūrapī|adj||European
+تعاون|taāvun|noun|m|cooperation
+ناکامی|nākāmī|noun|f|failure
+حالات|hālāt|noun|m|circumstances
+ویزا|vīzā|noun|m|visa
+میٹنگ|mīṭing|noun|f|business meeting
+ریلوے|relve|noun|f|railway
+چینل|chainal|noun|m|channel
+ڈرائیور|ḍrāivar|noun|m|driver
+رکن|rukn|noun|m|member
+تاخیر|tāḵhīr|noun|f|lateness
+متفق|muttafiq|adj||agreed, in agreement
+پیزا|pīzā|noun|m|pizza
+مقرر|muqarrar|adj||appointed
+وضاحت|vazāhat|noun|f|explanation
+مشرقی|mashriqī|adj||eastern
+شمالی|shumālī|adj||northern
+کرایہ|kirāya|noun|m|rent, fare
+بدقسمتی|badqismatī|noun|f|misfortune
+خوش قسمتی|ḵhush-qismatī|noun|f|good luck
+پارک|pārk|noun|m|park
+شرمیلا|sharmīlā|adj||shy
+نجات|najāt|noun|f|salvation
+حتمی|hatmī|adj||final, conclusive
+نمائندہ|numāinda|noun|m|representative
+سائٹ|sāiṭ|noun|f|site
+دستیاب|dastyāb|adj||available
+اطالوی|itālvī|adj||Italian
+ہسپانوی|haspānvī|adj||Spanish
+انٹرویو|inṭarviyū|noun|m|interview
+مارکیٹ|mārkiṭ|noun|f|marketplace
+ٹیکنالوجی|ṭaiknālojī|noun|f|technology
+باوجود|bāvajūd|prep||despite
+میٹر|mīṭar|noun|m|metre
+کلومیٹر|kilomīṭar|noun|m|kilometre
+ریستوران|restorāñ|noun|m|restaurant
+ویسا|vaisā|adj||like that
+مکئی|makaī|noun|f|maize, corn
+محدود|mahdūd|adj||limited
+ڈائریکٹر|ḍāirekṭar|noun|m|director
+میڈیا|mīḍiyā|noun|m|media
+تفریح|tafrīh|noun|f|recreation
+ڈیزائن|ḍizāin|noun|m|design
+مہم|muhim|noun|f|campaign
+پارکنگ|pārking|noun|f|parking
+شرمندہ|sharminda|adj||ashamed
+برائی|burāī|noun|f|evil
+بیتاب|betāb|adj||impatient
+طلبہ|talaba|noun|m|students
+بزدل|buzdil|adj||cowardly
+وردی|vardī|noun|f|uniform
+چیلنج|chailinj|noun|m|challenge
+پھلیاں|phaliyāñ|noun|f|beans
+بندرگاہ|bandargāh|noun|f|port
+پتلا|patlā|adj||thin
+ٹریفک|ṭraifik|noun|m|traffic
+سرکاری|sarkārī|adj||official
+انشورنس|inshorans|noun|f|insurance
+گواہی|gavāhī|noun|f|testimony
+ووٹ|voṭ|noun|m|vote
+پریشانی|pareshānī|noun|f|worry
+محض|mahz|adv||merely
+مایوسی|māyūsī|noun|f|disappointment
+قطع|qata|noun|m|cutting off
+پابندی|pābandī|noun|f|restriction, ban
+قدرتی|qudratī|adj||natural
+رجوع|rujū|noun|m|turning to, recourse
+جھلک|jhalak|noun|f|glimpse
+انجن|injan|noun|m|engine
+سربراہ|sarbarāh|noun|m|leader
+جنگلی|janglī|adj||wild
+مصنوعات|masnūʿāt|noun|f|products
+لازمی|lāzmī|adj||compulsory
+پڑوس|paṛos|noun|m|neighbourhood
+خوبصورتی|ḵhūbsūratī|noun|f|beauty
+پرہیز|parhez|noun|m|abstinence, avoiding
+کوڑا|kūṛā|noun|m|rubbish
+چیمپئن|chaimpiyan|noun|m|champion
+چوٹی|choṭī|noun|f|peak
+حاملہ|hāmila|adj||pregnant
+گمراہ|gumrāh|adj||misled
+مفید|mufīd|adj||useful
+اہل|ahl|adj||eligible
+وفاداری|vafādārī|noun|f|loyalty
+آرڈر|ārḍar|noun|m|order (in a shop)
+فٹ بال|fuṭbāl|noun|m|football
+بٹوہ|baṭvā|noun|m|wallet
+سنیما|sinemā|noun|m|cinema
+مادی|māddī|adj||material
+مسرور|masrūr|adj||delighted
+زردی|zardī|noun|f|egg yolk
+محتاج|muhtāj|adj||in need, dependent
+اوزار|auzār|noun|m|tools
+برتھ|barth|noun|f|berth
+مرغا|murḡhā|noun|m|rooster
+بدھ|budh|noun|m|Wednesday
+ڈالنا|ḍālnā|verb||to put in, to pour
+پڑنا|paṛnā|verb||to fall, to have to
+چڑھنا|chaṛhnā|verb||to climb
+بھرنا|bharnā|verb||to fill
+روکنا|roknā|verb||to stop (something)
+بننا|bannā|verb||to become
+چھپانا|chhupānā|verb||to hide
+چرانا|churānā|verb||to steal
+بلانا|bulānā|verb||to call, to invite
+سجنا|sajnā|verb||to be decorated
+کھلانا|khilānā|verb||to feed
+پہنچانا|pahuñchānā|verb||to deliver
+ڈرنا|ḍarnā|verb||to be afraid
+ٹہلنا|ṭahalnā|verb||to stroll
+نہانا|nahānā|verb||to bathe
+کمانا|kamānā|verb||to earn
+بجانا|bajānā|verb||to play (an instrument)
+گزارنا|guzārnā|verb||to spend (time)
+گزرنا|guzarnā|verb||to pass
+بڑھنا|baṛhnā|verb||to grow, to increase
+ڈوبنا|ḍūbnā|verb||to sink, to drown
+سنبھالنا|sambhālnā|verb||to take care of
+پگھلنا|pighalnā|verb||to melt
+باندھنا|bāndhnā|verb||to tie
+ناپنا|nāpnā|verb||to measure
+دائیں|dāeñ|adv||to the right
+بائیں|bāeñ|adv||to the left
+تھوڑی دیر|thoṛī der|noun|f|a little while
+پسند کرنا|pasand karnā|verb||to like
+محبت کرنا|muhabbat karnā|verb||to love
+استعمال کرنا|isteʿmāl karnā|verb||to use
+شروع کرنا|shurū karnā|verb||to begin
+ختم کرنا|ḵhatm karnā|verb||to finish
+بند کرنا|band karnā|verb||to close
+کوشش کرنا|koshish karnā|verb||to try
+بات کرنا|bāt karnā|verb||to talk
+فون کرنا|fon karnā|verb||to phone
+یاد رکھنا|yād rakhnā|verb||to remember
+جواب دینا|javāb denā|verb||to reply
+سفر کرنا|safar karnā|verb||to travel
+آرام کرنا|ārām karnā|verb||to rest
+یقین کرنا|yaqīn karnā|verb||to believe
+محسوس کرنا|mahsūs karnā|verb||to feel
+معاف کرنا|muāf karnā|verb||to forgive
+شادی کرنا|shādī karnā|verb||to marry
+صاف کرنا|sāf karnā|verb||to clean
+بیت الخلا|bait-ul-ḵhalā|noun|m|toilet
+غسل خانہ|ḡhusal-ḵhāna|noun|m|bathroom
+ہوائی اڈہ|havāī aḍḍa|noun|m|airport
+ناشپاتی|nāshpātī|noun|f|pear
+آم|ām|noun|m|mango
+گاجر|gājar|noun|f|carrot
+لہسن|lahsan|noun|m|garlic
+ادرک|adrak|noun|f|ginger
+مرچ|mirch|noun|f|chilli
+دہی|dahī|noun|m|yogurt
+گھی|ghī|noun|m|ghee
+آٹا|āṭā|noun|m|flour
+مصالحہ|masālā|noun|m|spice
+# These are in the dictionary, but it words the meaning differently.
+سلام|salām|intj||hello|hello
+سے|se|prep||from, with|from
+لیے|liye|prep||for|for
+ہے|hai|verb||is|is
+تھا|thā|verb||was|was
+اپنا|apnā|adj||one's own|one's own
+ضرور|zarūr|adv||certainly|certainly
+ہونا|honā|verb||to be|to be
+مرغی|murḡhī|noun|f|chicken|chicken
+ہوائی اڈا|havāī aḍḍā|noun|m|airport|airport
+مہینہ|mahīna|noun|m|month|month
+پہلے|pahle|adv||before, first|before
+چھ|chhe|num||six|six
+فلم|film|noun|f|film|film
+کپڑے|kapṛe|noun|m|clothes|clothes
+بہت|bahut|adv||very, a lot|very
+پر|par|prep||on|on top of
+بایاں|bāyāñ|adj||left|left
+دایاں|dāyāñ|adj||right|right
+دور|dūr|adj||far|far
+معاف|muʿāf|adj||sorry, forgiven|sorry
+جلدی|jaldī|adv||quickly
+بہتر|behtar|adj||better
+پارٹی|pārṭī|noun|f|party
+نوجوان|naujavān|noun|m|young person
+محترم|muhtaram|adj||respected
+خوب|ḵhūb|adv||very well
+یقینا|yaqīnan|adv||certainly
+شوق|shauq|noun|m|keen interest
+پکارنا|pukārnā|verb||to call out
+افواہ|afvāh|noun|f|rumour
+شرکت|shirkat|noun|f|participation
+ذخیرہ|zaḵhīra|noun|m|store, stock
+ذہین|zahīn|adj||intelligent
+بچی|bacchī|noun|f|little girl
+انتقال|intiqāl|noun|m|passing away
+جھگڑا|jhagṛā|noun|m|quarrel
+پان|pān|noun|m|betel leaf
+خوف زدہ|ḵhauf-zada|adj||frightened
+# More words that the example sentences need.
+پتہ ہونا|patā honā|verb||to know (a fact)
+مت|mat|adv||do not (when telling someone)
+چکنا|chuknā|verb||to have already done
+تیرا|terā|adj||your (very familiar)
+تو|tū|pron||you (very familiar)
+کار|kār|noun|f|car
+فورا|fauran|adv||at once
+جلد|jald|adv||soon
+بیگ|baig|noun|m|bag (modern)
+جیسا|jaisā|adj||like, similar to
+کہیں|kahīñ|adv||somewhere
+ہندوستانی|hindustānī|adj||Indian
+پاکستانی|pākistānī|adj||Pakistani
+روپیہ|rūpiya|noun|m|rupee
+پیش|pesh|adj||presented, offered
+سماج|samāj|noun|m|society (community)
+بدبو|badbū|noun|f|bad smell
+بدتمیز|badtamīz|adj||rude
+شراب|sharāb|noun|f|alcohol, wine
+امی|ammī|noun|f|mum
+ابو|abbū|noun|m|dad (modern)
+الفاظ|alfāz|noun|m|words
+خیالات|ḵhayālāt|noun|m|thoughts
+مسائل|masāil|noun|m|problems
+انار|anār|noun|m|pomegranate
+پنکھا|pankhā|noun|m|fan
+محفل|mahfil|noun|f|gathering, party
+سمجھانا|samjhānā|verb||to explain
+پیانو|piyāno|noun|m|piano
+قرآن|qurān|noun|m|Quran
+خرچہ|ḵharcha|noun|m|expense
+اداکار|adākār|noun|m|actor
+ڈاکیہ|ḍākiya|noun|m|postman
+ڈاک|ḍāk|noun|f|post, mail
+میاں|miyāñ|noun|m|husband (informal)
+برس|baras|noun|m|year (formal)
+تایا|tāyā|noun|m|uncle (father's older brother)
+سپنا|sapnā|noun|m|dream (sweet)
+متعلق|mutaʿalliq|prep||concerning
+حالیہ|hāliya|adj||recent
+جتنا|jitnā|adj||as much as
+پانا|pānā|verb||to find, to manage to
+کرانا|karānā|verb||to have done
+تجویز|tajvīz|noun|f|suggestion
+تیزی|tezī|noun|f|speed, quickness
+ٹھیک|ṭhīk|adj||fine, all right

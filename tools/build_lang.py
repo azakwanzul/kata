@@ -3,8 +3,8 @@ usage: tools/.venv/bin/python tools/build_lang.py [es fr zh ja ar]"""
 import json, re, sys, math, os, bz2, gzip, csv, random, itertools, unicodedata, collections
 from pathlib import Path
 T = Path(__file__).parent; C = T/'cache'; OUT = T.parent/'data'; REP = T/'report'; REP.mkdir(exist_ok=True)
-NAME = {'es':'spanish','fr':'french','zh':'mandarin','ja':'japanese','ar':'arabic'}
-TATO = {'es':'spa','fr':'fra','zh':'cmn','ja':'jpn','ar':'ara'}
+NAME = {'es':'spanish','fr':'french','zh':'mandarin','ja':'japanese','ar':'arabic','ur':'urdu'}
+TATO = {'es':'spa','fr':'fra','zh':'cmn','ja':'jpn','ar':'ara','ur':'urd'}
 EXT_TARGET = 3000   # Spanish and Mandarin have no limit, see more_es.txt and more_zh.txt
 NFC = lambda s: unicodedata.normalize('NFC', s)
 BLOCK = re.compile(r"\b(sex\w*|rape\w*|kill\w*|suicid\w*|murder\w*|hitler|nazi\w*|fuck\w*|shit\w*|bitch\w*|damn|whore|prostitut\w*|penis|pee|dick|hooker|virgin|vagina|nude|naked|slut|porn\w*|drunk|corpse|tortur\w*|terroris\w*|breasts?|buttocks|arse|ass|asshole|testic\w*|semen|masturbat\w*|faggot|slave|feces|excrement|urine|piss\w*|fart\w*|damned|bastard|idiot|condom|orgasm|erotic|heroin|cocaine|genital\w*|nigg\w*|jew\w*|god damn)\b", re.I)
@@ -157,7 +157,7 @@ def labeler(words, lemma, free):
 LINED = {int(l.split('|')[0]) for f in (T/'literal').glob('*.txt') for l in open(f, encoding='utf-8') if l[0].isdigit()}
 def pick_sents(cands, n=16):
     more = [c for c in cands if any(re.search(r'\w', t[0]) for i, t in enumerate(c[1]['t']) if i != c[1]['b'])]; cands = more or cands   # a gap with nothing around it teaches nothing
-    cands.sort(key=lambda c: (c[1].get('_k', (0, 0))[0], c[1]['n'] not in LINED, c[1].get('_k', (0, 0)), c[0]))   # first the ones that have a word by word line; out, seen = [], set()   # sentences made of the most common words first, so a beginner can read them
+    cands.sort(key=lambda c: (c[1].get('_k', (0, 0))[0], c[1]['n'] not in LINED, c[1].get('_k', (0, 0)), c[0])); out, seen = [], set()   # first the ones that have a word by word line, then sentences made of the most common words first, so a beginner can read them
     for _, s in cands:
         k = s['en']
         if k in seen: continue

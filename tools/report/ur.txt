@@ -1,0 +1,3 @@
+urdu: 1696 words (426 core), 599 with sentences, 277 with pictures, dictionary 7396
+core words without a sentence or a picture: 45
+306 words not in the dictionary, written by Claude, an AI; 1416 Tatoeba sentences and 516 Wiktionary examples could be read, 1119 fit a word

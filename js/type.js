@@ -1,5 +1,5 @@
 // Checks a typed answer. Kind to small slips, strict about a different word. Pure logic, no screen code.
-import { clash, bare } from './lang.js';
+import { clash, bare } from './lang.js'; import { SAID } from './extra.js';
 const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC');
 /** Letters added, missing, changed or swapped */
 export function slips(a, b) {
@@ -16,6 +16,7 @@ export const FOLD = {
   zh: s => plain(s.replace(/[üǖǘǚǜ]/g, 'v')).replace(/u:/g, 'v').replace(/[^a-z]/g, '').replace(/yv/g, 'yu').replace(/([nl])(v|yu)(?!a)/g, '$1u'),
   ja: s => plain(s).replace(/[^a-z]/g, '').replace(/sy(?=[auo])/g, 'sh').replace(/(ty|cy)(?=[auo])/g, 'ch').replace(/(zy|jy)(?=[auo])/g, 'j').replace(/si/g, 'shi').replace(/ti/g, 'chi').replace(/tu/g, 'tsu').replace(/(^|[^sc])hu/g, '$1fu').replace(/[zd]i/g, 'ji').replace(/du/g, 'zu').replace(/tch|cch/g, 'ch').replace(/ssh/g, 'sh').replace(/m(?=[bp])/g, 'n').replace(/([a-z])\1/g, '$1').replace(/ou/g, 'o').replace(/wo$/, 'o'),
   ar: s => bare(s).replace(/ـ/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ؤ/g, 'و').replace(/[ئى]/g, 'ي').replace(/ء/g, '').replace(/ة/g, 'ه').replace(/[^ء-ي ]/g, '').trim(),
+  ur: s => /[\u0600-\u06ff]/.test(s) ? bare(s).replace(/ـ/g, '').replace(/[أإٱ]/g, 'ا').replace(/ي|ى/g, 'ی').replace(/ك/g, 'ک').replace(/[ةه]/g, 'ہ').replace(/ۂ/g, 'ہ').replace(/ؤ/g, 'و').replace(/[^\u0621-\u06d3]/g, '') : plain(s).replace(/ʿ|ʾ/g, '').replace(/w/g, 'v').replace(/x/g, 'kh').replace(/aa/g, 'a').replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/[^a-z]/g, '').replace(/([a-z])\1/g, '$1').replace(/cch/g, 'ch').replace(/chh/g, 'ch').replace(/([aeiou])h$/, '$1'),   // Urdu letters, or Latin letters the way people type them
   geo: s => plain(s).replace(/[ʻʼ'’.]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(/\bst\b/g, 'saint').replace(/\bmt\b/g, 'mount').replace(/\b(the|of|de)\b/g, ' ').replace(/ +/g, ' ').trim()
 };
 const ALSO = { 'United States': 'usa,us,america,united states of america', 'United Kingdom': 'uk,great britain,britain', Türkiye: 'turkey', Myanmar: 'burma', 'Timor-Leste': 'east timor', Czechia: 'czech republic', "Côte d'Ivoire": 'ivory coast', 'Cabo Verde': 'cape verde', Eswatini: 'swaziland', 'DR Congo': 'democratic republic of the congo,drc,congo kinshasa', Congo: 'republic of the congo,congo brazzaville', 'Central African Republic': 'car', 'United Arab Emirates': 'uae,emirates', 'Vatican City': 'vatican,holy see', 'North Macedonia': 'macedonia', 'Bosnia and Herzegovina': 'bosnia', 'Papua New Guinea': 'png', 'Trinidad and Tobago': 'trinidad', 'Antigua and Barbuda': 'antigua', 'Saint Vincent and the Grenadines': 'saint vincent', 'Saint Kitts and Nevis': 'saint kitts', Netherlands: 'holland', 'São Tomé and Príncipe': 'sao tome', Micronesia: 'federated states of micronesia', Penang: 'pulau pinang', Malacca: 'melaka', 'Kuala Lumpur': 'kl',
@@ -37,6 +38,7 @@ export function judge(g, x, q, text, env) {
     if (near <= room(len) && near < best) return { ok: true, slip: true };
     return { ok: false, other: best === 0 || best < near && best <= 1 ? who.id : null };
   }
+  if (g.lang === 'ur') return urdu(x, q, raw, env);
   if (x.verb) { // one letter changes the person, so only a missing accent or a slip away from the ending is forgiven
     const fr = g.lang === 'fr', es = g.lang === 'es' || fr, t = (es ? raw : bare(raw)).replace(/[.!?¡¿]/g, '').replace(/’/g, "'").replace(fr ? /^(je |j'|tu |il |elle |on |nous |vous |ils |elles )(?=.)/ : es ? /^(yo|tú|tu|él|el|ella|usted|nosotros|nosotras|ellos|ellas|ustedes) (?=.)/ : /^(أنا|انا|هو|هي|نحن|هم) (?=.)/, '').trim(), f = fr ? FOLD.fr : es ? FOLD.es : FOLD.ar, w = q.want, clear = s => fr ? s.trim().replace(/ay(?=e)/g, 'ai').replace(/^((?:suis|es) .*é)e$/, '$1') : es ? s : bare(s); if (!f(t)) return null;   // paye and paie are both right, and so is je suis allée
     if (clear(t) === clear(w)) return { ok: true, exact: true }; const o = x.all.find(a => clear(a[2]) === clear(t)); if (o) return { ok: false, say: `That is the form for ${o[1]}, ${o[0]}.` };
@@ -58,6 +60,21 @@ export function judge(g, x, q, text, env) {
     return { ok: true, slip: true };
   }
   return { ok: false };
+}
+
+/** Urdu: in Urdu or Latin letters. Marks over Latin letters are not needed, and a woman may write the forms a woman says. */
+const HER = [[/تا(?= |$)/g, 'تی'], [/تے(?= |$)/g, 'تی'], [/تھ[اے]$/, 'تھی'], [/گ[اے]$/, 'گی'], [/tā(?= |$)|te(?= |$)/g, 'tī'], [/th(ā|e)$/, 'thī'], [/g(ā|e)$/, 'gī']], her = s => HER.reduce((a, [f, t]) => a.replace(f, t), s);
+function urdu(x, q, raw, env) {
+  const f = FOLD.ur, script = /[\u0600-\u06ff]/.test(raw), way = o => script ? o.w : o.t || '';
+  if (x.verb) {
+    const t = f(raw), k = script ? 2 : 3, no = f(raw.replace(script ? /^(میں|تم|وہ|ہم) (?=.)/ : /^(maiñ|main|mai|mein|tum|vo|voh|wo|woh|ham|hum) (?=.)/, '')); if (!t) return null; const w = script ? q.want : q.rom || x.f.find(a => a[2] === q.want)?.[3] || ''; if (!w) return { ok: false };
+    if ([w, her(w), w.replace(/thīñ$/, 'thī')].some(v => f(v) === no || f(v) === t)) return { ok: true, exact: true }; const o = x.all.find(a => a[2] !== q.want && f(a[k]) === no); return o ? { ok: false, say: `That is the form for ${script ? o[1] : SAID[o[1]]}, ${o[0]}.` } : { ok: false };
+  }
+  const t = f(raw), key = o => (script ? o._u ??= f(o.w) : o._l ??= f(o.t || '')); if (!t) return null; const w = key(x); if (!w) return { ok: false };
+  if (t === w) return { ok: true, exact: script || raw === x.t || plain(raw) === plain(x.t) };
+  const twin = env.words.filter(o => o !== x && key(o) === t), fits = twin.find(o => clash(x, o)) || (script && x.alt?.some(a => f(a) === t) && { w: x.alt.find(a => f(a) === t) }); if (fits) return { retry: true, other: fits.id }; if (twin.length) return { ok: false, other: twin[0].id };
+  if (slips(t, w) > room(w.length)) return { ok: false }; const end = script ? /[اےی]$/ : /[aeiou]$/; if (t.length === w.length && t.at(-1) !== w.at(-1) && end.test(t) && end.test(w)) return { ok: false }; if (x.pos === 'verb' && t.slice(-2) !== w.slice(-2)) return { ok: false };   // baṛā and baṛī, karnā and kartā are not typing slips
+  return { ok: true, slip: true };
 }
 
 /** The country someone typed, or null */

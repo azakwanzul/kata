@@ -11,9 +11,10 @@ export const GAMES = {
   mandarin: { id: 'mandarin', name: 'Mandarin', mark: '字', lang: 'zh', tag: 'zh-Hans', unit: 'words', font: 'mandarin', ...langGame('zh'), defaults: { ...common, pinyin: 'first', sounds: true, readings: false } },
   japanese: { id: 'japanese', name: 'Japanese', mark: 'あ', lang: 'ja', tag: 'ja', unit: 'words', font: 'japanese', starter: ['hiragana', 'katakana'], ...langGame('ja'), defaults: { ...common, romaji: 'first', furigana: 'fade', readings: false, starter: [] } },
   arabic: { id: 'arabic', name: 'Arabic', mark: 'ع', lang: 'ar', tag: 'ar', rtl: true, unit: 'words', font: 'arabic', starter: ['letters'], ...langGame('ar'), defaults: { ...common, harakat: 'always', translit: 'off', readings: true, starter: [] } },
+  urdu: { id: 'urdu', name: 'Urdu', mark: 'ٹ', lang: 'ur', tag: 'ur', rtl: true, unit: 'words', font: 'arabic', starter: ['letters'], ...langGame('ur'), defaults: { ...common, translit: 'always', nastaliq: false, readings: false, starter: ['letters'] } },
   geography: { id: 'geography', name: 'Geography', mark: 'globe', geo: true, unit: 'places', ...geoGame(), defaults: { ...common, packs: ['country', 'landmark'], names: '', topics: ['money', 'food', 'history'] } },
 };
-export const ORDER = ['spanish', 'french', 'mandarin', 'japanese', 'arabic', 'geography'];
+export const ORDER = ['urdu', 'mandarin', 'spanish', 'geography', 'japanese', 'arabic', 'french'];
 export const PACKS = { country: 'Countries', landmark: 'Landmarks', my: 'Malaysian states', us: 'US states', city: 'Major cities', river: 'Rivers', mountain: 'Mountain ranges', sea: 'Seas and straits' };
 
 /** Loads the data pack of one game. getJson(path) lets the simulation use the same code. */

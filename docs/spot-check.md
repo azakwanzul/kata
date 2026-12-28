@@ -302,62 +302,122 @@ Random samples taken by `tools/spot.mjs`. Type C = core word (checked list), e =
 | e | حَصَلَ | ḥaṣala | to get, happen |  | ماذا حصل؟ | What's happening? |
 | e | سُكُوت | sukūt | silence |  | السكوت يدل عن الرضا. | Silence gives consent. |
 
+## Urdu
+
+| | Word | Reading | Meaning | Extra | Example | Translation |
+|-|-|-|-|-|-|-|
+| C | لفظ | lafz | word | m |  |  |
+| C | رکھنا | rakhnā | to keep, to put |  | میں کتا رکھتا ہوں۔ | I keep a dog. |
+| C | کھانا | khānā | food | m, plural کھانے khāne | کھانا کہاں ہے؟ | Where's the food? |
+| C | ایک | ek | one |  |  |  |
+| C | کہنا | kahnā | to say |  | مجھے کیا کہنا چاہیے؟ | What should I say? |
+| C | جوتا | jūtā | shoe | m, plural جوتے jūte |  |  |
+| C | اونٹ | ūñṭ | camel | m |  |  |
+| C | کمزور | kamzor | weak |  | ٹام کمزور ہے۔ | Tom's weak. |
+| C | دودھ | dūdh | milk | m | مجھے دودھ چاہیے۔ | I want milk. |
+| C | کالا | kālā | black |  | کیا وہ کالا بیگ تمہارا ہے؟ | Is that black bag yours? |
+| C | آسمان | āsmān | sky | m | آسمان میں ایک بھی بادل نہیں تھا۔ | There wasn't a cloud in the sky. |
+| C | مشکل | mushkil | difficult |  | زندگی مشکل ہے۔ | Life is hard. |
+| C | سپاہی | sipāhī | soldier | m |  |  |
+| C | پولیس | polīs | police | f |  |  |
+| C | خط | ḵhat | letter | m | تم فورا سے پہلے یہ خط لکھو۔ | You had better write the letter at once. |
+| C | جنگل | jangal | forest | m |  |  |
+| C | فون | fon | telephone | m | میرے بھائی کا فون آیا ہے۔ | I got a phone call from my brother. |
+| C | رات | rāt | night | f, plural راتیں rāteñ | ٹام رات کو گھر آیا تھا۔ | Tom came over last night. |
+| C | بیٹا | beṭā | son | m, plural بیٹے beṭe | میرا بیٹا پاگل ہے | My son is crazy |
+| C | باغ | bāḡh | garden | m | ٹام اپنے باغ کو پانی دے رہا ہے۔ | Tom is spraying his garden. |
+| e | مرچ | mirch | chilli | f |  |  |
+| e | برس | baras | year (formal) | m |  |  |
+| e | تختہ | taḵhta | board, plank | m |  |  |
+| e | کسان | kisān | farmer |  | وہ ایک کسان بننا چاہتا تھا۔ | He wanted to be a farmer. |
+| e | حقیقت | haqīqat | reality, fact | f | یہ زندگی کی حقیقت ہے۔ | It's a fact of life. |
+| e | اکیلا | akelā | alone |  | وہ اکیلا ہے۔ | He is alone. |
+| e | موجودہ | maujūda | current |  |  |  |
+| e | کیسا | kaisā | what kind of |  |  |  |
+| e | چچی | chachī | aunt (wife of father's brother) | f |  |  |
+| e | رکاوٹ | rukāvaṭ | obstruction | f |  |  |
+| e | سچا | sacchā | truthful |  | وہ افواہ سچی نکلی۔ | The rumor turned out to be true. |
+| e | ہٹنا | haṭnā | to move aside |  |  |  |
+| e | ملاقات | mulāqāt | meeting | f | وہ ہماری پہلی ملاقات تھی۔ | That was our first encounter. |
+| e | تاج | tāj | crown | m |  |  |
+| e | کلاس | klās | class | f | اس کلاس میں کتنے لڑکے ہیں؟ | How many boys are in this class? |
+| e | نیک | nek | virtuous |  |  |  |
+| e | ذمہ | zimma | responsibility | m, plural ذمے zimme |  |  |
+| e | اداکار | adākār | actor | m |  |  |
+| e | دونوں | donoñ | both |  | گیند کو دونوں ہاتھوں سے پکڑو۔ | Hold the ball with both hands. |
+| e | وغیرہ | vaḡhaira | et cetera |  |  |  |
+| e | سیاست | siyāsat | politics | f | مریم کو سیاست میں دلچسپی ہے۔ | Mary is interested in politics. |
+| e | ترکی | turkī | Turkish |  |  |  |
+| e | ڈھول | ḍhol | drum | m |  |  |
+| e | مشورہ | mashvara | advice | m, plural مشورے mashvare |  |  |
+| e | دھیان | dhyān | heed, attention | m |  |  |
+| e | پنجرہ | pinjra | cage | m, plural پنجرے pinjre |  |  |
+| e | ہوشیار | hoshiyār | clever |  |  |  |
+| e | برتھ | barth | berth | f |  |  |
+| e | سجنا | sajnā | to be decorated |  |  |  |
+| e | جھیل | jhīl | lake | f |  |  |
+| e | محبت کرنا | muhabbat karnā | to love |  |  |  |
+| e | انتظار | intizār | wait | m | میں دو گھنٹے سے زیادہ انتظار کرتا رہا۔ | I waited more than two hours. |
+| e | انعام | inʿām | prize, reward | m |  |  |
+| e | رسی | rassī | rope | f, plural رسیاں rassiyāñ |  |  |
+| e | چیلنج | chailinj | challenge | m |  |  |
+
 ## Geography
 
 | Country | Capital | Other cities | Land borders | People |
 |-|-|-|-|-|
-| Jordan | Amman | Az Zarqa, Irbid, As Salt, Al Aqabah | Israel, Palestine, Syria, Iraq, Saudi Arabia | 10,101,694 |
-| Saudi Arabia | Riyadh | Jeddah, Dammam, Makkah, Medina | Oman, United Arab Emirates, Iraq, Qatar, Kuwait, Jordan, Yemen | 34,268,528 |
-| Kyrgyzstan | Bishkek | Osh, Jalal Abad, Tokmak, Kara Balta | China, Uzbekistan, Kazakhstan, Tajikistan | 6,456,900 |
-| Gambia | Banjul | Brikama, Mansa Konko, Basse Santa Su, Bansang | Senegal | 2,347,706 |
-| Uganda | Kampala | Mbale, Jinja, Arua, Entebbe | South Sudan, Kenya, Tanzania, DR Congo, Rwanda | 44,269,594 |
-| Sudan | Khartoum | Omdurman, Port Sudan, Kassala, Al-Ubayyid | Ethiopia, South Sudan, Libya, Central African Republic, Eritrea, Chad, Egypt | 42,813,238 |
-| Brazil | Brasília | São Paulo, Rio de Janeiro, Belo Horizonte, Porto Alegre | Bolivia, Peru, Argentina, Suriname, Guyana, Uruguay, Colombia, Paraguay, Venezuela | 211,049,527 |
-| Belize | Belmopan | Belize City, Orange Walk, El Cayo, Dangriga | Guatemala, Mexico | 390,353 |
-| Syria | Damascus | Aleppo, Homs, Latakia, Douma | Israel, Lebanon, Türkiye, Iraq, Jordan | 17,070,135 |
-| Sweden | Stockholm | Göteborg, Malmö, Uppsala, Västerås | Norway, Finland | 10,285,453 |
-| Finland | Helsinki | Tampere, Turku, Oulu, Lahti | Russia, Norway, Sweden | 5,520,314 |
-| Latvia | Riga | Daugavpils, Liepaga, Jelgava, Ventspils | Belarus, Lithuania, Russia, Estonia | 1,912,789 |
-| Bulgaria | Sofia | Plovdiv, Varna, Burgas, Ruse | North Macedonia, Türkiye, Romania, Greece, Serbia | 6,975,761 |
-| Botswana | Gaborone | Francistown, Lobatse, Molepolole, Mahalapye | Namibia, South Africa, Zimbabwe | 2,303,697 |
-| Romania | Bucharest | Iași, Cluj-Napoca, Timișoara, Galați | Ukraine, Hungary, Serbia, Bulgaria, Moldova | 19,356,544 |
-| Liberia | Monrovia | Buchanan, Gbarnga, Kakata, Harper | Sierra Leone, Guinea, Côte d'Ivoire | 4,937,374 |
-| Morocco | Rabat | Casablanca, Fez, Marrakesh, Agadir | Algeria | 36,471,769 |
-| Bosnia and Herzegovina | Sarajevo | Banja Luka, Zenica, Mostar, Tuzla | Serbia, Croatia, Montenegro | 3,301,000 |
-| Maldives | Malé |  | none | 530,953 |
-| Monaco | Monaco (not asked) |  | France | 38,964 |
-| Samoa | Apia |  | none | 197,097 |
-| San Marino | San Marino (not asked) |  | Italy | 33,860 |
-| Vatican City | Vatican City (not asked) |  | Italy | 825 |
-| Bolivia | Sucre, La Paz | Santa Cruz, Cochabamba, Oruro, Santa Ana | Chile, Peru, Argentina, Brazil, Paraguay | 11,513,100 |
-| Bhutan | Thimphu | Paro, Punakha, Wangdue Prodrang | India, China | 763,092 |
-| Taiwan | Taipei | New Taipei, Kaohsiung, Taichung, Tainan | none | 23,568,378 |
-| Senegal | Dakar | Thiès, Kaolack, Ziguinchor, Diourbel | Guinea, Mali, Guinea-Bissau, Mauritania, Gambia | 16,296,364 |
+| South Korea | Seoul | Busan, Incheon, Daegu, Daejeon | North Korea | 51,709,098 |
+| Mozambique | Maputo | Matola, Beira, Nampula, Chimoio | Malawi, Tanzania, South Africa, Zambia, Zimbabwe, Eswatini | 30,366,036 |
+| Slovakia | Bratislava | Košice, Prešov, Žilina, Banská Bystrica | Ukraine, Czechia, Hungary, Poland, Austria | 5,454,073 |
 | Belarus | Minsk | Homyel, Mahilyow, Vitsyebsk, Hrodna | Ukraine, Lithuania, Russia, Latvia, Poland | 9,466,856 |
-| Costa Rica | San José | Alajuela, Cartago, Limón, Puntarenas | Nicaragua, Panama | 5,047,561 |
-| Brunei | Bandar Seri Begawan |  | Malaysia | 433,285 |
-| Mauritania | Nouakchott | Nema, Nouadhibou, Kiffa, Zouirat | Mali, Senegal, Algeria | 4,525,696 |
-| Central African Republic | Bangui | Mbaïki, Bossangoa, Bambari, Berbérati | South Sudan, Congo, DR Congo, Sudan, Chad, Cameroon | 4,745,185 |
-| Uruguay | Montevideo | Rivera, Punta del Este, Salto, Paysandú | Argentina, Brazil | 3,461,734 |
-| Hungary | Budapest | Miskolc, Debrecen, Szeged, Pécs | Ukraine, Romania, Slovakia, Austria, Serbia, Croatia, Slovenia | 9,769,949 |
-| Croatia | Zagreb | Split, Rijeka, Slavonski Brod, Osijek | Hungary, Serbia, Slovenia, Montenegro, Bosnia and Herzegovina | 4,067,500 |
-| Cyprus | Nicosia | Lemosos, Larnaka, Paphos | none | 1,198,575 |
+| Senegal | Dakar | Thiès, Kaolack, Ziguinchor, Diourbel | Guinea, Mali, Guinea-Bissau, Mauritania, Gambia | 16,296,364 |
+| Eswatini | Lobamba, Mbabane | Manzini, Siteki, Piggs Peak, Golela | South Africa, Mozambique | 1,148,130 |
+| Venezuela | Caracas | Maracaibo, Valencia, Barquisimeto, Maracay | Guyana, Brazil, Colombia | 28,515,829 |
+| Bahrain | Manama |  | none | 1,641,172 |
+| Mexico | Mexico City | Guadalajara, Monterrey, Puebla, Tijuana | Guatemala, United States, Belize | 127,575,529 |
+| Armenia | Yerevan | Gyumri, Vanadzor, Gavarr, Artashat | Georgia, Azerbaijan, Türkiye, Iran | 2,957,731 |
+| North Macedonia | Skopje | Tetovo, Bitola | Albania, Kosovo, Greece, Serbia, Bulgaria | 2,083,459 |
 | Micronesia | Palikir |  | none | 113,815 |
-| United Arab Emirates | Abu Dhabi | Dubai, Sharjah, Al Ayn, Ras al Khaymah | Oman, Saudi Arabia | 9,770,529 |
-| Chile | Santiago | Concepción, Viña del Mar, Antofagasta, Talcahuano | Bolivia, Peru, Argentina | 18,952,038 |
-| Paraguay | Asunción | San Lorenzo, Encarnación, Ciudad del Este, Pedro Juan Caballero | Bolivia, Argentina, Brazil | 7,044,636 |
+| Solomon Islands | Honiara | Gizo, Lata | none | 669,823 |
+| New Zealand | Wellington | Auckland, Manukau, Christchurch, Waitakere | none | 4,917,000 |
+| Sri Lanka | Colombo, Sri Jayawardenepura Kotte | Jaffna, Moratuwa, Batticaloa, Anuradhapura | none | 21,803,000 |
+| Honduras | Tegucigalpa | San Pedro Sula, La Ceiba, Choluteca, Comayagua | Nicaragua, El Salvador, Guatemala | 9,746,117 |
+| Nauru | Yaren District (not asked) |  | none | 12,581 |
+| Egypt | Cairo | Alexandria, Giza, Ismaïlia, Bur Said | Israel, Palestine, Libya, Sudan | 100,388,073 |
+| Indonesia | Jakarta | Surabaya, Bandung, Bekasi, Medan | Malaysia, Timor-Leste, Papua New Guinea | 270,625,568 |
+| Burkina Faso | Ouagadougou | Bobo Dioulasso, Koudougou, Ouahigouya, Banfora | Côte d'Ivoire, Mali, Benin, Niger, Togo, Ghana | 20,321,378 |
+| Timor-Leste | Dili |  | Indonesia | 1,293,119 |
+| Gambia | Banjul | Brikama, Mansa Konko, Basse Santa Su, Bansang | Senegal | 2,347,706 |
+| Peru | Lima | Callao, Arequipa, Trujillo, Chiclayo | Chile, Bolivia, Brazil, Ecuador, Colombia | 32,510,453 |
+| Colombia | Bogotá | Medellín, Cali, Barranquilla, Bucaramanga | Peru, Brazil, Ecuador, Panama, Venezuela | 50,339,443 |
+| Togo | Lomé | Sokodé, Kpalimé, Atakpamé, Bassar | Benin, Burkina Faso, Ghana | 8,082,366 |
+| Estonia | Tallinn | Tartu, Narva, Kohtla-Järve, Pärnu | Russia, Latvia | 1,326,590 |
 | Haiti | Port-au-Prince | Cap-Haïtien, Les Cayes, Gonaïves, Port-De-Paix | Dominican Republic | 11,263,077 |
-| Madagascar | Antananarivo | Antsirabe, Toamasina, Fianarantsoa, Mahajanga | none | 26,969,307 |
-| Ethiopia | Addis Ababa | Nazret, Dire Dawa, Bahir Dar, Dese | South Sudan, Somalia, Kenya, Sudan, Djibouti, Eritrea | 112,078,730 |
-| Australia | Canberra | Sydney, Melbourne, Brisbane, Perth | none | 25,364,307 |
-| France | Paris | Lyon, Marseille, Lille, Nice | Germany, Luxembourg, Belgium, Spain, Italy, Switzerland, Monaco, Andorra | 67,059,887 |
-| Azerbaijan | Baku | Ganca, Sumqayt, Naxcivan, Şirvan | Russia, Georgia, Türkiye, Armenia, Iran | 10,023,318 |
-| Andorra | Andorra la Vella |  | France, Spain | 77,142 |
-| Nepal | Kathmandu | Lalitpur, Hetauda, Pokhara, Biratnagar | India, China | 28,608,710 |
-| Namibia | Windhoek | Rundu, Walvis Bay, Swakopmund, Rehoboth | South Africa, Zambia, Angola, Botswana | 2,494,530 |
-| Comoros | Moroni |  | none | 850,886 |
-| Libya | Tripoli | Banghazi, Misrata, Tubruq, Al Khums | Tunisia, Sudan, Chad, Algeria, Niger, Egypt | 6,777,452 |
-| Bahamas | Nassau | Freeport | none | 389,482 |
-| Somalia | Mogadishu | Kismaayo, Jamaame, Baydhabo, Jawhar | Ethiopia, Kenya, Djibouti | 10,192,317.3 |
+| Afghanistan | Kabul | Kandahar, Jalalabad, Herat, Mazar-i-Sharif | China, Uzbekistan, Tajikistan, Iran, Pakistan, Turkmenistan | 38,041,754 |
+| Chile | Santiago | Concepción, Viña del Mar, Antofagasta, Talcahuano | Bolivia, Peru, Argentina | 18,952,038 |
+| Angola | Luanda | Huambo, Lobito, Benguela, Moçâmedes | Congo, DR Congo, Namibia, Zambia | 31,825,295 |
+| Zambia | Lusaka | Kitwe, Ndola, Kasama, Kabwe | Malawi, Tanzania, DR Congo, Namibia, Angola, Zimbabwe, Mozambique | 17,861,030 |
+| Dominican Republic | Santo Domingo | Santiago, San Pedro de Macorís, La Romana, La Vega | Haiti | 10,738,958 |
+| Palestine | Ramallah (not asked) | Gaza City, Al Khalil, Nablus | Israel, Jordan, Egypt | 4,685,306 |
 | Iraq | Baghdad | Mosul, Duhok, Irbil, Basra | Syria, Türkiye, Iran, Saudi Arabia, Kuwait, Jordan | 39,309,783 |
-| South Africa | Pretoria, Cape Town, Bloemfontein | Benoni, Durban, Vereeniging, Port Elizabeth | Namibia, Botswana, Zimbabwe, Mozambique, Eswatini, Lesotho | 58,558,270 |
+| Kyrgyzstan | Bishkek | Osh, Jalal Abad, Tokmak, Kara Balta | China, Uzbekistan, Kazakhstan, Tajikistan | 6,456,900 |
+| El Salvador | San Salvador | Santa Ana, San Miguel, Sonsonate, Nueva San Salvador | Guatemala, Honduras | 6,453,553 |
+| Palau | Ngerulmud | Koror | none | 18,008 |
+| Barbados | Bridgetown |  | none | 287,025 |
+| Lebanon | Beirut | Ṭarābulus, Saida, Nabatiye et Tahta, Zahlé | Israel, Syria | 6,855,713 |
+| Saint Vincent and the Grenadines | Kingstown |  | none | 110,589 |
+| Philippines | Manila | Quezon City, Davao, Cagayan de Oro, General Santos | none | 108,116,615 |
+| Mauritius | Port Louis | Curepipe | none | 1,265,711 |
+| Morocco | Rabat | Casablanca, Fez, Marrakesh, Agadir | Algeria | 36,471,769 |
+| Dominica | Roseau |  | none | 71,808 |
+| Oman | Muscat | Seeb, Salalah, Suhar, Ibri | United Arab Emirates, Saudi Arabia, Yemen | 4,974,986 |
+| Japan | Tokyo | Osaka, Yokohama, Nagoya, Fukuoka | none | 126,264,931 |
+| Comoros | Moroni |  | none | 850,886 |
+| North Korea | Pyongyang | Nampo, Hamhung, Chongjin, Sunchon | China, South Korea, Russia | 25,666,161 |
+| Bolivia | Sucre, La Paz | Santa Cruz, Cochabamba, Oruro, Santa Ana | Chile, Peru, Argentina, Brazil, Paraguay | 11,513,100 |
+| Norway | Oslo | Bergen, Stavanger, Trondheim, Bærum | Russia, Sweden, Finland | 5,347,896 |
+| Monaco | Monaco (not asked) |  | France | 38,964 |
+| São Tomé and Príncipe | São Tomé | Santo António | none | 215,056 |
+| Fiji | Suva | Lautoka, Nandi, Labasa | none | 889,953 |
+| Libya | Tripoli | Banghazi, Misrata, Tubruq, Al Khums | Tunisia, Sudan, Chad, Algeria, Niger, Egypt | 6,777,452 |
+| Eritrea | Asmara | Mendefera, Keren, Massawa, Assab | Ethiopia, Sudan, Djibouti | 6,081,196 |
