@@ -5,7 +5,7 @@ const g = GAMES.geography, data = await loadPack(g, async p => JSON.parse(fs.rea
 for (const push of [true, false]) {
   let seed = 11; const rng = () => (seed = seed * 16807 % 2147483647) / 2147483647, S = freshState(), met = new Set(), run = (R, env, d, see) => { while (R.pos < R.q.length) { const q = current(R, g, S, env, d), s = R.q[R.pos]; see(s, q); answer(R, g, S, env, d, { correct: rng() < .6, ms: 3000 }); } };
   S.settings = { push, packs: ALL, names: 'es', topics: TOP }; S.meta.started = 100;
-  for (let d = 100; d < 125; d++) for (let k = 0; k < 4; k++) { run(buildRound(g, S, makeEnv(g, data, S, { rng }), d), makeEnv(g, data, S, { rng }), d, s => { met.add(s.item.pack); if (s.item.pack === 'country') assert.notEqual(s.skill, 'shape', 'no country by its shape'); }); finishRound(S, d, 1); }
+  for (let d = 100; d < 125; d++) for (let k = 0; k < 4; k++) { run(buildRound(g, S, makeEnv(g, data, S, { rng }), d), makeEnv(g, data, S, { rng }), d, (s, q) => { met.add(s.item.pack); assert.ok(s.skill !== 'shape' && !/shape/i.test(q.prompt.kind + q.type) && q.type !== 'borders' && !q.opts.some(o => o.kind === 'shape'), 'nothing shown as an outline'); }); finishRound(S, d, 1); }
   assert.ok(met.has('my') && met.has('us'), 'states were met first');
   for (const id of ['FR', 'JP', 'BR']) S.cards[id + '|shape'] = { f: null, ok: { 'shape-name': 1 }, seen: 3, miss: 9, conf: {}, due: 100, last: 100, day: 100, since: 100 };   // left over from before shapes were removed
   const kept = Object.keys(S.cards).length; S.settings = { push, packs: ['country', 'landmark'], names: '', topics: ['food'] }; let n = 0;
