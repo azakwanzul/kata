@@ -31,11 +31,11 @@ function near(lang, a, b) { // how easily are these two written words confused
   return 3 * alike(strip(a.w), strip(b.w));
 }
 
-/** Three believable wrong answers. by: 'word' (they will read the word), 'mean' (they will read English), 'pic' */
+/** Three believable wrong answers. by: 'word' (they will read the word), 'mean' (they will read English) */
 export function distract(lang, item, env, by, n = 3, sameSkill = 'meaning') {
   const conf = env.S.cards[keyOf(item.id, sameSkill)]?.conf || {}, R = env.rng, at = item._i, cand = [];
   for (const o of env.words) {
-    if (Math.abs(o._i - at) > 700 && !conf[o.id]) continue; if (by === 'pic' && !o.pic) continue; if (clash(item, o) || sameSound(lang, item, o)) continue; if (item.pic === '1F44B' && /bye|see you/.test(o.g)) continue;   // a waving hand is hello and goodbye
+    if (Math.abs(o._i - at) > 700 && !conf[o.id]) continue; if (clash(item, o) || sameSound(lang, item, o)) continue;
     let s = R() * (env.soft ? 7 : 1.6) + (conf[o.id] ? 3 + conf[o.id] : 0);
     s += o.pos === item.pos ? 3 : -2; if (item.top && o.top === item.top) s += 3; if (Math.abs(o._i - at) < 150) s += 0.8; if (env.S.cards[keyOf(o.id, 'meaning')]) s += 0.7;
     if (by === 'mean') s -= Math.abs(o.g.length - item.g.length) / 5 + (o.g.includes(',') !== item.g.includes(',') ? 1 : 0); else if (by === 'word') s += near(lang, item, o) - Math.abs(o.w.length - item.w.length) / 4;
@@ -78,7 +78,7 @@ export function readingOptions(lang, item, env) {
 }
 
 const TYPES = [
-  { id: 'pic-word', skill: 'meaning', min: 0 }, { id: 'word-pic', skill: 'meaning', min: 0 }, { id: 'word-mean', skill: 'meaning', min: 0 }, { id: 'mean-word', skill: 'meaning', min: 1 }, { id: 'gap', skill: 'meaning', min: 1, w: 1.3 }, { id: 'type', skill: 'meaning', min: 2, w: 1.5, typed: 1 },
+  { id: 'word-mean', skill: 'meaning', min: 0 }, { id: 'mean-word', skill: 'meaning', min: 1 }, { id: 'gap', skill: 'meaning', min: 1, w: 1.3 }, { id: 'type', skill: 'meaning', min: 2, w: 1.5, typed: 1 },
   { id: 'read', skill: 'reading', min: 0 }, { id: 'read-word', skill: 'reading', min: 1 },
   { id: 'let-sound', skill: 'letter', min: 0 }, { id: 'sound-let', skill: 'letter', min: 0 }, { id: 'gram', skill: 'grammar', min: 0 }, { id: 'gram-full', skill: 'grammar', min: 1 }];
 const XT = new Set(['order', 'tone', 'verb-pick', 'verb-type', 'root-word', 'root-mean', 'phrase-mean', 'phrase-pick', 'phrase-order']);
@@ -95,20 +95,18 @@ export function langGame(lang) {
       if (item.letter) return t === 'let-sound' || t === 'sound-let';
       if (XT.has(t) || X.skillOf(item)) return X.can(lang, t, item, env);
       if (t === 'type') return env.settings.typing !== 'off' && !!(lang === 'zh' ? item.r : lang === 'ja' ? item.t : item.w);
-      switch (t) { case 'pic-word': case 'word-pic': return !!item.pic; case 'word-mean': case 'mean-word': return true; case 'gap': return gapsFor(env, item).length > 0; case 'read': case 'read-word': return hasReading(item) && env.settings.readings !== false; } return false;
+      switch (t) { case 'word-mean': case 'mean-word': return true; case 'gap': return gapsFor(env, item).length > 0; case 'read': case 'read-word': return hasReading(item) && env.settings.readings !== false; } return false;
     },
     make(t, item, env) {
       if (XT.has(t)) return X.make(lang, t, item, env);
       if (item.gram) { const L0 = env.badN?.size ? item.q.filter(q => !env.badN.has(q.n)) : item.q, Q = grammarQs(env, item, L0.length ? L0 : item.q), q = Q[(env.S.cards[keyOf(item.id, 'grammar')]?.seen || 0) % Q.length], full = t === 'gram-full', at = q.t[q.b], all = [at, ...q.o].map((f, i) => full ? { kind: 'gsent', id: i ? 'x' + i : item.id, s: { ...q, t: q.t.map((x, j) => j === q.b ? f : x) } } : { kind: 'gform', id: i ? 'x' + i : item.id, f });
         return { ask: full ? 'Which sentence is right?' : 'Fill the gap', prompt: full ? { kind: 'text', text: q.en, big: 1 } : { kind: 'gap', s: q, item }, s: q, hints: false, grid: !full && all.every(x => x.f.at(-1).length < 14), ...opt(all.slice(1), all[0], env) }; }
-      const c = env.S.cards[keyOf(item.id, item.letter ? 'letter' : t.includes('read') ? 'reading' : 'meaning')], lv = level(c), W = x => ({ kind: 'word', id: x.id, item: x }), M = x => ({ kind: 'text', id: x.id, text: x.g }), P = x => ({ kind: 'pic', id: x.id, pic: x.pic, label: x.g });
+      const c = env.S.cards[keyOf(item.id, item.letter ? 'letter' : t.includes('read') ? 'reading' : 'meaning')], lv = level(c), W = x => ({ kind: 'word', id: x.id, item: x }), M = x => ({ kind: 'text', id: x.id, text: x.g });
       const hints = !(lv >= 3);
       if (item.letter) { const same = env.letters.filter(x => x !== item && x.set === item.set && x.t !== item.t), conf = c?.conf || {}; same.sort((a, b) => score(b) - score(a)); function score(x) { x._r ??= 0; return (conf[x.id] || 0) * 3 + ((lang === 'ar' || lang === 'ur') && skeleton(x.w) === skeleton(item.w) ? 2.5 : 0) + (Math.abs(x._i - item._i) < 12 ? 1.2 : 0) + ((x._i * 7919 + item._i * 31 + (env.S.meta.points % 97)) % 10) / 5; } const bad = []; for (const x of same) if (!bad.some(y => y.t === x.t)) { bad.push(x); if (bad.length === 3) break; } const L = x => ({ kind: 'letter', id: x.id, item: x }), S = x => ({ kind: 'text', id: x.id, text: x.t, rom: 1 });
         return t === 'let-sound' ? { ask: 'What sound is this?', prompt: L(item), grid: 1, ...opt(bad.map(S), S(item), env) } : { ask: 'Which letter makes this sound?', prompt: { kind: 'text', text: item.t, rom: 1, big: 1 }, grid: 1, ...opt(bad.map(L), L(item), env) }; }
-      if (t === 'type') return { ask: TYPE_ASK[lang], typed: 1, skill: 'meaning', prompt: { kind: 'text', text: item.g, pic: item.pic, big: 1 }, note: lang === 'ar' && item.pos === 'verb' ? 'For verbs, the dictionary form: he did it.' : '', hints: false, opts: [], a: -1 };
+      if (t === 'type') return { ask: TYPE_ASK[lang], typed: 1, skill: 'meaning', prompt: { kind: 'text', text: item.g, big: 1 }, note: lang === 'ar' && item.pos === 'verb' ? 'For verbs, the dictionary form: he did it.' : '', hints: false, opts: [], a: -1 };
       switch (t) {
-        case 'pic-word': return { ask: 'Pick the word', prompt: P(item), hints, ...opt(distract(lang, item, env, 'word').map(W), W(item), env) };
-        case 'word-pic': return { ask: 'Pick the picture', prompt: W(item), hints, grid: 1, ...opt(distract(lang, item, env, 'pic').map(P), P(item), env) };
         case 'word-mean': return { ask: 'What does it mean?', prompt: W(item), hints, ...opt(distract(lang, item, env, 'mean').map(M), M(item), env) };
         case 'mean-word': return { ask: 'Pick the word', prompt: { kind: 'text', text: item.g, big: 1 }, hints, ...opt(distract(lang, item, env, 'word').map(W), W(item), env) };
         case 'gap': { const ss = gapsFor(env, item), s = ss[(c?.seen || 0) % ss.length]; const G = x => ({ kind: 'word', id: x.id, item: x, plain: 1 }); return { ask: 'Fill the gap', s, prompt: { kind: 'gap', s, item }, hints, ...opt(distract(lang, item, env, 'word').map(G), G(item), env) }; }

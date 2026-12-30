@@ -1,5 +1,5 @@
 // Builds and runs one round. Works for any game that offers: items, skills(item), types, can(type, item, env), make(type, item, env)
-import { dayOf, plan, record, level, retr, stability, keyOf, today } from './memory.js';
+import { dayOf, plan, record, level, retr, stability, keyOf, today, asked } from './memory.js';
 import { rate as rated } from './rating.js';
 import { grammarReady, forget } from './stage.js';
 import { pushOn, choose, tune, before, learnFrom, freshPool, rate, busy } from './push.js';
@@ -21,6 +21,8 @@ export function pickType(g, env, item, skill, card, easy = false, push = null) {
   let r = env.rng() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < ok.length; i++) if ((r -= w[i]) <= 0) return ok[i].id; return ok.at(-1).id;
 }
 
+const cardKeys = (S, g) => Object.keys(S.cards).filter(asked(S, g));
+
 export function buildRound(g, S, env, d) {
   if (pushOn(S, g)) return pushRound(g, S, env, d);
   const p = plan(S, d, g), slots = [], used = new Set(), add = (key, kind) => { if (used.has(key)) return false; const [id, skill] = split(key), item = env.byId.get(id); if (!item || !typesFor(g, item, skill, env).length) return false; used.add(key); slots.push({ key, item, skill, kind }); return true; };
@@ -31,7 +33,7 @@ export function buildRound(g, S, env, d) {
   for (const k of p.due) { if (slots.length >= N) break; add(k, 'due'); }
   for (const x of slots.filter(x => x.item.gram).slice(0, 3)) if (slots.length < N) slots.push({ ...x });      // a topic gets a second sentence
   // weak: missed lately, not due yet, not seen today
-  const weak = Object.keys(S.cards).filter(k => { const c = S.cards[k]; return c.miss > 1 && c.day !== d && c.due > d && d - (c.lastMiss ?? -99) < 21; }).sort((a, b) => retr(S.cards[a], d) - retr(S.cards[b], d));
+  const weak = cardKeys(S, g).filter(k => { const c = S.cards[k]; return c.miss > 1 && c.day !== d && c.due > d && d - (c.lastMiss ?? -99) < 21; }).sort((a, b) => retr(S.cards[a], d) - retr(S.cards[b], d));
   let n = 0; for (const k of weak) { if (slots.length >= N - 2 || n >= 3) break; if (addSpread(k, 'weak')) n++; }
   // new skills of items you already started (you know the flag, now the shape)
   let sk = p.skillLeft; const budget = () => N - slots.length;
@@ -42,7 +44,7 @@ export function buildRound(g, S, env, d) {
   // new items, each shown twice in the round
   const room = Math.min(p.newLeft, Math.ceil(budget() / 2)), fresh = []; if (room > 0) for (const item of env.items) { if (fresh.length >= room) break; const sks = g.skills(item, env); if (!sks.length || sks.some(s => S.cards[keyOf(item.id, s)]) || oncePerItem.has(item.id)) continue; const key = keyOf(item.id, sks[0]); if (!typesFor(g, item, sks[0], env).length) continue; fresh.push({ key, item, skill: sks[0], kind: 'new' }); used.add(key); oncePerItem.add(item.id); }
   // nothing else to do: light practice of the least certain items
-  const gap = N - slots.length - fresh.length * 2, extra = []; if (gap > 0) { const ks = Object.keys(S.cards).filter(k => !used.has(k)).map(k => [k, retr(S.cards[k], d) + (S.cards[k].day === d ? 0.3 : 0) + env.rng() * 0.1]).sort((a, b) => a[1] - b[1]); const keep = slots.length; for (const [k] of ks) { if (slots.length - keep >= gap) break; addSpread(k, 'extra'); } for (const [k] of ks) { if (slots.length - keep >= gap) break; add(k, 'extra'); } extra.push(...slots.splice(keep)); const base = [...slots, ...extra]; for (let i = 0; base.length > 3 && extra.length < gap; i++) extra.push({ ...base[i % base.length], kind: 'extra' }); }
+  const gap = N - slots.length - fresh.length * 2, extra = []; if (gap > 0) { const ks = cardKeys(S, g).filter(k => !used.has(k)).map(k => [k, retr(S.cards[k], d) + (S.cards[k].day === d ? 0.3 : 0) + env.rng() * 0.1]).sort((a, b) => a[1] - b[1]); const keep = slots.length; for (const [k] of ks) { if (slots.length - keep >= gap) break; addSpread(k, 'extra'); } for (const [k] of ks) { if (slots.length - keep >= gap) break; add(k, 'extra'); } extra.push(...slots.splice(keep)); const base = [...slots, ...extra]; for (let i = 0; base.length > 3 && extra.length < gap; i++) extra.push({ ...base[i % base.length], kind: 'extra' }); }
   // order: known items mixed with first looks, second looks later
   const seconds = fresh.map(s => ({ ...s, kind: 'second' })).slice(0, N - slots.length - extra.length - fresh.length), known = shuffle(slots, env.rng), q = [], half = Math.ceil((known.length + extra.length) / 2), A = known.slice(0, half), B = [...known.slice(half), ...extra];
   const mix = (x, y) => { const o = []; x = [...x]; y = [...y]; while (x.length || y.length) { if (x.length && (!y.length || x.length >= y.length)) o.push(x.shift()); else o.push(y.shift()); } return o; };
@@ -65,7 +67,7 @@ function pushRound(g, S, env, d) {
   // a language round keeps up to three places for the common words the aim jumped over, even when they are easy
   const back = g.lang && want ? fresh.filter(x => env.check.has(x.id) && x._i >= (env.place?.n?.words || 0)).slice(0, 3) : []; for (const x of back) if (q.length < N) { const s = slot(keyOf(x.id, 'meaning'), 'new'); if (put(s)) s.core = 1; }
   for (const x of fresh) put(slot(keyOf(x.id, g.skills(x, env)[0]), 'new'), q.length < N ? q : pool);
-  const rest = Object.keys(S.cards).filter(k => S.cards[k].due > d).map(k => [k, retr(S.cards[k], d) + (S.cards[k].day === d ? .3 : 0) + env.rng() * .1]).sort((a, b) => a[1] - b[1]).slice(0, 40); for (const [k] of rest) put(slot(k, S.cards[k].miss > 1 && S.cards[k].day !== d ? 'weak' : 'extra'), q.length < N ? q : pool);
+  const rest = cardKeys(S, g).filter(k => S.cards[k].due > d).map(k => [k, retr(S.cards[k], d) + (S.cards[k].day === d ? .3 : 0) + env.rng() * .1]).sort((a, b) => a[1] - b[1]).slice(0, 40); for (const [k] of rest) put(slot(k, S.cards[k].miss > 1 && S.cards[k].day !== d ? 'weak' : 'extra'), q.length < N ? q : pool);
   const l = shuffle(q, env.rng); if (topic) { const key = keyOf(topic.id, 'grammar'); [1, 5, 10].forEach((at, i) => l.splice(Math.min(at, l.length), 0, { key, item: topic, skill: 'grammar', kind: i ? 'gmore' : 'gnew' })); }
   return Object.assign(roundOf(l), { pool, room: want + 2 });
 }
@@ -73,7 +75,7 @@ function pushRound(g, S, env, d) {
 export function practice(g, items, n = 10) { const q = []; for (let i = 0; i < n && items.length; i++) { const item = items[i % items.length]; q.push({ key: keyOf(item.id, 'grammar'), item, skill: 'grammar', kind: 'drill' }); } return roundOf(q); }
 /** Typed answers only, on things you have already got right. */
 export function typingRound(g, S, env, d, n = 10) {
-  const ks = Object.keys(S.cards).filter(k => { const c = S.cards[k]; return Object.keys(c.ok).length && typedType(g, k, env); }).map(k => [k, retr(S.cards[k], d) + (S.cards[k].ok[typedType(g, k, env)] ? .4 : 0) + (S.cards[k].day === d ? .2 : 0) + env.rng() * .15]).sort((a, b) => a[1] - b[1]), q = [], ids = new Set();
+  const ks = cardKeys(S, g).filter(k => { const c = S.cards[k]; return Object.keys(c.ok).length && typedType(g, k, env); }).map(k => [k, retr(S.cards[k], d) + (S.cards[k].ok[typedType(g, k, env)] ? .4 : 0) + (S.cards[k].day === d ? .2 : 0) + env.rng() * .15]).sort((a, b) => a[1] - b[1]), q = [], ids = new Set();
   for (const [key] of ks) { const [id, skill] = split(key); if (ids.has(id)) continue; ids.add(id); q.push({ key, item: env.byId.get(id), skill, kind: 'drill', force: typedType(g, key, env) }); if (q.length === n) break; } return roundOf(q);
 }
 export const typedType = (g, key, env) => { const [id, skill] = split(key), x = env.byId.get(id); return x && g.types.find(t => t.typed && t.skill === skill && g.can(t.id, x, env) && !env.hide?.has(key + '~' + t.id))?.id; };

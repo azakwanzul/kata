@@ -11,6 +11,7 @@ const TYPES = [
   ...['flag', 'location', 'capital', 'place'].map(s => ({ id: 'type-' + s, skill: s, min: 2, w: 1.5, typed: 1 })),
   { id: 'money-of', skill: 'money', min: 0 }, { id: 'of-money', skill: 'money', min: 0 }, { id: 'food-of', skill: 'food', min: 0 }, { id: 'of-food', skill: 'food', min: 0 }, { id: 'history-of', skill: 'history', min: 0 }];
 export const TOPICS = { money: 'Money', food: 'Famous food', history: 'A little history' }, FIELD = { money: 'cur', food: 'food', history: 'hist' };
+const PACK = { 'MY-': 'my', 'US-': 'us', 'ct:': 'city', 'rv:': 'river', 'mt:': 'mountain', 'se:': 'sea', 'lm:': 'landmark' };
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
 /** How wide the map has to be to show all these places, and the smallest gap between two of their numbers as a share of it. */
@@ -44,11 +45,13 @@ export function geoGame() {
   const only = (x, env) => !env.all.some(o => o !== x && o.cur === x.cur), far = (x, o) => !x.nb?.includes(o.id) && !x.no?.includes(o.id), texts = (good, bad, env) => { const o = shuffle([good, ...bad], env.rng); return { opts: o.map(([id, text]) => ({ kind: 'text', id, text })), a: o.indexOf(good) }; };
   return {
     adaptive: true, types: TYPES,
+    /** Is this saved card still wanted? What you switched off in Settings stays saved but is not asked. Countries are never asked by shape. */
+    asks(key, set) { const i = key.lastIndexOf('|'), id = key.slice(0, i), s = key.slice(i + 1), pack = PACK[id.slice(0, 3)] || 'country'; return set.packs.includes(pack) && !(pack === 'country' && (s === 'shape' || (s === 'name' && !set.names) || (TOPICS[s] && !set.topics?.includes(s)))); },
     skills(x, env) { if (env.check?.has(x.id)) return this.all(x, env).filter(s => !TOPICS[s]).slice(-1); return this.all(x, env).filter(s => !env.skip?.(x, s)); },
-    all(x, env) { if (C(x)) return ['flag', 'location', x.nosh ? 0 : 'shape', x.nocap ? 0 : 'capital', env.settings.names && x.ln?.[env.settings.names] ? 'name' : 0, ...Object.keys(TOPICS).filter(k => env.settings.topics?.includes(k) && x[FIELD[k]])].filter(Boolean); if (state(x)) return ['location', x.nosh ? 0 : 'shape', x.nocap ? 0 : 'capital'].filter(Boolean); return ['place']; },
+    all(x, env) { if (C(x)) return ['flag', 'location', x.nocap ? 0 : 'capital', env.settings.names && x.ln?.[env.settings.names] ? 'name' : 0, ...Object.keys(TOPICS).filter(k => env.settings.topics?.includes(k) && x[FIELD[k]])].filter(Boolean); if (state(x)) return ['location', x.nosh ? 0 : 'shape', x.nocap ? 0 : 'capital'].filter(Boolean); return ['place']; },
     can(t, x, env) {
       if (t.startsWith('type-')) return env.settings.typing !== 'off' && (t === 'type-flag' ? C(x) && !x.twin?.length : t === 'type-location' ? C(x) || state(x) : t === 'type-capital' ? !!x.cap?.length && !x.nocap : !C(x) && !state(x));
-      switch (t) { case 'flag-name': case 'name-flag': return C(x); case 'map-name': case 'name-tap': return C(x) || state(x); case 'borders': return (C(x) || x.pack === 'us') && x.nb?.length > 0 && x.nb.length < 12; case 'shape-name': case 'name-shape': return (C(x) || state(x)) && !x.nosh; case 'cap-of': case 'of-cap': return !!x.cap?.length && !x.nocap; case 'fname': case 'name-f': return C(x) && !!env.settings.names && !!x.ln?.[env.settings.names]; case 'pin-name': return ['city', 'river', 'mountain', 'sea'].includes(x.pack); case 'name-pin': return ['city', 'river', 'mountain', 'sea'].includes(x.pack); case 'photo-name': case 'name-photo': return x.pack === 'landmark'; case 'money-of': return C(x) && !!x.cur; case 'of-money': return C(x) && !!x.cur && only(x, env); case 'food-of': case 'of-food': return C(x) && !!x.food; case 'history-of': return C(x) && !!x.hist; } return false;
+      switch (t) { case 'flag-name': case 'name-flag': return C(x); case 'map-name': case 'name-tap': return C(x) || state(x); case 'borders': return (C(x) || x.pack === 'us') && x.nb?.length > 0 && x.nb.length < 12; case 'shape-name': case 'name-shape': return state(x) && !x.nosh; case 'cap-of': case 'of-cap': return !!x.cap?.length && !x.nocap; case 'fname': case 'name-f': return C(x) && !!env.settings.names && !!x.ln?.[env.settings.names]; case 'pin-name': return ['city', 'river', 'mountain', 'sea'].includes(x.pack); case 'name-pin': return ['city', 'river', 'mountain', 'sea'].includes(x.pack); case 'photo-name': case 'name-photo': return x.pack === 'landmark'; case 'money-of': return C(x) && !!x.cur; case 'of-money': return C(x) && !!x.cur && only(x, env); case 'food-of': case 'of-food': return C(x) && !!x.food; case 'history-of': return C(x) && !!x.hist; } return false;
     },
     make(t, x, env) {
       const noun = state(x) ? 'state' : 'country', map = state(x) ? x.pack : 'world';

@@ -78,9 +78,11 @@ export function goalNow(S, d) {
   if (d > g.by) return { over: true, got, left, n: g.n, by: g.by }; const need = left ? Math.ceil((left + neu) / Math.max(1, days)) : 0; return { got, left, n: g.n, by: g.by, perDay: Math.min(40, need), tight: need > 40, done: !left };
 }
 export const hiddenKeys = S => { const o = new Set(), r = S.meta.rep || {}; for (const k in r) if (r[k].all && !r[k].off) o.add(r[k].key); return o; };
+/** Tells which saved cards the game may ask with the settings of now */
+export const asked = (S, cfg) => { if (!cfg?.asks) return () => true; const set = { ...cfg.defaults, ...S.settings }; return k => cfg.asks(k, set); };
 export function plan(S, d, cfg = {}) {
   const T = S.meta.days[d] || { rev: 0, neu: 0, skl: 0, plus: 0 }, due = [];
-  const noRead = (S.settings.readings ?? cfg.defaults?.readings) === false, no = hiddenKeys(S); for (const k in S.cards) if (S.cards[k].due <= d && !(noRead && k.endsWith('|reading')) && !no.has(k)) due.push(k);
+  const noRead = (S.settings.readings ?? cfg.defaults?.readings) === false, no = hiddenKeys(S), may = asked(S, cfg); for (const k in S.cards) if (S.cards[k].due <= d && !(noRead && k.endsWith('|reading')) && !no.has(k) && may(k)) due.push(k);
   due.sort((a, b) => retr(S.cards[a], d) - retr(S.cards[b], d));                   // weakest first
   const push = pushOn(S, cfg), cap = S.settings.cap || (push ? PUSH_CAP : REVIEW_CAP), left = Math.max(0, Math.min(due.length, cap - T.rev));  // after a break the rest waits for tomorrow
   const goal = goalNow(S, d), aim = goal && !goal.over && !goal.done; let limit = push ? Math.max(newLimit(S), aim ? goal.perDay : 0) : aim ? goal.perDay : S.settings.newPerDay ?? cfg.defaults?.newPerDay ?? 8; const ft = S.meta.first.slice(-20);
@@ -104,7 +106,7 @@ export function summary(S, d, cfg) {
   let learned = 0, growing = 0; for (const o of ids.values()) o.l ? learned++ : growing++;
   return { push: pushOn(S, cfg), due: p.due.length, fresh: p.newLeft, learned, growing, streak: streakNow(S, d), started: !!S.meta.started, level: pointLevel(S.meta.points), points: S.meta.points };
 }
-export const trickiest = (S, n = 10) => Object.entries(S.cards).filter(([, c]) => c.miss > 0).sort((a, b) => b[1].miss - stability(b[1]) / 10 - (a[1].miss - stability(a[1]) / 10)).slice(0, n);
+export const trickiest = (S, n = 10, cfg) => { const may = asked(S, cfg); return Object.entries(S.cards).filter(([k, c]) => c.miss > 0 && may(k)).sort((a, b) => b[1].miss - stability(b[1]) / 10 - (a[1].miss - stability(a[1]) / 10)).slice(0, n); };
 
 /** The level test says "you know the first N words". Words added to the list later (nu) sit in between, so an older test is read against the words it knew:
  * N moves to where its last word is now, and the words added before that point count as missed, so they get taught. Nothing is stored. */

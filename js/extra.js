@@ -34,7 +34,7 @@ export function parts(lang, s) {
   return s._o = l;
 }
 export const orderable = (lang, s) => { const p = parts(lang, s); return p.length >= 3 && p.length <= 8 && new Set(p.map(x => x.t)).size > 2 && (lang === 'es' || lang === 'fr' || lang === 'ar' || p.every(x => x.r || /^[A-Za-z0-9]+$/.test(x.t))) && !/[.?!。？！۔؟].+[.?!。？！۔؟]/.test(s.t.map(t => t[0]).join('')); };
-function orderQ(lang, s, env, pic) { const good = parts(lang, s); let bank = good.map((p, i) => ({ ...p, i })); for (let k = 0; k < 6; k++) { shuffle(bank, env.rng); if (bank.some((b, i) => b.t !== good[i].t)) break; } return { ask: 'Build the sentence', order: good, bank, s, prompt: { kind: 'text', text: s.en, pic }, hints: false, opts: [], a: -1 }; }
+function orderQ(lang, s, env) { const good = parts(lang, s); let bank = good.map((p, i) => ({ ...p, i })); for (let k = 0; k < 6; k++) { shuffle(bank, env.rng); if (bank.some((b, i) => b.t !== good[i].t)) break; } return { ask: 'Build the sentence', order: good, bank, s, prompt: { kind: 'text', text: s.en }, hints: false, opts: [], a: -1 }; }
 export const inOrder = (q, picked) => picked.length === q.order.length && picked.every((p, i) => p.t === q.order[i].t);
 
 export function can(lang, t, x, env) {

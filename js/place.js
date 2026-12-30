@@ -28,7 +28,7 @@ export function finishTest(S, g, env, ls, d) {
   const n = {}, miss = []; for (const l of ls) { let c = cutoff(l); if (l.id === 'capital' && c) c = l.list[Math.min(c, l.list.length - 1)]._i; n[l.id] = c; for (const k of l.miss) { const x = env.byId.get(k.slice(0, k.lastIndexOf('|'))); if (x._i < c) miss.push(k); } }
   const added = [];
   if (g.geo) {
-    n.shape = Math.round(Math.min(n.flag, n.location) * .4); const share = n.city / env.data.packs.city.length; for (const k of ['river', 'mountain', 'sea']) n[k] = Math.round(env.data.packs[k].length * share * .3);
+    const share = n.city / env.data.packs.city.length; for (const k of ['river', 'mountain', 'sea']) n[k] = Math.round(env.data.packs[k].length * share * .3);
     if (n.location >= 40) { const on = new Set(env.settings.packs); for (const k of ['city', 'river', 'mountain', 'sea']) if (!on.has(k)) { on.add(k); added.push(k); } S.settings.packs = [...on]; }
   }
   S.meta.place = { at: Date.now(), n, miss, v: 2 }; S.meta.first = []; if (S.meta.push) { S.meta.push.j = {}; S.meta.push.n = {}; } S.meta.started ||= d; S.meta.starterSeen = 1;
