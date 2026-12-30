@@ -78,8 +78,12 @@ export function goalNow(S, d) {
   if (d > g.by) return { over: true, got, left, n: g.n, by: g.by }; const need = left ? Math.ceil((left + neu) / Math.max(1, days)) : 0; return { got, left, n: g.n, by: g.by, perDay: Math.min(40, need), tight: need > 40, done: !left };
 }
 export const hiddenKeys = S => { const o = new Set(), r = S.meta.rep || {}; for (const k in r) if (r[k].all && !r[k].off) o.add(r[k].key); return o; };
-/** Tells which saved cards the game may ask with the settings of now */
-export const asked = (S, cfg) => { if (!cfg?.asks) return () => true; const set = { ...cfg.defaults, ...S.settings }; return k => cfg.asks(k, set); };
+/** What you said you know: a whole word, or one thing about a place (its flag, its capital) */
+export const told = S => { const K = S.meta.know; if (!K) return () => false; const on = k => K[k] && !K[k].off; return k => !!(on(k) || on(k.slice(0, k.lastIndexOf('|')))); };
+/** key: the word, or place|skill. If it was one of today's new ones, another new one may take its place. */
+export function setKnown(S, key, d) { (S.meta.know ??= {})[key] = { at: Date.now() }; const know = told(S); if (Object.keys(S.cards).some(k => S.cards[k].since === d && (k === key || k.slice(0, k.lastIndexOf('|')) === key) && know(k))) { const T = today(S, d); T.plus = (T.plus || 0) + 1; } }
+/** Tells which saved cards the game may ask, with the settings of now and without what you said you know */
+export const asked = (S, cfg) => { const know = told(S); if (!cfg?.asks) return k => !know(k); const set = { ...cfg.defaults, ...S.settings }; return k => !know(k) && cfg.asks(k, set); };
 export function plan(S, d, cfg = {}) {
   const T = S.meta.days[d] || { rev: 0, neu: 0, skl: 0, plus: 0 }, due = [];
   const noRead = (S.settings.readings ?? cfg.defaults?.readings) === false, no = hiddenKeys(S), may = asked(S, cfg); for (const k in S.cards) if (S.cards[k].due <= d && !(noRead && k.endsWith('|reading')) && !no.has(k) && may(k)) due.push(k);
@@ -101,9 +105,9 @@ export const pointLevel = p => Math.floor(Math.sqrt(p / 120)) + 1;
 /** learned = right in two question types and expected to last a week */
 export const isLearned = c => c && typesOk(c) >= 2 && stability(c) >= 7;
 export function summary(S, d, cfg) {
-  const p = plan(S, d, cfg), ids = new Map();
-  for (const k in S.cards) { if (isExtra(k)) continue; const id = k.slice(0, k.lastIndexOf('|')), c = S.cards[k], o = ids.get(id) || { l: false, g: false }; if (isLearned(c)) o.l = true; else o.g = true; ids.set(id, o); }
-  let learned = 0, growing = 0; for (const o of ids.values()) o.l ? learned++ : growing++;
+  const p = plan(S, d, cfg), ids = new Map(), know = told(S);
+  for (const k in S.cards) { if (isExtra(k)) continue; const id = k.slice(0, k.lastIndexOf('|')), c = S.cards[k], o = ids.get(id) || { l: false, g: false }; if (isLearned(c)) o.l = true; else if (!know(k)) o.g = true; ids.set(id, o); }
+  let learned = 0, growing = 0; for (const o of ids.values()) if (o.l) learned++; else if (o.g) growing++;
   return { push: pushOn(S, cfg), due: p.due.length, fresh: p.newLeft, learned, growing, streak: streakNow(S, d), started: !!S.meta.started, level: pointLevel(S.meta.points), points: S.meta.points };
 }
 export const trickiest = (S, n = 10, cfg) => { const may = asked(S, cfg); return Object.entries(S.cards).filter(([k, c]) => c.miss > 0 && may(k)).sort((a, b) => b[1].miss - stability(b[1]) / 10 - (a[1].miss - stability(a[1]) / 10)).slice(0, n); };

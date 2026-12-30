@@ -13,7 +13,9 @@ Seven small learning games in one site: Urdu, Mandarin, Spanish, Geography, Japa
 - **About 28,800 words**, most in Mandarin (11,366) and Spanish (6,946). About two thirds have example sentences, and 197 countries plus landmarks, cities, rivers, mountains and seas.
 - **Typed answers** once you know a word. Small slips still count, and Arabic has its own on-screen keys.
 - **Overview and Practise** for every game: today's round and where you stand on one short page, and every kind of practice, by topic or continent, on another.
-- **Level test** in every game, so it skips what you already know.
+- **Level test** in every game, so it skips what you already know. In Geography it only asks about what is ticked.
+- **I know this**: one tap on a question and that word, or that one thing about a place, is not asked again.
+- **Mix-ups**: a round of pairs you took for each other, asked both ways and shown side by side, until you get them right on two different days.
 - **Grammar**: short notes and questions built from real sentences, 107 topics in six languages. The notes were written by Claude, an AI.
 - **Daily mix**: one button on the home screen that goes through what is due in every game.
 - **Build sentences, verb forms, tones and roots**: put real sentences in order, type 280 Spanish, French, Arabic and Urdu verbs, pick Mandarin tones, and learn Arabic word families.
@@ -68,6 +70,7 @@ After changing the script, use **Deploy > Manage deployments > Edit > New versio
 | `js/stage.js` | Words, grammar, sentences order, and which sentences you can read |
 | `js/rating.js`, `js/rating-ui.js` | Ratings and their charts |
 | `js/place.js` | The level test |
+| `js/pairs.js` | Finds the pairs you mix up |
 | `js/type.js` | Checks typed answers |
 | `js/sound.js`, `js/sound-es.js`, `js/sound-fr.js` | "Sounds like" spelling |
 | `js/sync.js`, `backend/Code.gs` | Sync between devices |

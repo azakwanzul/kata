@@ -2,7 +2,7 @@
 import { langGame } from '../js/lang.js';
 import { extraItems } from '../js/extra.js';
 import { geoGame } from '../js/geo.js';
-import { placed } from '../js/memory.js';
+import { placed, told } from '../js/memory.js';
 
 const common = { push: true, newPerDay: 8, typing: 'more' };
 export const GAMES = {
@@ -52,14 +52,16 @@ export function makeEnv(g, data, S, { rng = Math.random } = {}) {
     own = O.filter(([, o]) => o.w).map(([id, o]) => ({ id, w: o.w, r: o.r, t: o.t, a: o.a, sx: o.sx, g: o.g, pos: /^to /.test(o.g) ? 'verb' : 'noun', s: [], alt: [], own: 1, _i: 300 }));
     if (O.length) items = [...own, ...soon, ...items.filter(x => !soon.includes(x))];
   }
+  // what you said you know is never new again
+  const T = told(S), know = (x, s) => T(x.id + '|' + s), all0 = { settings: { ...settings, topics: [] } }; if (S.meta.know) items = items.filter(x => g.geo ? !g.all(x, all0).every(s => know(x, s)) : g.study || !know(x, x.letter ? 'letter' : 'meaning'));
   const pool = g.geo || g.study ? data.all : [...data.words, ...data.letters, ...data.grammar, ...data.extras], base = data._by ??= new Map(pool.map(x => [x.id, x])), byId = own.length ? { get: id => base.get(id) || own.find(x => x.id === id) } : base;
   // after a level test: skip what you know, start with what the test caught, and slip in one known item in six as a check
   const J = settings.push ? S.meta.push?.j || {} : {}, P0 = placed(S, data.words), P = P0 || (Object.keys(J).length ? { n: {} } : null), N = l => J[l] ?? P?.n[l] ?? 0, miss = new Set(P?.miss), lane = (x, s) => x.gram ? 'grammar' : g.geo ? (x.pack === 'country' ? s : x.pack) : x.letter ? '' : 'words';
-  const skip = g.study ? x => settings.known.includes(x.u) : (x, s) => !!P && !x.own && !x.verb && !x.fam && !x.phrase && x._i < N(lane(x, s)) && !S.cards[x.id + '|' + s] && !miss.has(x.id + '|' + s);
+  const skip = g.study ? x => settings.known.includes(x.u) : (x, s) => know(x, s) || !!P && !x.own && !x.verb && !x.fam && !x.phrase && x._i < N(lane(x, s)) && !S.cards[x.id + '|' + s] && !miss.has(x.id + '|' + s);
   const size = l => l === 'words' ? data.words.length : l === 'grammar' ? data.grammar.length : (data.packs?.[l] || data.packs?.country || [1]).length;
   let check = new Set();
   if (g.study) items = items.filter(x => !skip(x)); else if (P) {
-    const first = [], fresh = [], known = [], env0 = { S, settings: { ...settings, topics: [] }, skip }, has = new Set(Object.keys(S.cards).map(k => k.slice(0, k.lastIndexOf('|')))), mid = new Set([...miss].map(k => k.slice(0, k.lastIndexOf('|'))));
+    const first = [], fresh = [], known = [], env0 = { S, settings: { ...settings, topics: [] }, skip, told: know }, has = new Set(Object.keys(S.cards).map(k => k.slice(0, k.lastIndexOf('|')))), mid = new Set([...miss].map(k => k.slice(0, k.lastIndexOf('|'))));
     for (const x of items) { if (x.own) continue; if (mid.has(x.id)) first.push(x); else if (g.geo ? g.skills(x, env0).length : !skip(x, 'meaning')) fresh.push(x); else if (!has.has(x.id)) known.push(x); }
     check = new Set(known.map(x => x.id)); known.sort((a, b) => (a._i * 7919 + 13) % 1009 - (b._i * 7919 + 13) % 1009); items = [...own, ...first];
     fresh.forEach((x, i) => { items.push(x); if (i % 5 === 4 && known.length) items.push(known.shift()); }); items.push(...known);
@@ -67,5 +69,5 @@ export function makeEnv(g, data, S, { rng = Math.random } = {}) {
   // questions you reported: that kind of question, or only that sentence, stays away
   const hide = new Set(), badN = new Set(); let sents = data.sents; for (const r of Object.values(S.meta.rep || {})) if (!r.off) { if (r.n) { badN.add(r.n); if (sents?.[r.id]?.some(s => s.n === r.n)) { if (sents === data.sents) sents = { ...sents }; sents[r.id] = sents[r.id].filter(s => s.n !== r.n); if (!sents[r.id].length) delete sents[r.id]; } } else hide.add(r.key + '~' + r.t); }
   const ids = S => { const o = new Set(); for (const k in S.cards) o.add(k.slice(0, k.lastIndexOf('|'))); const on = new Set(items); return [...o].filter(id => on.has(byId.get(id))); };
-  return { S, rng, lang: g.lang, settings, items, byId, all: data.all, words: own.length ? [...own, ...data.words] : data.words, own, letters: data.letters, sents, hide, badN, extra: data.extra, startedIds: ids, grammar: data.grammar, skip, check, place: P0, missed: miss, data, lane, size, skillsOf: x => g.geo ? g.all(x, { settings: { ...settings, topics: [] } }) : g.study ? [] : ['meaning'] };
+  return { S, rng, lang: g.lang, settings, items, byId, all: data.all, words: own.length ? [...own, ...data.words] : data.words, own, letters: data.letters, sents, hide, badN, extra: data.extra, startedIds: ids, grammar: data.grammar, skip, told: know, check, place: P0, missed: miss, data, lane, size, skillsOf: x => g.geo ? g.all(x, { settings: { ...settings, topics: [] } }) : g.study ? [] : ['meaning'] };
 }

@@ -17,7 +17,7 @@ export const aimNow = S => clamp(AIM - 1.3 * (rate(S) - AIM), .12, .88);
 export const spot = (env, lane, i) => Math.pow((Math.max(0, i) + .5) / env.size(lane), lane === 'words' ? .5 : 1), place = (env, lane, t) => Math.round(Math.pow(clamp(t, 0, .97), lane === 'words' ? 2 : 1) * env.size(lane) - .5);
 export function front(S, env, lane) {
   const j = peek(S).j?.[lane]; if (j !== undefined) return j; const c = env._front ??= {}; if (c[lane] !== undefined) return c[lane]; let low = Infinity;
-  for (const x of env.items) { if (x.own || env.check.has(x.id)) continue; for (const s of env.skillsOf(x)) if (env.lane(x, s) === lane && !S.cards[keyOf(x.id, s)]) low = Math.min(low, x._i); }
+  for (const x of env.items) { if (x.own || env.check.has(x.id)) continue; for (const s of env.skillsOf(x)) if (env.lane(x, s) === lane && !S.cards[keyOf(x.id, s)] && !env.told?.(x, s)) low = Math.min(low, x._i); }
   return c[lane] = Math.max(env.place?.n[lane] || 0, isFinite(low) ? low : 0);
 }
 const moves = (g, x, lane) => !g.study && lane && lane !== 'grammar' && !x.own && !x.verb && !x.fam && !x.phrase;

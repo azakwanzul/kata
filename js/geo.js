@@ -33,7 +33,7 @@ export function geoGame() {
   // wrong options: rank by how believable they are for this question, with things you mixed up before on top
   function pick(item, env, skill, score, ok = () => true, n = 3) {
     const conf = env.S.cards[keyOf(item.id, skill)]?.conf || {};
-    const c = peers(item, env).filter(o => o.n !== item.n && ok(o)).map(o => [score(o) + env.rng() * (env.soft ? 7 : 2) + (conf[o.id] ? 4 : 0), o]).sort((a, b) => b[0] - a[0]), out = [];
+    const c = peers(item, env).filter(o => o.n !== item.n && ok(o)).map(o => [score(o) + env.rng() * (env.soft ? 7 : 2) + (conf[o.id] ? 4 : 0) + (env.must === o.id ? 99 : 0), o]).sort((a, b) => b[0] - a[0]), out = [];
     for (const [, o] of c) { if (out.some(x => x.n === o.n || clashes(skill, x, o))) continue; out.push(o); if (out.length === n) break; } return out;
   }
   const clashes = (skill, a, b) => skill === 'flag' && (a.twin?.includes(b.id) || b.twin?.includes(a.id));
@@ -47,7 +47,7 @@ export function geoGame() {
     adaptive: true, types: TYPES,
     /** Is this saved card still wanted? What you switched off in Settings stays saved but is not asked. Countries are never asked by shape. */
     asks(key, set) { const i = key.lastIndexOf('|'), id = key.slice(0, i), s = key.slice(i + 1), pack = PACK[id.slice(0, 3)] || 'country'; return set.packs.includes(pack) && !(pack === 'country' && (s === 'shape' || (s === 'name' && !set.names) || (TOPICS[s] && !set.topics?.includes(s)))); },
-    skills(x, env) { if (env.check?.has(x.id)) return this.all(x, env).filter(s => !TOPICS[s]).slice(-1); return this.all(x, env).filter(s => !env.skip?.(x, s)); },
+    skills(x, env) { if (env.check?.has(x.id)) return this.all(x, env).filter(s => !TOPICS[s] && !env.told?.(x, s)).slice(-1); return this.all(x, env).filter(s => !env.skip?.(x, s)); },
     all(x, env) { if (C(x)) return ['flag', 'location', x.nocap ? 0 : 'capital', env.settings.names && x.ln?.[env.settings.names] ? 'name' : 0, ...Object.keys(TOPICS).filter(k => env.settings.topics?.includes(k) && x[FIELD[k]])].filter(Boolean); if (state(x)) return ['location', x.nosh ? 0 : 'shape', x.nocap ? 0 : 'capital'].filter(Boolean); return ['place']; },
     can(t, x, env) {
       if (t.startsWith('type-')) return env.settings.typing !== 'off' && (t === 'type-flag' ? C(x) && !x.twin?.length : t === 'type-location' ? C(x) || state(x) : t === 'type-capital' ? !!x.cap?.length && !x.nocap : !C(x) && !state(x));

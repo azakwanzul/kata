@@ -1,6 +1,7 @@
 // Builds and runs one round. Works for any game that offers: items, skills(item), types, can(type, item, env), make(type, item, env)
 import { dayOf, plan, record, level, retr, stability, keyOf, today, asked } from './memory.js';
 import { rate as rated } from './rating.js';
+import { pairSeen } from './pairs.js';
 import { grammarReady, forget } from './stage.js';
 import { pushOn, choose, tune, before, learnFrom, freshPool, rate, busy } from './push.js';
 
@@ -82,12 +83,17 @@ export const typedType = (g, key, env) => { const [id, skill] = split(key), x = 
 /** A round inside one section: what you met there and find hardest, plus up to five new ones. */
 export function sectionRound(g, S, env, d, items) {
   const met = [], fresh = [], skipped = [];
-  for (const x of items) { const sk = g.all ? g.all(x, env) : g.skills(x, env), has = sk.filter(s => S.cards[keyOf(x.id, s)]), no = sk.filter(s => !S.cards[keyOf(x.id, s)] && typesFor(g, x, s, env).length);
+  for (const x of items) { const sk = (g.all ? g.all(x, env) : g.skills(x, env)).filter(s => !env.told?.(x, s)), has = sk.filter(s => S.cards[keyOf(x.id, s)]), no = sk.filter(s => !S.cards[keyOf(x.id, s)] && typesFor(g, x, s, env).length);
     for (const s of has) if (typesFor(g, x, s, env).length) met.push([keyOf(x.id, s), x, s]); if (!no.length || (has.length && no.length && S.cards[keyOf(x.id, has.at(-1))].day === d)) continue; const s = no.find(s => !env.skip?.(x, s)); if (s) fresh.push([keyOf(x.id, s), x, s]); else if (!has.length) skipped.push([keyOf(x.id, no[0]), x, no[0]]); }
   met.sort((a, b) => score(a[0]) - score(b[0])); function score(k) { const c = S.cards[k]; return retr(c, d) + (c.day === d ? .3 : 0); }
   const ids = new Set(), slot = kind => ([key, item, skill]) => ({ key, item, skill, kind }), one = l => l.filter(([, x]) => !ids.has(x.id) && ids.add(x.id)), nu = one(fresh).slice(0, met.length > 4 ? 4 : 6), check = shuffle(one(skipped), env.rng).slice(0, nu.length < 3 ? 12 : 3), old = one(met).slice(0, Math.max(0, ROUND - nu.length * 2 - check.length)), mid = shuffle([...old.map(slot('extra')), ...check.map(slot('new'))], env.rng), h = mid.length >> 1;
   const q = [...shuffle([...mid.slice(0, h), ...nu.map(slot('new'))], env.rng), ...shuffle([...mid.slice(h), ...nu.map(slot('second'))], env.rng)];
   for (let i = 1; i < q.length; i++) if (q[i].item === q[i - 1].item) { const j = q.findIndex((s, m) => m > i && s.item !== q[i].item); if (j > 0) [q[i], q[j]] = [q[j], q[i]]; } return roundOf(q);
+}
+/** You said you know this one: it leaves the round, and others from the pool take its place. */
+export function dropFrom(R, gone) {
+  const n = R.q.length; R.q = R.q.filter((s, i) => i < R.pos || !gone(s)); if (!R.pool) return; R.pool = R.pool.filter(s => !gone(s)); let miss = n - R.q.length;
+  for (const kind of ['new', '']) for (let i = 0; miss > 0 && i < R.pool.length; i++) { const s = R.pool[i]; if ((kind && s.kind !== kind) || R.q.some(q => q.item === s.item)) continue; R.pool.splice(i--, 1); R.q.push(s); miss--; }
 }
 export const roundOf = q => {
   return { q, pos: 0, points: 0, combo: 0, bestCombo: 0, right: 0, total: 0, missed: new Map(), newIds: new Set(), log: [] };
@@ -99,7 +105,7 @@ function spread(R) { if (R.q[R.pos]?.kind === 'drill') return; const prev = R.q[
 /** The question for the current slot (cached so a redraw does not change it). */
 export function current(R, g, S, env, d = dayOf()) {
   const on = pushOn(S, g); if (on) tune(R, g, S, env, d, x => typesFor(g, x.item, x.skill, env)); const s = R.q[R.pos]; if (!s) return null;
-  if (!s.question) { const c = S.cards[s.key], t = s.force || pickType(g, env, s.item, s.skill, s.kind === 'second' || s.kind === 'again' ? { ...(c || { ok: {} }), lt: s.avoid ?? c?.lt } : c, s.kind === 'again', on && { d, s }); env.soft = on && rate(S) < .42; s.question = g.make(t, s.item, env); s.question.type = t; if (on) s.shown = before(g, S, env, d, s, g.types.find(x => x.id === t)); }
+  if (!s.question) { const c = S.cards[s.key], t = s.force || pickType(g, env, s.item, s.skill, s.kind === 'second' || s.kind === 'again' ? { ...(c || { ok: {} }), lt: s.avoid ?? c?.lt } : c, s.kind === 'again', on && { d, s }); env.soft = on && rate(S) < .42; env.must = s.vs; s.question = g.make(t, s.item, env); env.must = null; s.question.type = t; if (on) s.shown = before(g, S, env, d, s, g.types.find(x => x.id === t)); }
   return s.question;
 }
 
@@ -107,6 +113,7 @@ export function answer(R, g, S, env, d, { correct, ms, confused }) {
   const s = R.q[R.pos], t = s.question.type, gram = s.item.gram, first = !R.log.some(l => l.key === s.key), types = typesFor(g, s.item, s.skill, env).length, on = pushOn(S, g);
   if (on && s.shown && s.kind !== 'drill') learnFrom(g, S, env, d, s, t, correct, s.shown);
   const elo = rated(g, S, env, d, s, t, correct), res = record(S, s.key, { type: t, correct, ms, d, repeat: s.kind === 'again', typeCount: types, confused, solo: !!g.study && types < 2, push: on, sure: !!g.types.find(x => x.id === t)?.typed });
+  if (s.vs) pairSeen(S, s, correct, d);
   const T = today(S, d);
   if (res.isNew) { if (gram) T.grm = (T.grm || 0) + 1; else if (s.kind === 'new') { T.neu++; if (T.plus) T.plus = Math.max(0, T.plus - 1); S.meta.first.push(correct ? 1 : 0); if (S.meta.first.length > 40) S.meta.first.shift(); R.newIds.add(s.item.id); } else if (s.kind !== 'drill' && s.kind !== 'train') T.skl++; }
   let gain = 0; R.total++;
@@ -115,7 +122,7 @@ export function answer(R, g, S, env, d, { correct, ms, confused }) {
   if (!correct && s.kind !== 'drill') {
     R.missed.set(s.key, s); const tries = R.q.filter((x, i) => i > R.pos && x.key === s.key).length;
     if (tries < (on ? 1 : 2) && !(on && s.kind === 'again') && R.q.length < ROUND + 4) {
-      const again = () => ({ key: s.key, item: s.item, skill: s.skill, kind: 'again', avoid: t, ...(s.force && { force: s.force }) });
+      const again = () => ({ key: s.key, item: s.item, skill: s.skill, kind: 'again', avoid: t, ...(s.force && { force: s.force }), ...(s.vs && { vs: s.vs }) });
       const drop = () => { for (const kind of ['extra', 'weak', ...(on ? ['new'] : []), 'due', 'skill']) for (let i = R.q.length - 1; i > R.pos + 3; i--) if (R.q[i].kind === kind && !R.q[i].question) return R.q.splice(i, 1); };
       const left = R.q.length - R.pos - 1; let put = 0;
       if (s.kind !== 'again') { R.q.splice(Math.min(R.pos + 4, R.q.length), 0, again()); put++; }                       // after three others

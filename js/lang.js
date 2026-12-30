@@ -35,8 +35,8 @@ function near(lang, a, b) { // how easily are these two written words confused
 export function distract(lang, item, env, by, n = 3, sameSkill = 'meaning') {
   const conf = env.S.cards[keyOf(item.id, sameSkill)]?.conf || {}, R = env.rng, at = item._i, cand = [];
   for (const o of env.words) {
-    if (Math.abs(o._i - at) > 700 && !conf[o.id]) continue; if (clash(item, o) || sameSound(lang, item, o)) continue;
-    let s = R() * (env.soft ? 7 : 1.6) + (conf[o.id] ? 3 + conf[o.id] : 0);
+    if (Math.abs(o._i - at) > 700 && !conf[o.id] && env.must !== o.id) continue; if (clash(item, o) || sameSound(lang, item, o)) continue;
+    let s = R() * (env.soft ? 7 : 1.6) + (conf[o.id] ? 3 + conf[o.id] : 0) + (env.must === o.id ? 99 : 0);
     s += o.pos === item.pos ? 3 : -2; if (item.top && o.top === item.top) s += 3; if (Math.abs(o._i - at) < 150) s += 0.8; if (env.S.cards[keyOf(o.id, 'meaning')]) s += 0.7;
     if (by === 'mean') s -= Math.abs(o.g.length - item.g.length) / 5 + (o.g.includes(',') !== item.g.includes(',') ? 1 : 0); else if (by === 'word') s += near(lang, item, o) - Math.abs(o.w.length - item.w.length) / 4;
     cand.push([s, o]);
@@ -103,7 +103,7 @@ export function langGame(lang) {
         return { ask: full ? 'Which sentence is right?' : 'Fill the gap', prompt: full ? { kind: 'text', text: q.en, big: 1 } : { kind: 'gap', s: q, item }, s: q, hints: false, grid: !full && all.every(x => x.f.at(-1).length < 14), ...opt(all.slice(1), all[0], env) }; }
       const c = env.S.cards[keyOf(item.id, item.letter ? 'letter' : t.includes('read') ? 'reading' : 'meaning')], lv = level(c), W = x => ({ kind: 'word', id: x.id, item: x }), M = x => ({ kind: 'text', id: x.id, text: x.g });
       const hints = !(lv >= 3);
-      if (item.letter) { const same = env.letters.filter(x => x !== item && x.set === item.set && x.t !== item.t), conf = c?.conf || {}; same.sort((a, b) => score(b) - score(a)); function score(x) { x._r ??= 0; return (conf[x.id] || 0) * 3 + ((lang === 'ar' || lang === 'ur') && skeleton(x.w) === skeleton(item.w) ? 2.5 : 0) + (Math.abs(x._i - item._i) < 12 ? 1.2 : 0) + ((x._i * 7919 + item._i * 31 + (env.S.meta.points % 97)) % 10) / 5; } const bad = []; for (const x of same) if (!bad.some(y => y.t === x.t)) { bad.push(x); if (bad.length === 3) break; } const L = x => ({ kind: 'letter', id: x.id, item: x }), S = x => ({ kind: 'text', id: x.id, text: x.t, rom: 1 });
+      if (item.letter) { const same = env.letters.filter(x => x !== item && x.set === item.set && x.t !== item.t), conf = c?.conf || {}; same.sort((a, b) => score(b) - score(a)); function score(x) { x._r ??= 0; return (conf[x.id] || 0) * 3 + (env.must === x.id ? 99 : 0) + ((lang === 'ar' || lang === 'ur') && skeleton(x.w) === skeleton(item.w) ? 2.5 : 0) + (Math.abs(x._i - item._i) < 12 ? 1.2 : 0) + ((x._i * 7919 + item._i * 31 + (env.S.meta.points % 97)) % 10) / 5; } const bad = []; for (const x of same) if (!bad.some(y => y.t === x.t)) { bad.push(x); if (bad.length === 3) break; } const L = x => ({ kind: 'letter', id: x.id, item: x }), S = x => ({ kind: 'text', id: x.id, text: x.t, rom: 1 });
         return t === 'let-sound' ? { ask: 'What sound is this?', prompt: L(item), grid: 1, ...opt(bad.map(S), S(item), env) } : { ask: 'Which letter makes this sound?', prompt: { kind: 'text', text: item.t, rom: 1, big: 1 }, grid: 1, ...opt(bad.map(L), L(item), env) }; }
       if (t === 'type') return { ask: TYPE_ASK[lang], typed: 1, skill: 'meaning', prompt: { kind: 'text', text: item.g, big: 1 }, note: lang === 'ar' && item.pos === 'verb' ? 'For verbs, the dictionary form: he did it.' : '', hints: false, opts: [], a: -1 };
       switch (t) {

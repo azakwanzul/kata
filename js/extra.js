@@ -1,5 +1,6 @@
 // Extra questions: building sentences, tones, verb forms, Arabic roots, phrases. Also the rounds behind the trainers. Pure logic.
-import { level, retr, keyOf, stability } from './memory.js';
+import { level, retr, keyOf, stability, told } from './memory.js';
+import { pairSlots } from './pairs.js';
 import { bare, clash, strip, tones } from './lang.js';
 import { roundOf, typedType, split } from './engine.js';
 import { sentencesFor } from './stage.js';
@@ -74,6 +75,7 @@ export function make(lang, t, x, env) {
 // ---- rounds for the trainers
 /** cands: [key, item, skill, forced type]. What is due first, then new ones (each twice), then what is weakest. */
 export function trainRound(S, env, d, cands, { n = 12, fresh = 4 } = {}) {
+  const know = told(S); cands = cands.filter(c => !know(c[0]));
   const due = [], nu = [], old = []; for (const c of cands) { const k = S.cards[c[0]]; (!k ? nu : k.due <= d ? due : old).push(c); } const r = c => retr(S.cards[c[0]], d) + (S.cards[c[0]].day === d ? .3 : 0); due.sort((a, b) => r(a) - r(b)); old.sort((a, b) => r(a) - r(b));
   const N = nu.slice(0, Math.max(fresh, Math.ceil((n - due.length - old.length) / 2))), mid = [...due, ...old].slice(0, Math.max(0, n - N.length * 2)), slot = ([key, item, skill, force]) => ({ key, item, skill, force, kind: 'train' });
   const h = mid.length >> 1, q = [...shuffle([...mid.slice(0, h), ...N], env.rng), ...shuffle([...mid.slice(h), ...N], env.rng)].slice(0, n + 2).map(slot);
@@ -83,6 +85,8 @@ const metWords = (S, env) => { const m = env.words.filter(x => S.cards[keyOf(x.i
 export const orderRound = (g, S, env, d, n = 8) => { const l = metWords(S, env).filter(x => g.can('order', x, env)), known = l.filter(x => S.cards[keyOf(x.id, 'meaning')]), w = x => { const c = S.cards[keyOf(x.id, 'meaning')]; return (c ? (c.ok.order || 0) * .5 + (c.day === d ? .6 : 0) - Math.min(stability(c), 20) / 40 : 1) + env.rng() * .6; }, p = (known.length >= n ? known : l).map(x => [w(x), x]).sort((a, b) => a[0] - b[0]).slice(0, n); return roundOf(p.map(([, x]) => ({ key: keyOf(x.id, 'meaning'), item: x, skill: 'meaning', force: 'order', kind: 'drill' }))); };
 export const toneRound = (S, env, d) => trainRound(S, env, d, metWords(S, env).filter(x => can('zh', 'tone', x, env)).map(x => [keyOf(x.id, 'reading'), x, 'reading', 'tone']), { n: 12, fresh: 5 });
 export const kindRound = (S, env, d, list, o) => trainRound(S, env, d, list.map(x => [keyOf(x.id, skillOf(x)), x, skillOf(x)]), o);
+/** The pairs you mix up most */
+export const pairRound = (g, S, env, n) => roundOf(pairSlots(g, S, env, n));
 /** Reviews only, for the daily mix */
 export function dueRound(g, S, env, due, n = 10) { const q = [], ids = new Set(); for (const k of due) { const [id, skill] = split(k), x = env.byId.get(id); if (!x || ids.has(id) || !g.types.some(t => t.skill === skill && g.can(t.id, x, env))) continue; ids.add(id); q.push({ key: k, item: x, skill, kind: 'due' }); if (q.length === n) break; } return roundOf(q); }
 /** Every answer typed, weakest first, for a badge */

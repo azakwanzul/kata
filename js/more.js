@@ -82,7 +82,7 @@ export function moreScreens(A) {
     $('#mf').onsubmit = e => { e.preventDefault(); const w = $('#mw').value.trim().replace(/\|/g, ''), g = $('#mg').value.trim(); if (!w || !g) return; add({ w, g, ...(L === 'zh' && { r: w }), ...(L === 'ja' && { t: w }) }); mine(); };
   }
   /** x: a word from the dictionary or typed, or the id of a word that is in the game already */
-  function add(x) { const own = A.S.meta.own ??= {}, id = typeof x === 'string' ? x : `own:${x.w}${x.r ? ':' + x.r : ''}`.replace(/\|/g, ''); own[id] = typeof x === 'string' ? { at: Date.now() } : { ...x, at: Date.now() }; const c = A.S.cards[keyOf(id, 'meaning')]; if (c && c.due >= 1e6) c.due = A.D(); save(); A.refresh(); toast('Added. It comes up in your next round.'); }
+  function add(x) { const own = A.S.meta.own ??= {}, id = typeof x === 'string' ? x : `own:${x.w}${x.r ? ':' + x.r : ''}`.replace(/\|/g, ''); own[id] = typeof x === 'string' ? { at: Date.now() } : { ...x, at: Date.now() }; const c = A.S.cards[keyOf(id, 'meaning')]; if (c && c.due >= 1e6) c.due = A.D(); if (A.S.meta.know?.[id]) A.S.meta.know[id] = { off: 1, at: Date.now() }; save(); A.refresh(); toast('Added. It comes up in your next round.'); }
 
   // ---- map sprint
   const best = k => A.S.meta.games?.[k] || 0, keep = (k, n) => { const b = best(k); if (n > b) (A.S.meta.games ??= {})[k] = n; return n > b && b > 0; };
@@ -119,5 +119,11 @@ export function moreScreens(A) {
     main.innerHTML = `${tabs(A.G, 'settings')}${back('Settings', 'settings')}<h1>Reported questions</h1><p class="quiet" style="margin-top:8px">These stay out of your rounds. They are saved with your progress, on every synced device. To get one fixed, copy the list and send it to Claude.</p>${l.length ? `<div class="row"><button class="btn go" type="button" id="cp">Copy the list</button></div><ul class="list">${l.map(([k, r], i) => `<li><span class="small" style="flex:1">${esc(r.q)}</span><button class="btn" type="button" data-u="${i}">Put back</button></li>`).join('')}</ul>` : '<p>Nothing reported.</p>'}`;
     $('#cp')?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(text); toast('Copied.'); } catch { toast('Could not copy here.'); } }); $$('[data-u]').forEach(b => b.onclick = () => { const k = l[b.dataset.u][0]; A.S.meta.rep[k] = { ...A.S.meta.rep[k], off: 1, at: Date.now() }; save(); A.refresh(); reports(); });
   }
-  return { mixStart, mixDone, weekPage, goalPage, goalLine, stories, situations, roots, mine, add, sprint, chain, clue, reports };
+  // ---- what you said you know
+  function known() {
+    const l = Object.entries(A.S.meta.know || {}).filter(([, r]) => !r.off).sort((a, b) => b[1].at - a[1].at).map(([k]) => { const [id, skill] = A.G.geo ? split(k) : [k, '']; return [k, A.E.byId.get(id), skill]; }).filter(r => r[1]);
+    main.innerHTML = `${tabs(A.G, 'settings')}${back('Settings', 'settings')}<h1>Things you know</h1><p class="quiet" style="margin-top:8px">You tapped I know this, so these are not asked. ${A.G.geo ? 'It counts for one thing at a time, like the flag or the capital.' : 'They count as known words, so they help open grammar and sentences.'}</p>${l.length ? `<ul class="list">${l.map(([, x, skill], i) => `<li>${A.G.geo ? `<span style="flex:1">${esc(x.n)}<br><span class="small quiet">${{ flag: 'Flag', location: 'On the map', capital: 'Capital', shape: 'Shape', name: 'Name', money: 'Money', food: 'Famous dish', history: 'History' }[skill] || 'Place'}</span></span>` : `${word(x, { force: 1 })}<span class="g">${esc(x.g || x.t)}</span>`}<button class="btn" type="button" data-u="${i}">Ask again</button></li>`).join('')}</ul>` : '<p>Nothing yet. The button is at the top of each question.</p>'}`;
+    $$('[data-u]').forEach(b => b.onclick = () => { A.S.meta.know[l[b.dataset.u][0]] = { off: 1, at: Date.now() }; save(); A.refresh(); known(); });
+  }
+  return { known, mixStart, mixDone, weekPage, goalPage, goalLine, stories, situations, roots, mine, add, sprint, chain, clue, reports };
 }

@@ -8,7 +8,7 @@ const tested = (env, x, skill) => { const p = env.place, k = keyOf(x.id, skill);
 /** What you know now: words (their places in the list) and grammar topics. Kept until the next answer. */
 export function known(env) {
   if (env._known) return env._known; const S = env.S, K = new Set(), M = new Set();
-  for (const x of env.data.words || []) { const c = S.cards[keyOf(x.id, 'meaning')]; if ((c && okCount(c)) || tested(env, x, 'meaning')) K.add(x._i); }
+  for (const x of env.data.words || []) { const c = S.cards[keyOf(x.id, 'meaning')]; if ((c && okCount(c)) || env.told?.(x, 'meaning') || tested(env, x, 'meaning')) K.add(x._i); }
   for (const x of env.grammar || []) if (S.cards[keyOf(x.id, 'grammar')] || tested(env, x, 'grammar')) M.add(x.id);
   return env._known = { K, M, n: K.size, stage: K.size >= SENTENCES ? 3 : K.size >= GRAMMAR ? 2 : 1 };
 }
