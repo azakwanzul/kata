@@ -77,12 +77,12 @@ function lockPage() {
 }
 function offline(g, data) { // quietly keep this game's pictures for use without internet
   if (!navigator.serviceWorker || offline[g.id]) return; offline[g.id] = 1;
-  const files = g.study ? ['pack'] : g.geo ? ['countries', 'places', 'world', 'my', 'us', 'shapes', 'names', 'extra'] : ['words', 'sent', 'grammar', 'extra', ...(g.starter ? ['starter'] : [])], u = [...files.map(f => `data/${g.id}/${f}.json`), ...(g.font ? [`fonts/${g.font}.woff2`] : []), ...(g.lang === 'ur' ? ['fonts/nastaliq.woff2'] : []), ...(g.geo ? [...data.packs.country.map(c => flag(c.id)), ...data.packs.landmark.map(l => `img/place/${l.img}`)] : g.study ? [] : new Set(data.words.filter(w => w.pic).map(w => `img/pic/${w.pic}.svg`)))];
+  const files = g.study ? ['pack'] : g.geo ? ['countries', 'places', 'world', 'my', 'us', 'shapes', 'names', 'extra'] : ['words', 'sent', 'grammar', 'extra', ...(g.starter ? ['starter'] : [])], u = [...files.map(f => `data/${g.id}/${f}.json`), ...(g.font ? [`fonts/${g.font}.woff2`] : []), ...(g.lang === 'ur' ? ['fonts/nastaliq.woff2'] : []), ...(g.geo ? [...data.packs.country.map(c => flag(c.id)), ...data.packs.landmark.map(l => `img/place/${l.img}`)] : g.study ? [] : new Map(data.words.filter(w => w.pic && w.top).reverse().map(w => [w.top, `img/pic/${w.pic}.svg`])).values())];
   navigator.serviceWorker.ready.then(r => setTimeout(() => r.active?.postMessage({ keep: u }), 3000));
 }
 
 // ---- drawing words
-const flag = id => `img/flag/${id.toLowerCase()}.svg`, picture = (p, alt = '') => `<img class="pic" src="img/pic/${p}.svg" alt="${esc(alt)}" width="132" height="132">`;
+const flag = id => `img/flag/${id.toLowerCase()}.svg`;
 const cardOf = (id, skill = 'meaning') => S.cards[keyOf(id, skill)];
 function wants(setting, item, force) { if (force) return setting !== 'off' || force === 2; if (setting === 'always' || setting === 'first') return true; if (setting === 'off') return false; return level(cardOf(item.id)) < 3; }
 const latin = () => (G.lang === 'ja' && E.settings.romaji === 'first') || (G.lang === 'zh' && E.settings.pinyin === 'first'); // romaji or pinyin big, the script small
@@ -321,7 +321,7 @@ function langCard(x, correct, s, q) {
   if (x.gram) { const q = s.question.s; return [`<div>${sentence(q, {})}${cite(q)}</div>${correct ? '' : `<details class="rule"><summary>Rule: ${x.n}</summary><p class="note small">${x.x}</p></details>`}`, correct ? `<p class="note small"><b>${x.n}</b><br>${x.x}</p>` : '']; }
   if (x.letter) return [`<div class="main big">${word(x, { force: 1 })}</div>`, `${x.forms ? `<p class="quiet small" style="margin:0">At the start, middle and end of a word: <span class="${G.lang}" lang="${G.tag}" dir="rtl" style="font-size:24px">${x.forms.map(esc).join('، ')}</span></p>` : ''}`];
   const ss = examplesFor(E, x), st = q.s || (ss.length ? ss[(S.cards[s.key].seen - 1) % ss.length] : null); const eg = st ? `<div>${sentence(st, { x })}${cite(st)}</div>` : '', show = !correct || q.s;   // right: the word and its meaning. Wrong: an example too
-  return [`<div class="main">${x.pic ? picture(x.pic) : ''}<div style="flex:1">${word(x, { force: 1 })}<div>${esc(x.g)}</div>${malay(x)}</div></div>${roots(x)}${show ? eg : ''}`, extra(x) + (show ? '' : eg)];
+  return [`<div class="main"><div style="flex:1">${word(x, { force: 1 })}<div>${esc(x.g)}</div>${malay(x)}</div></div>${roots(x)}${show ? eg : ''}`, extra(x) + (show ? '' : eg)];
 }
 const extra = x => [x.pl && `Plural: <bdi class="${G.lang}" lang="${G.tag}">${esc(x.pl[0])}</bdi> <span class="rom">${esc(x.pl[1])}</span>`, G.lang === 'ar' && x.root && `Root letters: <bdi class="ar" lang="ar">${esc([...x.root].join(' ').replace(/\s+/g, ' '))}</bdi>`, x.f && G.lang === 'es' && 'Feminine, but it takes <i>el</i> in the singular', x.one && 'Vowel marks confirmed by one source only', x.ai && 'Reading and meaning written by Claude, an AI, not by a dictionary'].filter(Boolean).map(t => `<div class="small quiet">${t}</div>`).join('');
 function help(x, s) { // missed six times or more
